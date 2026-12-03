@@ -16,4 +16,10 @@ Finderから「サイトを開く.command」をダブルクリックすると、
 
 - `dist/` に閲覧用のHTML、CSS、JavaScript、画像、動画、モデルなどが入っています。
 - `preview.py` はこのMacでだけ開けるプレビューを起動します。Python 3.9以降が必要です。
-- `compressed-models.json` は容量を抑えるために圧縮したまま収録した3Dモデルの一覧です。プレビューは必要に応じて通常のGLBとしてもブラウザに配信します。
+- `compressed-models.json` は3Dモデルに対応する圧縮ファイルと分割ファイルの一覧です。MacのプレビューとCloudflare Workersがファイルを順につなぎ、同じGLBのURLで配信します。
+
+## 検索エンジン向け設定
+
+公開先は `https://yoccham.com` を予定しています。公開用ファイルは `dist/` にあり、`robots.txt` と `sitemap.xml` は公開サイトのルートに配置します。作品や記事を追加したら、対象ページの正規URLとサイトマップを確認してください。日英のPortfolio・Web作品・制作サービスには、対応する言語版への参照を両方のページに記載しています。
+
+Cloudflare Workersでは `_redirects` がルートをPortfolioへ転送し、存在しないページには `404.html` を使います。旧3DCG作品集の転送ページは検索対象外です。公開したら Google Search Console で `https://yoccham.com/sitemap.xml` を送信できます。
