@@ -43,7 +43,6 @@
 .visual-destination small, .scene-caption { color: #cad5cf; font-size: .81rem; }
 .scene-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #17201c; }
 .scene-caption { display: block; padding-top: .42rem; line-height: 1.55; }
-.scene-credit { color: #b5c4bd; display: block; font-size: .74rem; }
 .scene-figure { min-width: 0; }
 .scene-figure .scene-image { border-radius: .42rem; border: 1px solid #ffffff24; }
 .visual-sources { color: #bfcbc5; font-size: .83rem; margin-top: .85rem; }
@@ -65,22 +64,6 @@
   box-shadow: 0 .65rem 2.5rem #0007;
 }
 .dimension-card > .scene-figure { margin-bottom: .8rem; }
-.dimension-icons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .55rem;
-  margin: 0 0 .8rem;
-  font-size: .76rem;
-}
-.dimension-icons li {
-  display: inline-flex;
-  align-items: center;
-  gap: .28rem;
-  padding: .2rem .42rem;
-  border: 1px solid #ffffff24;
-  border-radius: .28rem;
-}
-.dimension-icons img { width: 1.35rem; height: 1.35rem; object-fit: contain; image-rendering: pixelated; }
 .encounter-portrait {
   display: grid;
   place-items: center;

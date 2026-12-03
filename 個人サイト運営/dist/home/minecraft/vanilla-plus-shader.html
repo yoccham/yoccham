@@ -14,6 +14,8 @@
   <script defer src="world.js"></script>
   <link rel="canonical" href="https://yoccham.com/home/minecraft/vanilla-plus-shader">
   <link rel="stylesheet" href="/home/assets/credits.css">
+  <link rel="stylesheet" href="field-book.css">
+  <script src="/home/assets/slideshow.js?v=minecraft-book-1" defer></script>
 </head>
 <body>
   <header id="main-header">
@@ -111,6 +113,34 @@
         <div class="guide-nav"><a href="index.html#shaders">影Mod一覧に戻る</a><a href="shaders.html#shader-picker">好みから影Modを探す</a></div>
       </div>
     </div>
+      <section class="field-gallery" id="mod-gallery" aria-labelledby="mod-gallery-title">
+      <h2 id="mod-gallery-title">スクリーンショットギャラリー</h2>
+      <figure class="field-book" aria-labelledby="mod-gallery-title" data-slideshow data-book data-interval="2500">
+        <div class="book-spread">
+          <div class="book-page book-left" data-book-left aria-hidden="true"><img src="assets/shader-previews/vanilla-plus-sample.webp" alt="" draggable="false" loading="lazy" decoding="async"></div>
+          <div class="book-page book-right exhibit-aperture" id="mod-gallery-photos">
+            <div data-slide data-caption="角ばった地形と青い湖"><img src="assets/shader-previews/vanilla-plus-cover.webp" alt="角ばった地形と青い湖" draggable="false" loading="lazy" decoding="async"></div>
+            <div data-slide data-caption="四角い雲と羊がいる草原" hidden><img src="assets/shader-previews/vanilla-plus-sample.webp" alt="四角い雲と羊がいる草原" draggable="false" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="book-page book-still" data-book-still aria-hidden="true" hidden></div>
+          <div class="book-turn-shadow" data-book-shadow aria-hidden="true" hidden></div>
+          <div class="book-leaf" data-book-leaf aria-hidden="true" hidden>
+            <div class="book-page book-face" data-book-front></div>
+            <div class="book-page book-face book-back" data-book-back></div>
+          </div>
+        </div>
+        <figcaption class="field-book-caption">
+          <span data-slide-caption>角ばった地形と青い湖</span>
+          <div class="field-book-controls" data-controls hidden>
+            <button type="button" data-previous aria-controls="mod-gallery-photos">前へ</button>
+            <span data-slide-count>1 / 2</span>
+            <button type="button" data-next aria-controls="mod-gallery-photos">次へ</button>
+            <button type="button" data-auto aria-controls="mod-gallery-photos" data-play="再生" data-pause="一時停止">一時停止</button>
+            <span data-slide-status aria-live="polite" aria-atomic="true"></span>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
   </main>
   <footer class="main-footer shader-picker-footer">
     <div class="container"><a href="index.html#shaders" class="back-link guide-back">影Mod一覧に戻る</a>

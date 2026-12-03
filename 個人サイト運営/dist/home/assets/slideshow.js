@@ -87,6 +87,8 @@
     const count = exhibit.querySelector("[data-slide-count]");
     const status = exhibit.querySelector("[data-slide-status]");
     const auto = exhibit.querySelector("[data-auto]");
+    const interval = Number(exhibit.dataset.interval);
+    const autoDelay = Number.isFinite(interval) && interval >= 1000 ? interval : 6500;
     const book = exhibit.hasAttribute("data-book") ? prepareBook(exhibit) : null;
     const gallery = exhibit.hasAttribute("data-gallery-photos");
     const observer = gallery ? photoObserver : bookObserver;
@@ -112,7 +114,7 @@
       if (!canAdvance()) return;
       timer = window.setTimeout(() => {
         if (canAdvance()) advance(1);
-      }, 6500);
+      }, autoDelay);
     }
 
     function preloadAdjacent() {
