@@ -1,0 +1,31 @@
+.asset-credit {
+  margin: .35rem 0 0;
+  font-size: .78rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.asset-credit a, .fan-legal a, .game-license a, a.game-license {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.exhibit-caption > .asset-credit { width: 100%; grid-column: 1 / -1; }
+.model-exhibit > .asset-credit { order: 1; }
+.model-exhibit.is-fullscreen:has(> .asset-credit) { grid-template-rows: auto minmax(0, 1fr) auto; }
+.model-exhibit.is-fullscreen > .asset-credit { padding-block: .25rem .55rem; }
+.fan-legal {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .45rem 1.25rem;
+  margin-top: .85rem;
+  font-size: .85rem;
+  color: #bdc7cc;
+}
+.fan-legal p { margin: 0; }
+.game-license { font-size: .85rem; }
+.game-license a, a.game-license { display: inline-block; padding-block: .25rem; }
+.sidebar a.game-license { margin-block: .1rem .35rem; }
+.about-more { display: flex; justify-content: center; margin-top: 1.8rem; }
+.about-more a { text-align: center; }

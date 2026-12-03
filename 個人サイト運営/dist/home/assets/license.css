@@ -1,0 +1,44 @@
+.rights-header, .rights-main, .rights-footer {
+  width: min(calc(100% - 2.5rem), 49rem);
+  margin-inline: auto;
+}
+.rights-header, .rights-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1.5rem;
+  padding-block: 1.15rem;
+  font-size: .9rem;
+}
+.rights-header { border-bottom: 1px solid var(--rule); }
+.rights-footer { border-top: 1px solid var(--rule); }
+.rights-brand { font-weight: 700; letter-spacing: .08em; }
+.rights-main { padding-block: clamp(2rem, 6vw, 4.5rem); }
+.rights-main h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.rights-intro { max-width: 42rem; font-size: 1.05rem; }
+.rights-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 2rem 2.5rem; }
+.rights-nav a {
+  padding: .4rem .75rem;
+  border: 1px solid var(--rule);
+  border-radius: .25rem;
+  font-size: .9rem;
+  text-underline-offset: .2em;
+}
+.rights-section { border-top: 1px solid var(--rule); padding-block: 1.35rem 1.65rem; }
+.rights-section h2 { margin: 0 0 .7rem; font-size: clamp(1.3rem, 3.5vw, 1.75rem); }
+.rights-section li + li { margin-top: .5rem; }
+.rights-sources { margin-bottom: 0; }
+.rights-example {
+  margin-top: 1.25rem;
+  padding: .9rem 1.15rem;
+  border-inline-start: 3px solid var(--muted);
+  background: var(--surface, #f3f0e9);
+}
+.rights-example p { margin: .2rem 0 0; }

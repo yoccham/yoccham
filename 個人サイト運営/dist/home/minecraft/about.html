@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Minecraft Java版の現世・ネザー・ジ・エンドへの行き方、ボスと強敵5体の攻略、各バイオームと自然生成の構造物を紹介します。">
+  <title>Minecraftとは？ 3つの世界と探索ガイド | Minecraft World</title>
+  <link rel="canonical" href="https://yoccham.com/home/minecraft/about">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="world.css">
+  <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="/home/assets/credits.css">
+  <script src="world.js" defer></script>
+</head>
+<body class="explore-page">
+  <header class="explore-header">
+    <nav class="container explore-header-nav" aria-label="サイト">
+      <a class="explore-brand" href="/home/minecraft/">Minecraft World</a>
+      <a href="/home/minecraft/#about">ゲーム紹介へ戻る</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="explore-intro">
+      <div class="container">
+        <p class="explore-kicker">Java Edition 26.3 · 非公式ファンガイド</p>
+        <h1>Minecraftとは？</h1>
+        <p class="explore-lead">木を切って道具を作り、村や洞窟を探し、ポータルの先へ。3つの世界でできることと、持ち帰れるものを紹介します。</p>
+        <p>サバイバルでは素材や食料を集め、クリエイティブでは豊富なブロックと飛行で建築を楽しめます。このガイドの手順は、MODなしのJava版サバイバルが基準です。Bedrock版では一部の生成・戦闘ルールが異なります。</p>
+        <nav class="explore-nav" aria-label="ガイドの目次">
+          <a href="#dimensions">3つの世界</a>
+          <a href="#mobs">ボスと強敵</a>
+          <a href="#biomes">バイオーム</a>
+          <a href="#structures">構造物</a>
+        </nav>
+      </div>
+    </section>
+
+    <div class="container explore-content">
+      <section class="explore-section" id="dimensions" aria-labelledby="dimensions-title">
+        <h2 id="dimensions-title">3つの世界と行き方</h2>
+        <p class="explore-note">最初は現世。ネザーでブレイズロッドを入手すると、ジ・エンドへの扉を探す準備が整います。</p>
+        <ol class="dimension-grid">
+          <li class="dimension-card dimension-overworld" id="overworld">
+            <p class="dimension-name" lang="en">Overworld</p>
+            <h3>現世（オーバーワールド）</h3>
+            <p>昼夜があり、森、海、雪山、洞窟が広がる出発地点。拠点を作り、食料や道具を整えましょう。</p>
+            <dl>
+              <dt>入り方・戻り方</dt>
+              <dd>新しいワールドの開始地点です。ネザーからはネザーポータル、ジ・エンドからは中央島の帰還ポータルで戻ります。</dd>
+              <dt>出会う敵</dt>
+              <dd>暗所でゾンビ、スケルトン、クリーパー。海底神殿にはガーディアン、ディープダークではウォーデンに遭遇します。</dd>
+              <dt>集めたい素材</dt>
+              <dd>鉄とダイヤモンドは装備に、レッドストーンダストは回路に。森の洋館などで出会うエヴォーカーは不死のトーテムを落とします。</dd>
+            </dl>
+            <a href="#overworld-structures">現世の構造物を見る</a>
+          </li>
+          <li class="dimension-card dimension-nether" id="nether">
+            <p class="dimension-name" lang="en">The Nether</p>
+            <h3>ネザー</h3>
+            <p>溶岩の海や巨大な菌類の森が広がります。水入りバケツでふつうに水を置けず、通常のベッドを使うと爆発します。</p>
+            <dl>
+              <dt>入り方・戻り方</dt>
+              <dd>黒曜石で内側が幅2×高さ3ブロックの枠を作り、内側に火打石と打ち金で火をつけます。角を省くと黒曜石は10個。帰りもネザーポータルを使います。</dd>
+              <dt>出会う敵</dt>
+              <dd>ガスト、ホグリン、ピグリン。ネザー要塞にはブレイズとウィザースケルトン、砦の遺跡にはピグリンブルートがいます。</dd>
+              <dt>集めたい素材</dt>
+              <dd>ブレイズロッドはブレイズパウダーや醸造台の材料。古代の残骸はネザライト装備につながり、砦の遺跡ではネザライト強化用の鍛冶型を探せます。</dd>
+            </dl>
+            <a href="#nether-structures">ネザーの構造物を見る</a>
+          </li>
+          <li class="dimension-card dimension-end" id="end">
+            <p class="dimension-name" lang="en">The End</p>
+            <h3>ジ・エンド</h3>
+            <p>奈落に浮かぶエンドストーンの島々。中央島でエンダードラゴン、外島でエンドシティを探します。</p>
+            <dl>
+              <dt>入り方・戻り方</dt>
+              <dd>エンダーパールとブレイズパウダーでエンダーアイを作り、現世で投げて要塞を探します。要塞で12個のポータル枠のうち、まだアイが入っていない箇所を埋め、中央へ入ります。初回はエンダードラゴンを倒すと中央島の帰還ポータルを使えます。</dd>
+              <dt>出会う敵</dt>
+              <dd>エンダーマンは目を合わせたり攻撃したりすると敵対します。エンドシティには、弾でプレイヤーを浮遊させるシュルカーがいます。</dd>
+              <dt>集めたい素材</dt>
+              <dd>エンドシップのエリトラで滑空できます。シュルカーの殻はシュルカーボックスの材料。外島では食べると周囲に瞬間移動するコーラスフルーツも採れます。</dd>
+            </dl>
+            <a href="#end-structures">エンドの構造物を見る</a>
+          </li>
+        </ol>
+        <p class="explore-sources">公式資料 <a href="https://www.minecraft.net/en-us/article/exploring-minecraft">現世の探索</a> · <a href="https://www.minecraft.net/en-us/article/visit-nether-">ネザーポータル</a> · <a href="https://www.minecraft.net/en-us/article/block-week--end-portal-frame">エンドポータル</a> · <a href="https://www.minecraft.net/en-us/article/end-city">エンドシティ</a></p>
+      </section>
+
+      <section class="explore-section" id="mobs" aria-labelledby="mobs-title">
+        <h2 id="mobs-title">ボス2体と、探索で出会う強敵3体</h2>
+        <p class="explore-note">エンダードラゴンとウィザーはボスです。ウォーデン、エルダーガーディアン、ピグリンブルートは、それぞれの探索先で警戒したい強敵です。</p>
+        <div class="encounter-list">
+          <article class="encounter" id="ender-dragon">
+            <div><p class="encounter-type">ボス · ジ・エンド</p><h3>エンダードラゴン</h3></div>
+            <div>
+              <p>中央島の黒曜石の塔にあるエンドクリスタルで回復します。</p>
+              <ol>
+                <li>弓と矢、剣、防具、食料、水入りバケツを準備します。塔の上のクリスタルを優先して壊し、鉄格子で囲まれたものは落下や爆発に気をつけて近づきます。</li>
+                <li>飛んでいる間は弓を使い、中央の帰還ポータルに降りたら、残ったブレスを避けながら剣で頭を狙います。</li>
+                <li>倒すと帰還ポータルが開きます。外島へ進むなら、出現したエンドゲートウェイにエンダーパールを投げ入れます。</li>
+              </ol>
+              <p class="explore-sources"><a href="https://www.minecraft.net/en-us/article/ender-dragon">公式のエンダードラゴン紹介</a></p>
+            </div>
+          </article>
+          <article class="encounter" id="wither">
+            <div><p class="encounter-type">ボス · プレイヤーが召喚</p><h3>ウィザー</h3></div>
+            <div>
+              <p>ソウルサンド4個をT字に置き、その上にウィザースケルトンの頭蓋骨3個を並べると召喚できます。倒すとビーコンの材料になるネザースターを得られます。</p>
+              <ol>
+                <li>拠点や大事な建物から離れて召喚します。召喚直後の爆発が収まるまで距離を取りましょう。</li>
+                <li>防具、食料、弓、剣を準備します。頭蓋骨の飛び道具を避け、弓が効かなくなる後半に備えて近接武器を残します。不死のMobに有効なアンデッド特効も選択肢です。</li>
+              </ol>
+              <p class="explore-sources"><a href="https://www.minecraft.net/en-us/article/meet-wither">公式のウィザー紹介</a></p>
+            </div>
+          </article>
+          <article class="encounter" id="warden">
+            <div><p class="encounter-type">強敵 · ディープダーク</p><h3>ウォーデン</h3></div>
+            <div>
+              <p>自然生成のスカルクシュリーカーを繰り返し反応させると現れることがあります。目は見えませんが、振動やにおいでプレイヤーを見つけます。</p>
+              <ol>
+                <li>しゃがんで歩き、羊毛やカーペットを足場にして足音による振動を抑えます。ブロックの設置や採掘でも振動が出るので、むやみに作業しません。</li>
+                <li>出現したら戦闘より退避を優先します。衝撃波は壁や盾に頼っても防げないため、高く積み上がるだけでやり過ごそうとせず、距離を取りましょう。</li>
+              </ol>
+              <p class="explore-sources"><a href="https://www.minecraft.net/en-us/article/meet-warden">公式のウォーデン解説</a> · <a href="https://www.minecraft.net/en-us/article/sculk-shrieker">スカルクシュリーカー</a></p>
+            </div>
+          </article>
+          <article class="encounter" id="elder-guardian">
+            <div><p class="encounter-type">強敵 · 海底神殿</p><h3>エルダーガーディアン</h3></div>
+            <div>
+              <p>海底神殿にいる大型のガーディアンです。照準を合わせたビームで攻撃し、近くのプレイヤーに採掘速度低下をかけます。</p>
+              <ol>
+                <li>水中呼吸のポーションを準備し、入口や退路を把握してから入ります。</li>
+                <li>ビームが溜まり始めたら柱や壁の向こうに隠れ、視線を切ります。トゲを出しているときの近接攻撃には反撃があるので、トゲが引っ込む機会を狙います。</li>
+                <li>採掘速度低下を受けている間は壁を掘るより、通路を使う方が動きやすくなります。</li>
+              </ol>
+              <p class="explore-sources"><a href="https://www.minecraft.net/en-us/article/elder-guardian">公式のエルダーガーディアン紹介</a> · <a href="https://www.minecraft.net/en-us/article/ocean-monument">海底神殿</a></p>
+            </div>
+          </article>
+          <article class="encounter" id="piglin-brute">
+            <div><p class="encounter-type">強敵 · 砦の遺跡</p><h3>ピグリンブルート</h3></div>
+            <div>
+              <p>砦の遺跡で宝を守り、金の斧で攻撃します。通常のピグリンと違い、金の防具を着ていても襲い、金インゴットで気をそらせません。</p>
+              <ol>
+                <li>狭い場所に踏み込む前に、敵と溶岩の位置、引き返せる足場を確認します。</li>
+                <li>見通せる足場から弓で距離を取るか、安全な通路まで引いて1体ずつ対処します。チェストを開けると、周囲の通常のピグリンにも気づかれます。</li>
+              </ol>
+              <p class="explore-sources"><a href="https://www.minecraft.net/en-us/article/minecraft-java-edition-1-16-2">公式のピグリンブルート仕様</a> · <a href="https://www.minecraft.net/en-us/article/bastion-remnant">砦の遺跡</a></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="explore-section" id="biomes" aria-labelledby="biomes-title">
+        <h2 id="biomes-title">バイオーム図鑑</h2>
+        <p class="explore-note">バイオームは、地形・植生・出会うMobが異なる地域です。Java版26.3に登録されている全67件を、環境ごとに開いて比べられます。「奈落」は通常の冒険で訪れるバイオームとは分けています。</p>
+        <details class="biome-group">
+          <summary>現世｜平地・森・ジャングル</summary>
+          <dl class="explore-directory">
+            <dt id="biome-plains">平原</dt><dd>起伏が小さい草地。村や動物を探しやすく、拠点を建てやすい。</dd>
+            <dt id="biome-sunflower_plains">ヒマワリ平原</dt><dd>ヒマワリが目立つ平原。</dd>
+            <dt id="biome-forest">森林</dt><dd>オークやシラカバから木材を集められる。</dd>
+            <dt id="biome-flower_forest">花の森</dt><dd>多くの種類の花が見つかり、染料集めに向く。</dd>
+            <dt id="biome-birch_forest">シラカバの森</dt><dd>白い幹のシラカバがまとまって生える。</dd>
+            <dt id="biome-old_growth_birch_forest">シラカバの原生林</dt><dd>通常より背の高いシラカバが目印。</dd>
+            <dt id="biome-dappled_forest">まだらな森</dt><dd>寒い地域の近くにある。色づいたポプラや棚状のキノコ、キャンプが見つかる。</dd>
+            <dt id="biome-dark_forest">暗い森</dt><dd>ダークオークの樹冠が密集する。森の洋館が見つかることがある。</dd>
+            <dt id="biome-pale_garden">ペールガーデン</dt><dd>色の淡いペールオークの森。夜はクリーキングを警戒する。</dd>
+            <dt id="biome-jungle">ジャングル</dt><dd>大きなジャングルの木、ツタ、カカオが特徴。</dd>
+            <dt id="biome-sparse_jungle">まばらなジャングル</dt><dd>ジャングルの木がまばらで、地面を見通しやすい。</dd>
+            <dt id="biome-bamboo_jungle">竹林</dt><dd>竹が密集する。パンダを探す候補。</dd>
+            <dt id="biome-mushroom_fields">キノコ島</dt><dd>菌糸と巨大キノコの島。ムーシュルームが暮らす。</dd>
+          </dl>
+        </details>
+        <details class="biome-group">
+          <summary>現世｜乾燥地・沼地</summary>
+          <dl class="explore-directory">
+            <dt id="biome-desert">砂漠</dt><dd>砂とサボテンの地形。村や砂漠の寺院が見つかることがある。</dd>
+            <dt id="biome-savanna">サバンナ</dt><dd>草地にアカシアが生える。村を見かけることもある。</dd>
+            <dt id="biome-savanna_plateau">サバンナの高原</dt><dd>標高の高い場所に広がるサバンナ。</dd>
+            <dt id="biome-windswept_savanna">吹きさらしのサバンナ</dt><dd>険しい斜面と大きな高低差が特徴のサバンナ。</dd>
+            <dt id="biome-badlands">荒野</dt><dd>色の違うテラコッタが地層を作る乾燥地。</dd>
+            <dt id="biome-wooded_badlands">森のある荒野</dt><dd>荒野の高い場所にも木が生える。</dd>
+            <dt id="biome-eroded_badlands">侵食された荒野</dt><dd>テラコッタの細く高い柱が並ぶ。</dd>
+            <dt id="biome-swamp">沼地</dt><dd>浅瀬、スイレン、ツタが目印。ウィッチの小屋ができる場合がある。</dd>
+            <dt id="biome-mangrove_swamp">マングローブの沼地</dt><dd>マングローブの根が伸び、泥を集めやすい。</dd>
+          </dl>
+        </details>
+        <details class="biome-group">
+          <summary>現世｜寒冷地・山岳</summary>
+          <dl class="explore-directory">
+            <dt id="biome-taiga">タイガ</dt><dd>トウヒが多く、スイートベリーが見つかる。</dd>
+            <dt id="biome-old_growth_pine_taiga">マツの原生林</dt><dd>太く高いトウヒとポドゾルが見られる。巨木では葉が上部に集まりやすい。</dd>
+            <dt id="biome-old_growth_spruce_taiga">トウヒの原生林</dt><dd>太いトウヒの幹に沿って葉が広い範囲につく。</dd>
+            <dt id="biome-snowy_taiga">雪のタイガ</dt><dd>地面に雪が積もるトウヒ林。</dd>
+            <dt id="biome-snowy_plains">雪原</dt><dd>雪に覆われた開けた平地。イグルーや雪原の村が見つかることがある。</dd>
+            <dt id="biome-ice_spikes">氷樹</dt><dd>氷塊が地面から高く突き出す雪景色。</dd>
+            <dt id="biome-meadow">草地</dt><dd>山の斜面に広がる、花の多い草地。</dd>
+            <dt id="biome-cherry_grove">サクラの林</dt><dd>ピンク色のサクラと花びらが目印の山麓。</dd>
+            <dt id="biome-grove">林</dt><dd>山の中腹にできる雪のトウヒ林。粉雪に注意。</dd>
+            <dt id="biome-snowy_slopes">雪の斜面</dt><dd>木の少ない雪山の斜面。ヤギや粉雪に注意。</dd>
+            <dt id="biome-jagged_peaks">尖った山頂</dt><dd>とがった山頂に雪や石が見える。</dd>
+            <dt id="biome-frozen_peaks">凍った山頂</dt><dd>氷や雪に覆われる高山。</dd>
+            <dt id="biome-stony_peaks">石だらけの山頂</dt><dd>石や方解石が露出する山の高所。</dd>
+            <dt id="biome-windswept_hills">吹きさらしの丘</dt><dd>急な丘や崖に石肌が現れる。</dd>
+            <dt id="biome-windswept_gravelly_hills">吹きさらしの砂利の丘</dt><dd>丘の斜面に砂利が多く、落下や足場に注意。</dd>
+            <dt id="biome-windswept_forest">吹きさらしの森</dt><dd>起伏の大きい丘に木が育つ。</dd>
+          </dl>
+        </details>
+        <details class="biome-group">
+          <summary>現世｜川・海岸・海</summary>
+          <dl class="explore-directory">
+            <dt id="biome-river">河川</dt><dd>陸地の間を流れる川。舟での移動に使える。</dd>
+            <dt id="biome-frozen_river">凍った川</dt><dd>冷たい地域の川で、水面が凍る。</dd>
+            <dt id="biome-beach">砂浜</dt><dd>陸と海の間にできる砂浜。ウミガメを見かけることもある。</dd>
+            <dt id="biome-snowy_beach">雪の砂浜</dt><dd>雪で覆われた寒い地域の砂浜。</dd>
+            <dt id="biome-stony_shore">石だらけの海岸</dt><dd>山や崖に近い、石の多い海岸。</dd>
+            <dt id="biome-warm_ocean">暖かい海</dt><dd>サンゴ礁や熱帯魚が目印。</dd>
+            <dt id="biome-lukewarm_ocean">ぬるい海</dt><dd>温暖な海。砂地や水中の生き物が見られる。</dd>
+            <dt id="biome-deep_lukewarm_ocean">ぬるい深海</dt><dd>ぬるい海の深い区画。素潜りでは海面までの距離に注意。</dd>
+            <dt id="biome-ocean">海洋</dt><dd>標準的な海。海草やコンブが育つ。</dd>
+            <dt id="biome-deep_ocean">深海</dt><dd>通常の海より深く、海底神殿を探す候補。</dd>
+            <dt id="biome-cold_ocean">冷たい海</dt><dd>冷たい海水と水中のコンブが見られる。</dd>
+            <dt id="biome-deep_cold_ocean">冷たい深海</dt><dd>冷たい海の深い区画。海底神殿が見つかることもある。</dd>
+            <dt id="biome-frozen_ocean">凍った海</dt><dd>氷山や海氷が目印。</dd>
+            <dt id="biome-deep_frozen_ocean">凍った深海</dt><dd>海氷のある冷たい海の深い区画。</dd>
+          </dl>
+        </details>
+        <details class="biome-group">
+          <summary>現世｜地下</summary>
+          <dl class="explore-directory">
+            <dt id="biome-dripstone_caves">鍾乳洞</dt><dd>とがった鍾乳石が天井や床に伸びる。落下に注意。</dd>
+            <dt id="biome-lush_caves">繁茂した洞窟</dt><dd>苔やグロウベリーが育つ。ウーパールーパーを見かけることがある。</dd>
+            <dt id="biome-deep_dark">ディープダーク</dt><dd>スカルクに覆われる地下深部。古代都市やウォーデンにつながる。</dd>
+            <dt id="biome-sulfur_caves">硫黄の洞窟</dt><dd>硫黄と辰砂が層を作る洞窟。サルファーキューブや洞窟グモが現れる。</dd>
+          </dl>
+        </details>
+        <details class="biome-group">
+          <summary>ネザー｜全5種</summary>
+          <dl class="explore-directory">
+            <dt id="biome-nether_wastes">ネザーの荒地</dt><dd>ネザーラックの荒地。溶岩やガストに注意。</dd>
+            <dt id="biome-soul_sand_valley">ソウルサンドの谷</dt><dd>ソウルサンドとソウルソイルが広がり、化石が見つかる。</dd>
+            <dt id="biome-crimson_forest">真紅の森</dt><dd>赤い巨大な菌類と、ピグリンやホグリンが目印。</dd>
+            <dt id="biome-warped_forest">歪んだ森</dt><dd>青緑の巨大な菌類が生える。エンダーマンを見かけやすい。</dd>
+            <dt id="biome-basalt_deltas">玄武岩の三角州</dt><dd>玄武岩やブラックストーンと溶岩の地形。マグマキューブに注意。</dd>
+          </dl>
+        </details>
+        <details class="biome-group">
+          <summary>ジ・エンド｜全5種</summary>
+          <dl class="explore-directory">
+            <dt id="biome-the_end">ジ・エンド</dt><dd>黒曜石の塔が立つ中央島。エンダードラゴンのいる場所。</dd>
+            <dt id="biome-end_highlands">エンドの高地</dt><dd>外島の盛り上がった部分。エンドシティやコーラスの木を探せる。</dd>
+            <dt id="biome-end_midlands">エンドの内陸部</dt><dd>外島の高地と外縁の間に広がる地域。エンドシティが見つかることもある。</dd>
+            <dt id="biome-end_barrens">エンドのやせ地</dt><dd>外島の縁にあたる、比較的何もない部分。</dd>
+            <dt id="biome-small_end_islands">小さなエンド島</dt><dd>奈落の上に散らばる小さな島。島どうしの移動には足場を確かめる。</dd>
+          </dl>
+        </details>
+        <details class="biome-group">
+          <summary>特殊なワールド設定</summary>
+          <dl class="explore-directory">
+            <dt id="biome-the_void">奈落</dt><dd>スーパーフラットのプリセットなどで使う特殊なバイオーム。通常の冒険では自然に訪れない。</dd>
+          </dl>
+        </details>
+        <p class="explore-sources">公式資料 <a href="https://help.minecraft.net/hc/en-us/articles/360046470431-Minecraft-Types-of-Biomes">バイオーム一覧</a> · <a href="https://www.minecraft.net/en-us/article/minecraft-java-edition-26-2">Java版26.2</a> · <a href="https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3">Java版26.3</a></p>
+      </section>
+
+      <section class="explore-section" id="structures" aria-labelledby="structures-title">
+        <h2 id="structures-title">自然にできる構造物</h2>
+        <p class="explore-note">構造物は、特定の条件でワールドに作られる建物や遺跡です。村の外観違いなどは同じ項目にまとめています。地図で探せるものもあります。</p>
+        <div class="structure-group" id="overworld-structures">
+          <h3>現世の構造物</h3>
+          <dl class="explore-directory">
+            <dt>村</dt><dd>平原、砂漠、サバンナ、雪原、タイガなどに生成。村人との取引や畑があり、地域で建物が変わります。</dd>
+            <dt>放棄されたキャンプ</dt><dd>まだらな森などに点在。チェストや樽の物資、行き先の載った探検家の地図を探せます。</dd>
+            <dt>ピリジャーの前哨基地</dt><dd>ピリジャーがいる見張り塔。周囲に牢ができ、アイアンゴーレムやアレイが入っている場合もあります。</dd>
+            <dt>森の洋館</dt><dd>暗い森に建つ巨大な屋敷。ヴィンディケーターや、不死のトーテムを落とすエヴォーカーがいます。</dd>
+            <dt>砂漠の寺院</dt><dd>砂漠のピラミッド。地下の感圧板の下にTNTが仕掛けられています。周辺の怪しげな砂も調べられます。</dd>
+            <dt>ジャングルの寺院</dt><dd>ツタの絡む石造りの建物。中には矢の罠や、レバーで開く仕掛けがあります。</dd>
+            <dt>沼地の小屋</dt><dd>沼地の水辺に建つウィッチの小屋です。</dd>
+            <dt>イグルー</dt><dd>雪の地域で見つかる雪の家。一部には地下室があり、村人ゾンビを治すための道具があります。</dd>
+            <dt>旅路の遺跡</dt><dd>地上に少しだけ見える埋もれた遺跡。怪しげな砂利をブラシで払うと考古学のアイテムを見つけられます。</dd>
+            <dt>難破船</dt><dd>海中や海岸の船。チェストの中に、埋もれた宝を示す地図が入っている場合があります。</dd>
+            <dt>海底遺跡</dt><dd>暖かい海と冷たい海で外観が異なる廃墟です。暖かい海の遺跡の怪しげな砂から、スニッファーの卵が見つかることがあります。</dd>
+            <dt>埋もれた宝</dt><dd>海岸や海底の砂などの下に埋まったチェスト。コンジットの材料である海洋の心を得られます。</dd>
+            <dt>海底神殿</dt><dd>深い海のプリズマリン建築。ガーディアンとエルダーガーディアンが守り、スポンジの部屋ができる場合があります。</dd>
+            <dt>廃坑</dt><dd>地下に伸びる線路と木の支柱。チェスト付きトロッコや、洞窟グモのスポナーが見つかることがあります。荒野には別の外観があります。</dd>
+            <dt>要塞</dt><dd>エンダーアイで探す地下の建物。図書室などがあり、ポータルの部屋からジ・エンドへ進めます。</dd>
+            <dt>古代都市</dt><dd>ディープダークに生成される大規模な遺跡。スカルクを警戒しながら、チェストのスニーク速度上昇などを探せます。</dd>
+            <dt>試練の間（トライアルチャンバー）</dt><dd>地下に生成される銅と凝灰岩の施設。試練のスポナーの戦闘をこなし、対応する鍵で宝物庫の報酬を得られます。</dd>
+          </dl>
+        </div>
+        <div class="structure-group" id="nether-structures">
+          <h3>ネザーの構造物</h3>
+          <dl class="explore-directory">
+            <dt>ネザー要塞</dt><dd>ネザーレンガの橋と通路が目印。ブレイズロッド、ネザーウォート、ウィザースケルトンの頭蓋骨を探せます。</dd>
+            <dt>砦の遺跡</dt><dd>ブラックストーンの大きな砦。ピグリンブルートが宝を守り、ネザライト強化用の鍛冶型や「Pigstep」を探せます。</dd>
+            <dt>ネザーの化石</dt><dd>ソウルサンドの谷に埋まる骨ブロックの骨格。骨ブロックは骨粉の材料にもなります。</dd>
+          </dl>
+        </div>
+        <div class="structure-group" id="end-structures">
+          <h3>ジ・エンドの構造物</h3>
+          <dl class="explore-directory">
+            <dt>エンドシティとエンドシップ</dt><dd>外島に生成される塔。シュルカーが守り、一部の都市にはエリトラを載せた船が浮かびます。</dd>
+          </dl>
+        </div>
+        <div class="structure-group">
+          <h3>現世とネザーに共通する構造物</h3>
+          <dl class="explore-directory">
+            <dt>荒廃したポータル</dt><dd>壊れたネザーポータル。十分な黒曜石で枠を直せば起動できます。泣く黒曜石はポータルの枠として機能しません。</dd>
+          </dl>
+        </div>
+        <p class="explore-sources">公式資料 <a href="https://help.minecraft.net/hc/en-us/articles/360059615491-Rare-Structures-in-Minecraft">珍しい構造物</a> · <a href="https://www.minecraft.net/en-us/article/trails-tales-update-out-today-java">旅路の遺跡・考古学</a> · <a href="https://www.minecraft.net/en-us/article/trial-chamber">試練の間</a> · <a href="https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3">放棄されたキャンプと探検家の地図</a></p>
+      </section>
+
+      <section class="explore-section explore-references" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">参照資料</h2>
+        <p>確認日 <time datetime="2026-12-03">2026年12月3日</time>。バイオーム名と構造物の種類は、MojangのJava版26.3公式配布データおよび日本語表示データと照合しました。</p>
+        <ul>
+          <li><a href="https://www.minecraft.net/en-us/about-minecraft">Minecraft公式のゲーム紹介</a></li>
+          <li><a href="https://help.minecraft.net/hc/en-us/articles/360058743992-Minecraft-Differences-Between-Creative-Survival">Minecraft Helpのゲームモード一覧</a></li>
+          <li><a href="https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3">Java版26.3のリリースノート</a></li>
+          <li><a href="https://piston-meta.mojang.com/v1/packages/754b6bcf687e94523b96959bb4b55345144b4c70/26.3.json">Java版26.3の公式配布情報（JSON）</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer class="main-footer">
+    <div class="container">
+      <a class="explore-return" href="/home/minecraft/#about">Minecraftの紹介へ戻る</a>
+      <div class="fan-legal">
+        <p>非公式のMinecraftファンサイトです。MojangおよびMicrosoftによる承認・提携はありません。</p>
+        <a href="/home/license/" rel="license">利用条件・ライセンス</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
