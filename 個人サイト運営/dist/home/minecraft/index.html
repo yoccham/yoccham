@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="マインクラフト（Minecraft）のゲーム紹介、歴史、レッドストーン回路、バイオームBGMプレイヤー、おすすめMOD（黄昏の森、ブルースカイ、エーテル）を美麗なデザインで紹介するファンサイトです。">
+  <title>Minecraft World - 無限の創造と冒険のセカイ</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="music.css">
+  <link rel="stylesheet" href="redstone.css">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="world.css">
+  <script defer src="world.js"></script>
+</head>
+<body>
+
+  <!-- ナビゲーションバー (グラスモーフィズム) -->
+  <header id="main-header">
+    <nav class="nav-container">
+      <a href="#hero" class="logo" id="nav-logo">
+        <span class="logo-accent">MINECRAFT</span><span class="logo-sub">WORLD</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about" class="nav-link" id="link-about">ゲーム紹介</a></li>
+        <li><a href="#history" class="nav-link" id="link-history">歴史とアプデ</a></li>
+        <li><a href="#redstone" class="nav-link" id="link-redstone">レッドストーン回路</a></li>
+        <li><a href="#bgm" class="nav-link" id="link-bgm">バイオームBGM</a></li>
+        <li><a href="#mods" class="nav-link" id="link-mods">おすすめMOD</a></li>
+      </ul>
+      <button class="mobile-menu-toggle" id="menu-toggle" aria-label="メニューを開閉">
+        <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ヒーローセクション -->
+    <section id="hero" class="hero-section" style="background-image: linear-gradient(to bottom, rgba(10, 10, 12, 0.4), rgba(10, 10, 12, 0.95)), url('assets/hero-bg.png');">
+      <div class="hero-content">
+        <h1 class="hero-title animate-text">無限に広がる、<br><span class="highlight">あなただけの世界へ</span></h1>
+        <p class="hero-subtitle animate-text">一本の木を切り倒すことから始まり、やがて宇宙をも創造できるゲーム「マインクラフト」。その魅力的な深淵をここからのぞいてみましょう。</p>
+        <div class="hero-buttons">
+          <a href="#about" class="btn btn-primary" id="btn-explore">冒険をはじめる <i class="fas fa-chevron-right"></i></a>
+          <a href="#bgm" class="btn btn-secondary" id="btn-listen"><i class="fas fa-play"></i> BGMを聴く</a>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <span>SCROLL</span>
+        <div class="mouse-wheel"></div>
+      </div>
+    </section>
+
+    <!-- ゲーム紹介セクション -->
+    <section id="about" class="about-section section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="subtitle">ABOUT THE GAME</span>
+          <h2 class="section-title">マインクラフトとは？</h2>
+          <div class="header-line"></div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card reveal">
+            <div class="card-icon">
+              <i class="fas fa-cubes"></i>
+            </div>
+            <h3>自由な創造 (Build)</h3>
+            <p>土や木、石からダイヤモンドまで、世界はすべて「ブロック」で構成されています。これらを自由に配置し、質素な小屋から壮大な城、複雑な都市まで、あなたの想像力の限界まで建築することができます。</p>
+          </div>
+
+          <div class="about-card reveal">
+            <div class="card-icon">
+              <i class="fas fa-shield-halved"></i>
+            </div>
+            <h3>過酷な生存 (Survival)</h3>
+            <p>夜になると、暗闇からゾンビやスケルトン、クリーパーといったモンスターが現れます。食料を確保し、武器や防具を作り、安全なシェルターを確保して、過酷な夜を生き残りましょう。</p>
+          </div>
+
+          <div class="about-card reveal">
+            <div class="card-icon">
+              <i class="fas fa-compass"></i>
+            </div>
+            <h3>無限の探索 (Explore)</h3>
+            <p>世界はほぼ無限に生成されます。のどかな草原、灼熱の砂漠、雪深い山岳、そして不気味な地下洞窟。さらに、異次元である「ネザー」や「ジ・エンド」への旅があなたを待っています。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 歴史・バージョン紹介セクション -->
+    <section id="history" class="history-section section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="subtitle">HISTORY & UPDATES</span>
+          <h2 class="section-title">進化の歴史</h2>
+          <div class="header-line"></div>
+        </div>
+
+        <div class="timeline-container">
+          <!-- タイムラインのナビゲーション（ボタン） -->
+          <div class="timeline-nav" id="timeline-navigation">
+            <button class="time-btn active" data-ver="1.0" id="btn-ver-1.0">v1.0</button>
+            <button class="time-btn" data-ver="1.8" id="btn-ver-1.8">v1.8</button>
+            <button class="time-btn" data-ver="1.12" id="btn-ver-1.12">v1.12</button>
+            <button class="time-btn" data-ver="1.16" id="btn-ver-1.16">v1.16</button>
+            <button class="time-btn" data-ver="1.18" id="btn-ver-1.18">v1.18</button>
+            <button class="time-btn" data-ver="1.20" id="btn-ver-1.20">v1.20</button>
+            <button class="time-btn" data-ver="1.21" id="btn-ver-1.21">v1.21</button>
+          </div>
+
+          <!-- タイムラインのコンテンツ表示エリア -->
+          <div class="timeline-content-wrapper">
+            <div class="timeline-content active" id="content-1.0">
+              <div class="timeline-text">
+                <span class="ver-date">2011年11月18日 リリース</span>
+                <h3>バージョン 1.0 (正式リリース)</h3>
+                <p class="ver-codename">「正式リリース」</p>
+                <p class="ver-desc">長期間のベータテストを経て、ついにマインクラフトが正式リリースされました。このアップデートで、ゲームの最終目標となる「ジ・エンド」とボスモンスター「エンダードラゴン」が追加され、サバイバルモードに明確な「エンディング」が定義されました。また、ポーション醸造やエンチャントシステムもこのバージョンから実装されました。</p>
+                <ul class="ver-features">
+                  <li><i class="fas fa-check-circle"></i> エンド次元とエンダードラゴンの追加</li>
+                  <li><i class="fas fa-check-circle"></i> エンチャントおよびポーション醸造システム</li>
+                  <li><i class="fas fa-check-circle"></i> エンディングとエンドポエム</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-content" id="content-1.8">
+              <div class="timeline-text">
+                <span class="ver-date">2014年9月2日 リリース</span>
+                <h3>バージョン 1.8</h3>
+                <p class="ver-codename">「Bountiful Update (豊穣のアップデート)」</p>
+                <p class="ver-desc">ゲームプレイのカスタマイズ性を大きく広げた大型アップデート。海底神殿とそれを守る「エルダーガーディアン」が追加され、海洋探索の難易度と魅力が増しました。さらに、クリエイティブで役立つ「防具立て」や、コマンドブロックの強化、新ブロック「花崗岩・閃緑岩・安山岩」の追加など、建築やマップ制作の可能性が広がりました。</p>
+                <ul class="ver-features">
+                  <li><i class="fas fa-check-circle"></i> 海底神殿とガーディアンの追加</li>
+                  <li><i class="fas fa-check-circle"></i> 防具立て（アーマースタンド）の実装</li>
+                  <li><i class="fas fa-check-circle"></i> スキン仕様の変更（スリム腕モデルの追加）</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-content" id="content-1.12">
+              <div class="timeline-text">
+                <span class="ver-date">2017年6月7日 リリース</span>
+                <h3>バージョン 1.12</h3>
+                <p class="ver-codename">「World of Color Update (色彩の世界のアップデート)」</p>
+                <p class="ver-desc">建築勢に革命をもたらした、鮮やかな色彩のアップデート。それまでの暗いトーンのブロックに加え、鮮明なカラーを持つ「コンクリート」「コンクリートパウダー」「彩釉テラコッタ」が登場しました。また、進捗システム（実績のリニューアル）や、レシピブックの導入により、初心者にとっても遊びやすい設計に進化しました。</p>
+                <ul class="ver-features">
+                  <li><i class="fas fa-check-circle"></i> コンクリート、コンクリートパウダー、テラコッタブロックの追加</li>
+                  <li><i class="fas fa-check-circle"></i> 新エンティティ「オウム」の登場</li>
+                  <li><i class="fas fa-check-circle"></i> レシピブックと「進捗」システムの実装</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-content" id="content-1.16">
+              <div class="timeline-text">
+                <span class="ver-date">2020年6月23日 リリース</span>
+                <h3>バージョン 1.16</h3>
+                <p class="ver-codename">「Nether Update (ネザー・アップデート)」</p>
+                <p class="ver-desc">かつては荒涼とした溶岩の地獄だった「ネザー次元」を完全に作り直したアップデート。4つの固有のバイオーム（真紅の森、歪んだ森、ソウルサンドの谷、玄武岩の三角州）が追加され、ネザーでの永住が可能になりました。また、ダイヤモンドを超える最高強度の新素材「ネザライト」や、新種族「ピグリン」が登場しました。</p>
+                <ul class="ver-features">
+                  <li><i class="fas fa-check-circle"></i> ネザーにおける4種の新規バイオームと植生</li>
+                  <li><i class="fas fa-check-circle"></i> 最強鉱石「ネザライト」と防具強化システム</li>
+                  <li><i class="fas fa-check-circle"></i> ピグリンとの物々交換（交易）システム</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-content" id="content-1.18">
+              <div class="timeline-text">
+                <span class="ver-date">2021年11月30日 リリース</span>
+                <h3>バージョン 1.18</h3>
+                <p class="ver-codename">「Caves & Cliffs Part II (洞窟と崖: パート2)」</p>
+                <p class="ver-desc">マインクラフト史上最大級の地形生成エンジンの刷新。世界の上限高さが320マス、下限深さが-64マスまで拡張され、超巨大な山脈と、深度によって異なる地下洞窟（繁茂した洞窟、ドリップストーンの洞窟）が自然生成されるようになりました。これにより、探索のスケールが根本から変わりました。</p>
+                <ul class="ver-features">
+                  <li><i class="fas fa-check-circle"></i> 高度限界の拡張（Y=-64 から Y=320）</li>
+                  <li><i class="fas fa-check-circle"></i> 巨大な山脈と3Dノイズによる超美麗な洞窟生成</li>
+                  <li><i class="fas fa-check-circle"></i> バイオームと地形の高度非依存化</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-content" id="content-1.20">
+              <div class="timeline-text">
+                <span class="ver-date">2023年6月7日 リリース</span>
+                <h3>バージョン 1.20</h3>
+                <p class="ver-codename">「Trails & Tales (旅路と物語)」</p>
+                <p class="ver-desc">プレイヤー自身の「旅路」と「物語」を彩ることをテーマにしたアップデート。新バイオーム「桜の林」や、砂から古代の遺物を発掘する「考古学システム」が追加されました。また、ラクダやスニッファーといった新Mob、防具の見た目をカスタマイズできる「鍛冶テンプレート」が追加され、自己表現の幅がより広がりました。</p>
+                <ul class="ver-features">
+                  <li><i class="fas fa-check-circle"></i> 桜バイオームと桜の木材、竹ブロックの追加</li>
+                  <li><i class="fas fa-check-circle"></i> 考古学とブラシを使った遺跡発掘要素</li>
+                  <li><i class="fas fa-check-circle"></i> 防具の装飾（トリム）システムの導入</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-content" id="content-1.21">
+              <div class="timeline-text">
+                <span class="ver-date">2024年6月13日 リリース</span>
+                <h3>バージョン 1.21</h3>
+                <p class="ver-codename">「Tricky Trials (トリッキーな試練)」</p>
+                <p class="ver-desc">戦闘とマルチプレイの冒険にスポットを当てたアップデート。自動でクラフトを行う「全自動作業台」や、様々な戦闘の試練が待ち受ける「トライアルチャンバー」が登場。風の力を操る新Mob「ブリーズ」や、空中から強力な一撃を叩き込む新たな武器「メイス」が追加され、戦闘アクションが大幅に強化されました。</p>
+                <ul class="ver-features">
+                  <li><i class="fas fa-check-circle"></i> 迷宮ダンジョン「トライアルチャンバー」</li>
+                  <li><i class="fas fa-check-circle"></i> 待望の「全自動作業台（クラフター）」の実装</li>
+                  <li><i class="fas fa-check-circle"></i> 新武器「メイス」と落下攻撃アクション</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="home-circuit-link"><a href="history.html" class="btn btn-secondary">バージョンごとの詳しい年表を見る</a></div>
+      </div>
+    </section>
+
+    <!-- レッドストーン回路紹介セクション -->
+    <section id="redstone" class="redstone-section section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="subtitle">REDSTONE LABORATORY</span>
+          <h2 class="section-title">レッドストーン回路</h2>
+          <div class="header-line"></div>
+        </div>
+
+        <div class="redstone-container">
+          <div class="redstone-info reveal">
+            <h3>ゲーム内の電気システム</h3>
+            <p>レッドストーンは、マインクラフト内に存在する「電気回路」のような仕組みです。スイッチ（入力）から動力を送り、ピストンやライト（出力）を動かすことができます。これらを論理ゲートと組み合わせることで、自動化施設からコンピュータまで作成できます。</p>
+            
+            <!-- タブ切り替え用のナビ -->
+            <div class="redstone-tabs" id="redstone-tab-nav">
+              <button class="tab-btn active" aria-pressed="true" data-tab="parts" id="tab-btn-parts">基本パーツ</button>
+              <button class="tab-btn" data-tab="clock" id="tab-btn-clock" aria-pressed="false">クロック回路</button>
+              <button class="tab-btn" data-tab="harvester" aria-pressed="false" id="tab-btn-harvester">自動収穫機</button>
+              <button class="tab-btn" data-tab="door" aria-pressed="false" id="tab-btn-door">隠しピストンドア</button>
+            </div>
+          </div>
+
+          <!-- タブのコンテンツ表示 -->
+          <div class="redstone-display-panel reveal">
+            <div class="tab-content active" id="tab-parts">
+              <div class="display-grid">
+                <div class="circuit-explain">
+                  <h4>基本伝達・制御パーツ</h4>
+                  <p>回路を組むためのもっとも重要なパーツ群です。</p>
+                  <ul class="parts-list">
+                    <li><strong>レッドストーンダスト:</strong> 電力を伝える導線。15ブロック先まで信号を伝えます。</li>
+                    <li><strong>レッドストーントーチ:</strong> 信号の「出力源（電源）」であり、「否定（NOT）」の反転回路としても機能します。</li>
+                    <li><strong>レッドストーンリピーター:</strong> 信号をさらに15ブロック先に増幅・延長し、遅延（ディレイ）を与えることができます。</li>
+                    <li><strong>レッドストーンコンパレーター:</strong> 二つの信号の強度を比較・減算したり、チェストなどのインベントリ内蔵量を検知します。</li>
+                  </ul>
+                </div>
+                <div class="circuit-visual">
+                  <div class="pixel-art-grid">
+                    <div class="pixel-block redstone-dust lit"><span>ダスト</span></div>
+                    <div class="pixel-block redstone-repeater"><span>リピーター</span></div>
+                    <div class="pixel-block redstone-torch lit"><span>トーチ</span></div>
+                    <div class="pixel-block redstone-comparator"><span>コンパレーター</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="tab-clock">
+              <div class="display-grid">
+                <div class="circuit-explain">
+                  <h4>コンパレーター式クロック回路</h4>
+                  <p>減算モードのコンパレーターへ出力を戻して、定期的にオンとオフを切り替えます。レバーで止められます。</p>
+                  <a class="music-action" href="redstone-build.html?plan=clock&amp;source=home">材料と作り方を見る</a>
+                </div>
+                <div class="circuit-preview" data-circuit-preview="clock"></div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="tab-harvester">
+              <div class="display-grid">
+                <div class="circuit-explain">
+                  <h4>全自動サトウキビ収穫機</h4>
+                  <p>オブザーバーで3段目の成長を検知し、ピストンで2段目から上を刈ります。土の下のホッパー付きトロッコが回収します。</p>
+                  <a class="music-action" href="redstone-build.html?plan=cane&amp;source=home">材料と作り方を見る</a>
+                </div>
+                <div class="circuit-preview" data-circuit-preview="cane"></div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="tab-door">
+              <div class="display-grid">
+                <div class="circuit-explain">
+                  <h4>2×2 粘着ピストンドア</h4>
+                  <p>左右から4枚の壁材を押し引きして、幅2・高さ2の通路を開閉します。ピストンの段や配線がある高さを切り替えて見られます。</p>
+                  <a class="music-action" href="redstone-build.html?plan=piston-door&amp;source=home">材料と作り方を見る</a>
+                </div>
+                <div class="circuit-preview" data-circuit-preview="piston-door"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="home-circuit-link"><a href="redstone.html" class="btn circuit-primary">レッドストーン回路集を開く</a></div>
+      </div>
+    </section>
+
+    <section id="bgm" class="bgm-section section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="subtitle">BIOME MUSIC EXPERIENCE</span>
+          <h2 class="section-title">バイオーム環境音楽</h2>
+          <div class="header-line"></div>
+        </div>
+
+        <div class="player-container" id="biome-player">
+          <div class="player-visualizer-box">
+            <div class="visualizer-overlay">
+              <div class="disk-spinner" data-player-disc aria-hidden="true">
+                <i class="fas fa-record-vinyl"></i>
+              </div>
+              <div class="track-info" aria-live="polite">
+                <h3 data-player-title>Sweden</h3>
+                <p data-player-meta>C418</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="player-controls-box">
+            <div class="biome-selector" role="group" aria-label="バイオームと再生場面">
+              <button type="button" class="biome-btn active" data-biome="plains" aria-pressed="true">
+                <i class="fas fa-leaf" aria-hidden="true"></i> 草原
+              </button>
+              <button type="button" class="biome-btn" data-biome="nether" aria-pressed="false">
+                <i class="fas fa-fire" aria-hidden="true"></i> ネザー
+              </button>
+              <button type="button" class="biome-btn" data-biome="end" aria-pressed="false">
+                <i class="fas fa-star" aria-hidden="true"></i> ジ・エンド
+              </button>
+              <button type="button" class="biome-btn" data-biome="dark" aria-pressed="false">
+                <i class="fas fa-eye-slash" aria-hidden="true"></i> ディープダーク
+              </button>
+            </div>
+
+            <div class="track-selector-wrapper">
+              <label for="bgm-track-select">曲名</label>
+              <select id="bgm-track-select"></select>
+            </div>
+
+            <div class="music-transport">
+              <button type="button" class="music-action" id="btn-prev" aria-label="前の曲">
+                <i class="fas fa-step-backward" aria-hidden="true"></i>
+              </button>
+              <audio controls preload="none" aria-label="BGMの試聴"></audio>
+              <button type="button" class="music-action" id="btn-next-track" aria-label="次の曲">
+                <i class="fas fa-step-forward" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="music-note">試聴は約30秒です。<span>試聴音源：<a href="https://minecraft.wiki/w/Music" target="_blank" rel="noopener noreferrer">Minecraft Wiki</a></span></p>
+            <p class="music-error" data-player-error role="status"></p>
+          </div>
+        </div>
+        <div class="music-directory-link">
+          <a href="music.html#music-catalog" class="btn btn-primary">Minecraft 音楽の世界に踏み込む</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- おすすめMOD紹介セクション -->
+    <section id="mods" class="mods-section section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="subtitle">RECOMMENDED MODS</span>
+          <h2 class="section-title">おすすめMOD紹介</h2>
+          <div class="header-line"></div>
+        </div>
+
+        <!-- サブセクション 1: ディメンション追加おすすめMOD -->
+        <div class="mods-subsection-header reveal">
+          <h3><i class="fas fa-globe"></i> ディメンション追加おすすめMOD</h3>
+          <p>各Modの入り方、ボスの攻略、撮影したスクリーンショットを紹介します。</p>
+        </div>
+
+        <div class="mods-grid">
+          <!-- MOD 1: 黄昏の森 -->
+          <a href="twilight-forest.html" class="mod-card reveal accent-green" style="--card-bg: url('assets/screenshots/twilight-aurora-sky.webp');">
+            <div class="mod-card-overlay"></div>
+            <div class="mod-card-content">
+              <span class="mod-category">次元追加MOD</span>
+              <h3>黄昏の森<br><span class="mod-en">The Twilight Forest</span></h3>
+              <p class="mod-summary">永遠の黄昏に包まれた、神秘的で鬱蒼とした森の世界を追加するマインクラフトで最も有名なMODの一つ。</p>
+              
+              <div class="mod-details">
+                <div class="detail-item">
+                  <strong><i class="fas fa-map"></i> 追加バイオーム:</strong>
+                  <span>黒の森、氷河、巨大キノコの森、トゲの谷など</span>
+                </div>
+                <div class="detail-item">
+                  <strong><i class="fas fa-skull"></i> 固有のボス:</strong>
+                  <span>ナーガ、リッチ、ハイドラ、ウルガストなど</span>
+                </div>
+                <div class="detail-item">
+                  <strong><i class="fas fa-lightbulb"></i> 魅力:</strong>
+                  <span>丁寧な進行システム（実績に連動）と、探索を惹きつける数々のダンジョン。独自の装備や不思議なアイテムが手に入ります。</span>
+                </div>
+                <div class="detail-link-indicator">
+                  <span>詳細ページを見る</span> <i class="fas fa-arrow-right"></i>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- MOD 2: ブルースカイ -->
+          <a href="blue-skies.html" class="mod-card reveal accent-cyan" style="--card-bg: url('assets/screenshots/blue-everbright.webp');">
+            <div class="mod-card-overlay"></div>
+            <div class="mod-card-content">
+              <span class="mod-category">次元追加MOD</span>
+              <h3>ブルースカイ<br><span class="mod-en">Blue Skies</span></h3>
+              <p class="mod-summary">「エバーブライト」と「エバードーン」という、対照的な環境を持つ美しい二つの次元を追加するMOD。</p>
+              
+              <div class="mod-details">
+                <div class="detail-item">
+                  <strong><i class="fas fa-map"></i> 追加バイオーム:</strong>
+                  <span>常昼の寒冷世界「エバーブライト」、朝焼けが続く温暖世界「エバードーン」</span>
+                </div>
+                <div class="detail-item">
+                  <strong><i class="fas fa-skull"></i> 固有のボス:</strong>
+                  <span>召喚師、錬金術師、スターリット・クラッシャーなど</span>
+                </div>
+                <div class="detail-item">
+                  <strong><i class="fas fa-lightbulb"></i> 魅力:</strong>
+                  <span>独自グラフィックとアニメーション、専用BGMのクオリティが極めて高く、MOD独自の武器システムや精巧なダンジョン攻略が楽しめます。</span>
+                </div>
+                <div class="detail-link-indicator">
+                  <span>詳細ページを見る</span> <i class="fas fa-arrow-right"></i>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- MOD 3: エーテル -->
+          <a href="the-aether.html" class="mod-card reveal accent-gold" style="--card-bg: url('assets/screenshots/aether-golden-oak.webp');">
+            <div class="mod-card-overlay"></div>
+            <div class="mod-card-content">
+              <span class="mod-category">次元追加MOD</span>
+              <h3>エーテル<br><span class="mod-en">The Aether</span></h3>
+              <p class="mod-summary">マインクラフト黎明期から愛され続ける伝説的なMOD。雲の上に浮かぶ「天界（天空）」の世界へと旅立ちます。</p>
+              
+              <div class="mod-details">
+                <div class="detail-item">
+                  <strong><i class="fas fa-map"></i> 追加バイオーム:</strong>
+                  <span>青空と白い雲海に囲まれた空中庭園、黄金の並木道</span>
+                </div>
+                <div class="detail-item">
+                  <strong><i class="fas fa-skull"></i> 固有のボス:</strong>
+                  <span>スライダー（石のボス）、サン・スピリット、ヴァルキリーの女王</span>
+                </div>
+                <div class="detail-item">
+                  <strong><i class="fas fa-lightbulb"></i> 魅力:</strong>
+                  <span>ネザー（地獄）とは対極をなす神聖な天界。落下すると通常世界に落ちるスリルと、青銅・白銀・黄金のダンジョンシステムが秀逸です。</span>
+                </div>
+                <div class="detail-link-indicator">
+                  <span>詳細ページを見る</span> <i class="fas fa-arrow-right"></i>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div id="shaders" class="mods-subsection-header reveal shader-heading">
+          <h3><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> おすすめシェーダー</h3>
+          <p>光や水面の描画を変えるJava版向けの8パック。特徴を比べて、対応版や設定の違いを調べられます。</p>
+          <a href="shaders.html" class="btn btn-primary shader-picker-link">好みから影Modを探す</a>
+        </div>
+
+        <div class="mods-grid shader-project-grid">
+          <a href="bsl-shaders.html" class="mod-card shader-card reveal accent-cyan" style="--card-bg: url('assets/shader-previews/bsl-cover.webp');">
+            <div class="mod-card-overlay"></div>
+            <div class="mod-card-content">
+              <h3>BSL Shaders<br><span class="mod-en">CaptTatsu</span></h3>
+              <p class="mod-summary">光の筋と落ち着いた影を、空、水、材質まで細かく調整できるパックです。暖色の建築や、朝夕の景色を撮るときにも使えます。</p>
+              <div class="detail-link-indicator">詳しい設定と導入を見る</div>
+            </div>
+          </a>
+          <a href="complementary-shaders.html" class="mod-card shader-card reveal accent-purple" style="--card-bg: url('assets/shader-previews/complementary-cover.webp');">
+            <div class="mod-card-overlay"></div>
+            <div class="mod-card-content">
+              <h3>Complementary Shaders<br><span class="mod-en">Emin / Complementary Development</span></h3>
+              <p class="mod-summary">ReimaginedとUnboundは同系列のシェーダーです。雲・海・光の初期スタイルと、負荷を変えるプロファイルを別々に選べます。</p>
+              <div class="detail-link-indicator">詳しい設定と導入を見る</div>
+            </div>
+          </a>
+          <a href="seus.html" class="mod-card shader-card reveal accent-gold" style="--card-bg: url('assets/shader-previews/seus-cover.webp');">
+            <div class="mod-card-overlay"></div>
+            <div class="mod-card-content">
+              <h3>SEUS<br><span class="mod-en">Sonic Ether</span></h3>
+              <p class="mod-summary">Renewedは従来型のライティング、PTGIは光が面から回り込む間接光やレイトレース反射を実験する系統です。</p>
+              <div class="detail-link-indicator">詳しい設定と導入を見る</div>
+            </div>
+          </a>
+          <a href="makeup-ultra-fast.html" class="mod-card shader-card reveal accent-green" style="--card-bg: url('assets/shader-previews/makeup-cover.webp');">
+            <div class="mod-card-overlay"></div>
+            <div class="mod-card-content">
+              <h3>MakeUp – Ultra Fast<br><span class="mod-en">Javier Garduño (KDXavier)</span></h3>
+              <p class="mod-summary">個別に切れる効果が多く、軽い状態から自分の好きな水や色だけを足せるシェーダーです。</p>
+              <div class="detail-link-indicator">詳しい設定と導入を見る</div>
+            </div>
+          </a>
+          <a href="sildurs-vibrant-shaders.html" class="mod-card shader-card reveal accent-gold" style="--card-bg: url('assets/shader-previews/sildur-cover.webp');">
+            <div class="mod-card-overlay"></div>
+            <div class="mod-card-content">
+              <h3>Sildur’s Vibrant Shaders<br><span class="mod-en">Sildur</span></h3>
+              <p class="mod-summary">はっきりした色と光の筋、発光や反射を楽しめるパックです。LiteからExtremeまで配布ZIPを選び、負荷と見せたい効果を合わせます。</p>
+              <div class="detail-link-indicator">詳しい設定と導入を見る</div>
+            </div>
+          </a>
+          <a href="photon-shaders.html" class="mod-card shader-card reveal accent-cyan" style="--card-bg: url('assets/shader-previews/photon-cover.webp');">
+            <div class="mod-card-overlay"></div>
+            <div class="mod-card-content">
+              <h3>Photon Shaders<br><span class="mod-en">sixthsurge</span></h3>
+              <p class="mod-summary">雲、雨、浅瀬、洞窟を歩くときの見やすさを調整できる、半写実的なシェーダーです。</p>
+              <div class="detail-link-indicator">詳しい設定と導入を見る</div>
+            </div>
+          </a>
+          <a href="vanilla-plus-shader.html" class="mod-card shader-card reveal accent-green" style="--card-bg: url('assets/shader-previews/vanilla-plus-cover.webp');">
+            <div class="mod-card-overlay"></div>
+            <div class="mod-card-content">
+              <h3>Vanilla Plus Shader<br><span class="mod-en">RRe36</span></h3>
+              <p class="mod-summary">バニラの色と雲の形を残しつつ、影、色の変化、任意の水面反射を足せるパックです。</p>
+              <div class="detail-link-indicator">詳しい設定と導入を見る</div>
+            </div>
+          </a>
+          <a href="potato-shaders.html" class="mod-card shader-card reveal accent-green" style="--card-bg: url('assets/shader-previews/potato-cover.webp');">
+            <div class="mod-card-overlay"></div>
+            <div class="mod-card-content">
+              <h3>Potato Shaders<br><span class="mod-en">RRe36</span></h3>
+              <p class="mod-summary">重い動的な影を省き、色や発光、霧を調整できる軽量パックです。少し色を整えたい旧版の環境で候補になります。</p>
+              <div class="detail-link-indicator">詳しい設定と導入を見る</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>MINECRAFT WORLD</h3>
+          <p>Minecraftの魅力を伝える非公式紹介ファンサイトです。</p>
+        </div>
+        <div class="footer-links">
+          <h4>クイックリンク</h4>
+          <ul>
+            <li><a href="#about">ゲーム紹介</a></li>
+            <li><a href="#history">歴史とアプデ</a></li>
+            <li><a href="#redstone">レッドストーン</a></li>
+            <li><a href="#bgm">バイオームBGM</a></li>
+            <li><a href="#mods">おすすめMOD</a></li>
+          </ul>
+        </div>
+        <div class="footer-disclaimer">
+          <h4>免責事項</h4>
+          <p>当サイトは個人によるファンサイトであり、Mojang StudiosおよびMicrosoft社とは一切関係ありません。MinecraftはMojang Synergies ABの商標です。</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Minecraft World Fan. Built for Minecraft lovers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="redstone-data.js"></script>
+  <script src="redstone.js"></script>
+  <script src="music-data.js"></script>
+  <script src="music-player.js"></script>
+</body>
+</html>

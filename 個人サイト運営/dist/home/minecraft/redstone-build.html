@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>回路の作り方 | Minecraft World</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="music.css">
+  <link rel="stylesheet" href="redstone.css">
+  <script defer src="redstone-data.js"></script>
+  <script defer src="redstone.js"></script>
+  <link rel="stylesheet" href="world.css">
+  <script defer src="world.js"></script>
+</head>
+<body class="music-page circuit-page">
+  <header id="main-header">
+    <nav class="nav-container music-navbar" aria-label="サイト">
+      <a href="index.html" class="logo"><span class="logo-accent">MINECRAFT</span><span class="logo-sub">WORLD</span></a>
+      <a href="redstone.html#circuit-catalog" class="music-back" data-back-to-circuits>回路の一覧に戻る</a>
+    </nav>
+  </header>
+  <main>
+    <section class="music-hero circuit-hero circuit-build-hero" aria-labelledby="build-heading">
+      <div class="container">
+        <h1 id="build-heading">回路の作り方</h1>
+        <p id="build-intro">Java版 26.3</p>
+        <p id="build-level"></p>
+      </div>
+    </section>
+    <div class="container circuit-content">
+      <p id="build-missing" hidden>指定された回路を見つけられませんでした。回路の一覧から選び直してください。</p>
+      <noscript><p>回路の配置図と手順を見るにはJavaScriptを有効にしてください。</p></noscript>
+      <article id="circuit-build" hidden>
+        <section aria-labelledby="plan-title">
+          <h2 id="plan-title">実際のブロック配置</h2>
+          <p>図は上から見た向きです。上が北、右が東で、Xは東、Zは南へ増えます。高さ（Y）を切り替えて、同じX・Zの位置に重ねます。空欄にはブロックを置かず、矢印が示す向きの説明はマスの下で確認できます。</p>
+          <div id="build-diagram"></div>
+        </section>
+        <div class="build-columns">
+          <section aria-labelledby="materials-title"><h2 id="materials-title">用意するもの</h2><ul id="build-materials"></ul></section>
+          <section aria-labelledby="steps-title"><h2 id="steps-title">作り方と動作確認</h2><ol id="build-steps"></ol></section>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="main-footer music-footer"><div class="container"><a class="music-back" href="redstone.html#circuit-catalog" data-back-to-circuits>回路の一覧に戻る</a></div></footer>
+</body>
+</html>

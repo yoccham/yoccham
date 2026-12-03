@@ -1,0 +1,50 @@
+.sounds-hero {
+  min-height: 23rem;
+  background: linear-gradient(90deg, #071b1a 5%, #081921bd 62%, #081320a8), url('assets/hero-bg.png') center 46% / cover;
+}
+.sounds-hero .catalog-links { justify-content: center; }
+.sound-content { padding-block: 2.5rem 4rem; }
+.sound-toolbar { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; }
+.sound-toolbar label, .sound-options label { display: grid; gap: .25rem; color: #c2d1d2; font-size: .9rem; }
+.sound-section { padding-top: 2.5rem; scroll-margin-top: 8.2rem; }
+.sound-section h2 { color: #edf6f4; margin-bottom: .45rem; }
+.sound-section > p { max-width: 54rem; color: #c2d1d2; }
+.sound-options { display: flex; flex-wrap: wrap; align-items: end; gap: .7rem 1rem; margin-block: 1rem; }
+.sound-options input:not([type=range]), .sound-options select, .mob-card-player select {
+  background: #101b22;
+  color: #f1f7f7;
+  border: 1px solid #394c50;
+  border-radius: .35rem;
+  padding: .45rem .55rem;
+  min-width: 0;
+  font: inherit;
+}
+.sound-options input[type=range], .sound-toolbar input { accent-color: #6fd284; }
+.sound-options output { color: #94dfae; }
+.sound-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: .8rem; margin: 1rem 0; padding: 0; }
+.sound-card {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: .55rem;
+  padding: .85rem;
+  border: 1px solid #293b3e;
+  border-radius: .7rem;
+  background: #121f24;
+}
+.sound-card-header { display: flex; align-items: center; min-width: 0; gap: .65rem; }
+.sound-card-header img { border-radius: .4rem; flex-shrink: 0; object-fit: contain; image-rendering: pixelated; padding: .25rem; background: #0d171a; }
+.sound-card-header h3 { color: #edf6f4; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.sound-card-header p, .sound-card-note { color: #aebfc3; font-size: .82rem; }
+.mob-card-player { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: .4rem; }
+.mob-card-player select { width: 100%; font-size: .8rem; }
+.sound-play { min-width: 3rem; white-space: nowrap; }
+@media (max-width: 560px) {
+  .sound-toolbar { grid-template-columns: minmax(0, 1fr) auto; }
+  .sound-section { scroll-margin-top: 11rem; }
+  .sound-toolbar > p { grid-column: 1 / -1; }
+  .sound-grid { grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr)); }
+  .mob-grid { grid-template-columns: 1fr; }
+  .sound-card-header img { width: 45px; height: 45px; }
+}

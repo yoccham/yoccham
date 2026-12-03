@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="グロウストーンの門の先には浮島が連なる天空の世界。現地の素材で装備を整え、モアで島を渡りながら、青銅・銀・金のダンジョンを巡ります。">
+  <title>エーテル | Minecraft World</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mod-detail.css">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="world.css">
+  <script defer src="world.js"></script>
+  <link rel="stylesheet" href="guide-reference.css">
+  <script defer src="guide-reference.js"></script>
+</head>
+<body>
+
+  <!-- ナビゲーションバー -->
+  <header id="main-header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo" id="nav-logo">
+        <span class="logo-accent">MINECRAFT</span><span class="logo-sub">WORLD</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#about" class="nav-link">ゲーム紹介</a></li>
+        <li><a href="index.html#history" class="nav-link">歴史とアプデ</a></li>
+        <li><a href="index.html#redstone" class="nav-link">レッドストーン回路</a></li>
+        <li><a href="index.html#bgm" class="nav-link">バイオームBGM</a></li>
+        <li><a href="index.html#mods" class="nav-link" id="link-mods">おすすめMOD</a></li>
+      </ul>
+      <button class="mobile-menu-toggle" id="menu-toggle" aria-label="メニューを開閉">
+        <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main class="guide-page guide-reference accent-gold">
+    <section class="mod-detail-hero guide-hero" style="--guide-image: url('assets/screenshots/aether-golden-oak.webp')">
+      <div class="mod-detail-hero-content">
+        <a href="index.html#mods" class="back-link guide-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> MOD一覧に戻る</a>
+        <p class="mod-detail-category">ディメンション追加MOD</p>
+        <h1 class="mod-detail-title">エーテル<span class="mod-detail-en">The Aether</span></h1>
+        <p class="mod-detail-tagline">グロウストーンの門の先には浮島が連なる天空の世界。現地の素材で装備を整え、モアで島を渡りながら、青銅・銀・金のダンジョンを巡ります。</p>
+        <p class="guide-author">開発者 The Aether Team</p>
+        <div class="mod-detail-actions">
+          <a href="https://www.curseforge.com/minecraft/mc-mods/the-aether" target="_blank" rel="noopener noreferrer" class="btn btn-primary">CurseForgeで配布版を確認</a>
+          <a href="https://modrinth.com/mod/aether" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Modrinth</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="mod-detail-content section-padding">
+      <div class="container">
+        <nav class="guide-nav" aria-label="このページの目次"><a href="#setup">導入・対応版</a><a href="#start">入口</a><a href="#explore">攻略の概要</a><a href="#bosses">ボス・宝箱</a><a href="#field">浮島と生き物</a><a href="#items">基本アイテム</a><a href="#workshop">詳しいアイテム図鑑</a><a href="#gear">装備とアクセサリー</a><a href="#tips">詰まったとき</a><a href="#more">進行トラブル</a><a href="#screenshots">スクリーンショット</a></nav>
+        
+
+        <section class="detail-section guide-section" id="setup">
+          <div class="detail-section-header"><h2>導入・対応版・依存Mod</h2></div>
+          <p class="guide-note">攻略とアイテムの基準は Java版 1.21.1 の The Aether 1.5.10 NeoForge版。初代のクラシック版、The Aether II、追加アドオンでは仕様やダンジョンが異なります。</p><div class="guide-table-scroll"><table class="guide-table guide-stack"><thead><tr><th scope="col">Minecraft</th><th scope="col">ローダーと例</th><th scope="col">確認すること</th></tr></thead><tbody>
+              <tr><th scope="row">Java 1.21.1</th><td data-label="ローダーと例">NeoForge 1.5.10／Fabric 1.5.11</td><td data-label="確認すること">1.21.1用のoωo（owo-lib）を依存欄から選びます。確認した配布ファイルはAccessoriesとCumulusを同梱します。</td></tr>
+              <tr><th scope="row">Java 1.20.1</th><td data-label="ローダーと例">Forge／NeoForge世代の1.5.2など</td><td data-label="確認すること">依存関係の構成が1.21.1と異なります。普段使うModpackの指定バージョンを優先します。</td></tr>
+              <tr><th scope="row">マルチプレイ</th><td data-label="ローダーと例">クライアントとサーバーで同じMod構成</td><td data-label="確認すること">アクセサリー枠や世界の生成はサーバー側も関係します。現地の設定が分からない場合はシングルの新規ワールドと比較します。</td></tr>
+            </tbody></table></div><ol class="guide-steps"><li><h3>ローダーを選ぶ</h3><p>本体・ローダー・依存Modの版を合わせ、使うプロファイルの <code>mods</code> にJARを入れます。最初にMod一覧とアクセサリー欄が開けることを確認します。</p></li><li><h3>門を組む</h3><p>最小なら外枠が横4×高さ5の縦長。グロウストーンは角を省略できます。枠の内側へ水バケツを使い、通過後は現地ポータルのX・Y・Zを控えます。</p></li><li><h3>浮島で初動を作る</h3><p>拠点を島の縁から離し、木の道具→ホーリーストーン→アンブロシウムとザナイトの順に確保。浮島を渡る前に橋の欄干と予備のパラシュートを用意します。</p></li></ol>
+        </section>
+
+        <section class="detail-section guide-section" id="start">
+          <div class="detail-section-header">
+            <i class="fas fa-door-open" aria-hidden="true"></i>
+            <h2>天空への入口と最初の装備</h2>
+          </div>
+          <ol class="guide-steps"><li><h3>グロウストーンの門を作る</h3><p>ネザーゲートと同じ形の縦長の枠をグロウストーンで組み、内側に水バケツで水を置きます。</p></li>
+<li><h3>浮島で道具を作り直す</h3><p>スカイルートの木を集めて最初の道具を作り、ホーリーストーンや鉱石を掘ります。アンブロシウムのたいまつは現地の照明に、ザナイトは道具や防具の素材になります。</p></li>
+<li><h3>島を安全に渡る手段を用意する</h3><p>足場や落下対策を持って出かけましょう。空の移動にはモアが活躍します。卵を孵化させて育て、鞍を付けると乗れます。</p></li></ol>
+        </section>
+        
+        <section class="detail-section guide-section" id="explore">
+          <div class="detail-section-header">
+            <i class="fas fa-map" aria-hidden="true"></i>
+            <h2>3種類のダンジョンと装備</h2>
+          </div>
+          <div class="feature-grid"><div class="feature-card"><h3>青銅｜スライダー</h3><p>大きな浮島の側面に地下迷宮の入口が見えます。罠やミミックに注意して奥へ進み、スライダーにはツルハシで攻撃します。倒すと青銅の鍵が手に入ります。</p></div>
+<div class="feature-card"><h3>銀｜ヴァルキリーの女王</h3><p>柱が並ぶ神殿が目印です。ヴァルキリーとの戦いで集めた勝利のメダル10枚を女王に渡すと決闘が始まります。</p></div>
+<div class="feature-card"><h3>金｜サン・スピリット</h3><p>黄金色のオークが生える丸い浮島を探します。奥のサン・スピリットが撃つ冷たい弾を打ち返してダメージを与えます。クリア前はこの次元でベッドによる睡眠が制限されます。</p></div>
+<div class="feature-card"><h3>アクセサリーと伝承の書</h3><p>指輪などのアクセサリーは専用欄に装備します。用途が分からないアイテムは伝承の書で確認できます。</p></div></div>
+        </section>
+        
+
+        <section class="detail-section guide-section" id="bosses">
+          <div class="detail-section-header"><h2>青銅・銀・金のダンジョン完全ルート</h2></div>
+          <p class="guide-note">青銅→銀→金は装備を整える目安です。青銅の鍵で銀の入口を開ける方式ではありません。鍵は同じランクの報酬箱に使います。</p><div class="guide-pills"><a href="#aether-bronze">青銅のダンジョン</a><a href="#aether-silver">銀のダンジョン</a><a href="#aether-gold">金のダンジョン</a></div><div class="guide-records"><details id="aether-bronze" open>
+              <summary>青銅のダンジョン<small>地下迷宮｜スライダー</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>探し方</dt><dd>浮島の側面を回って、天然の洞窟とは素材が異なる迷宮の入口を探します。崖際を回る間は飛び道具に押し出されないよう、島の内側で歩きます。</dd><dt>道中</dt><dd>不自然な宝箱はミミックの可能性があります。開ける前に後退できる廊下を残し、触れると動く石の敵がいないか周りを確認します。</dd><dt>戦闘</dt><dd>ツルハシで攻撃します。部屋の中央付近で四方向の逃げ道を持ち、突進先から横へ外れ、止まったときに叩きます。耐久力に不安があれば予備のツルハシを。</dd><dt>報酬</dt><dd>青銅の鍵で報酬箱を開けます。斥候系の装備、反発の盾、雲の杖、フェニックスの弓、ランスやハンマーなどが候補です。どれが出るかは宝箱ごとに変わります。</dd></dl>
+              </div>
+            </details>
+            <details id="aether-silver">
+              <summary>銀のダンジョン<small>柱の神殿｜ヴァルキリーの女王</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>探し方</dt><dd>島上の明るい柱と天使の石で組まれた神殿。通常の部屋と、女王のいる区画を探索して区別します。</dd><dt>開始条件</dt><dd>通常のヴァルキリーと戦い、勝利のメダルを10枚そろえます。女王に渡すまでは準備に使えるので、食料と武器を整えてから開始します。</dd><dt>戦闘</dt><dd>テレポートで姿が消えたら追い回さず、次の位置を見て向き直ります。広い床を使い、後方や足元の危険を減らしてから隙を攻めます。</dd><dt>報酬</dt><dd>銀の鍵で宝箱を開けます。ヴァルキリー装備、稲妻の剣、再生の石、透明化のマントなど。宝箱の種類と抽選により中身が変わります。</dd></dl>
+              </div>
+            </details>
+            <details id="aether-gold">
+              <summary>金のダンジョン<small>金色の浮島｜サン・スピリット</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>探し方</dt><dd>黄金色のオークのある丸い島と、熱を感じさせる建材の入口を目印にします。普通の黄金色の木を見つけたら、島の形と入口も確認します。</dd><dt>戦闘</dt><dd>熱い弾をよけながら、色の違う冷たい弾を打ち返します。弾と自分とボスが斜めに並ぶと返しにくいので、立ち位置をずらしてから狙います。湧いた敵は早めに処理します。</dd><dt>報酬と世界</dt><dd>金の鍵に加え、フェニックス装備や命の欠片が候補。サン・スピリット撃破後は時間の扱いが変わり、太陽の祭壇の利用に進めます。マルチでは使用権限も確認します。</dd></dl>
+              </div>
+            </details></div>
+        </section>
+
+        <section class="detail-section guide-section" id="field">
+          <div class="detail-section-header"><h2>浮島の移動・動物・生存</h2></div>
+          <div class="guide-table-scroll"><table class="guide-table guide-stack"><thead><tr><th scope="col">状況</th><th scope="col">見分け方・使い方</th><th scope="col">移動や戦闘のヒント</th></tr></thead><tbody>
+              <tr><th scope="row">白・青・金のエアクラウド</th><td data-label="見分け方・使い方">白は冷たい雲。青はバウンド、金は繰り返し使えるパラシュートの素材になります。</td><td data-label="移動や戦闘のヒント">最初の探索で青い雲を唯一の足場にしないようにします。跳ねた後の着地点を見てから使います。</td></tr>
+              <tr><th scope="row">モアの3色</th><td data-label="見分け方・使い方">青は空中ジャンプ上限3、白は4、黒は8。孵化器で卵をかえし、空腹のひなにエイコーの花びらを与えます。</td><td data-label="移動や戦闘のヒント">足場が十分にある所で試乗し、踏み切り直後にジャンプを使い切らないようにします。野生と育てた個体を区別します。</td></tr>
+              <tr><th scope="row">フライング・ピッグ／フライング・カウ</th><td data-label="見分け方・使い方">羽のある家畜。用途と必要な鞍は伝承の書で確認します。</td><td data-label="移動や戦闘のヒント">移動用の個体は崖から離れた囲いに入れ、橋で無理にすれ違わないようにします。</td></tr>
+              <tr><th scope="row">ゼファー・コカトリス</th><td data-label="見分け方・使い方">島の外のゼファーは吹き飛ばしに注意。コカトリスの毒には回復・解毒手段を用意。</td><td data-label="移動や戦闘のヒント">敵に背を向けたまま崖へ下がらず、横方向に逃げる余白を空けて探索します。</td></tr>
+              <tr><th scope="row">スウェット／エイコーの植物</th><td data-label="見分け方・使い方">跳ねるスウェットや、ダーツを撃つ植物です。</td><td data-label="移動や戦闘のヒント">植物を見かけたときは正面の直線を避けます。モア用の花びらは拠点で別に確保しておきます。</td></tr>
+              <tr><th scope="row">落下して次元を出た</th><td data-label="見分け方・使い方">深く落ちるとオーバーワールド側へ戻ることがあります。</td><td data-label="移動や戦闘のヒント">戻った先でも落下は続き得るので、緊急用のパラシュートと足場を常にすぐ使える場所に入れます。</td></tr>
+            </tbody></table></div>
+        </section>
+
+        <section class="detail-section guide-section" id="items">
+          <div class="detail-section-header">
+            <i class="fas fa-toolbox" aria-hidden="true"></i>
+            <h2>アイテムの使い方</h2>
+          </div>
+          <div class="guide-item-grid">
+            <article class="guide-item">
+              <span class="guide-item-type">導入</span>
+              <h3>伝承の書</h3>
+              <p class="guide-item-name">Book of Lore</p>
+              <dl>
+                <dt>入手</dt><dd>標準設定では、初めてエーテルに入ったときに受け取ります。本と火打石でも作れます。</dd>
+                <dt>使い方</dt><dd>本を開き、知りたいアイテムを専用の枠に置きます。知らない素材や装備を拾って用途が分からないときに、手元で調べられます。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">探索準備</span>
+              <h3>アンブロシウムの欠片</h3>
+              <p class="guide-item-name">Ambrosium Shard</p>
+              <dl>
+                <dt>入手</dt><dd>浮島でアンブロシウム鉱石を見つけて採掘します。</dd>
+                <dt>使い方</dt><dd>バニラのたいまつが消えるエーテルでは、欠片から作るアンブロシウムのたいまつが照明になります。欠片は祭壇の燃料にも使います。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">移動</span>
+              <h3>冷たい雲のパラシュート</h3>
+              <p class="guide-item-name">Cold Parachute</p>
+              <dl>
+                <dt>入手</dt><dd>白いコールド・エアクラウド（Cold Aercloud）を集めて作ります。</dd>
+                <dt>使い方</dt><dd>島の端を踏み外したときに、持ち物欄から手に取って空中で使うと落下を緩められます。橋を渡る前にすぐ持てる場所へ入れておきます。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">移動</span>
+              <h3>モアの卵と孵化器</h3>
+              <p class="guide-item-name">Moa Egg / Incubator</p>
+              <dl>
+                <dt>入手</dt><dd>モアが落とす卵と、燃料に使うアンブロシウムのたいまつを用意します。</dd>
+                <dt>使い方</dt><dd>孵化器に卵とたいまつを入れます。ひなが空腹で粒を出したときにエイコーの花びらを与えて育て、成長したら鞍を付けます。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">装備</span>
+              <h3>祭壇</h3>
+              <p class="guide-item-name">Altar</p>
+              <dl>
+                <dt>入手</dt><dd>ホーリーストーンとザナイト宝石で作ります。</dd>
+                <dt>使い方</dt><dd>素材とアンブロシウムの燃料を入れると、グラビタイト鉱石などの加工や装備の修理ができます。加工したグラビタイトは同素材の道具や防具に使います。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">進行</span>
+              <h3>勝利のメダル</h3>
+              <p class="guide-item-name">Victory Medal</p>
+              <dl>
+                <dt>入手</dt><dd>銀のダンジョンにいるヴァルキリーを倒すと手に入ります。</dd>
+                <dt>使い方</dt><dd>10枚集めてヴァルキリーの女王に渡すと決闘が始まります。普通のヴァルキリーを倒した後に、残り枚数を確認してから女王の部屋へ向かいます。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">報酬</span>
+              <h3>青銅・銀・金の鍵</h3>
+              <p class="guide-item-name">Dungeon Keys</p>
+              <dl>
+                <dt>入手</dt><dd>各ダンジョンにいるスライダー、ヴァルキリーの女王、サン・スピリットを倒します。</dd>
+                <dt>使い方</dt><dd>倒したボスに対応する宝箱へ使います。ボス戦を終えたら鍵を拾い、同じダンジョン内の宝箱を探します。</dd>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+
+        <section class="detail-section guide-section" id="workshop">
+          <div class="detail-section-header"><h2>アイテム・加工設備の図鑑</h2></div>
+          <div data-guide-lookup>
+          <div class="guide-lookup" hidden><label for="guide-search-aether">アイテム名・使い道を検索
+            <input type="search" id="guide-search-aether" placeholder="ゲーム内の名前・英語名・用途">
+          </label><output for="guide-search-aether" aria-live="polite"></output></div>
+          <div class="guide-table-scroll"><table class="guide-table guide-stack"><caption>1.21.1世代の設備・移動・報酬のアイテム</caption><thead><tr><th scope="col">アイテム・設備</th><th scope="col">入手場所・組み方</th><th scope="col">用途・つまずきやすい点</th></tr></thead><tbody>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-skyroot_pickaxe.png" alt="" loading="lazy" width="36" height="36"><span>スカイルートのツルハシ<span class="guide-name-en">Skyroot Pickaxe</span></span></span></th><td data-label="入手場所・組み方">スカイルート材と棒で作る。</td><td data-label="用途・つまずきやすい点">最初の石を掘る。スカイルートの道具には対応する自然生成ブロックなどのドロップを増やす特性があるが、上位鉱石には採掘段階の合う道具を使う。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-holystone_pickaxe.png" alt="" loading="lazy" width="36" height="36"><span>ホーリーストーンのツルハシ<span class="guide-name-en">Holystone Pickaxe</span></span></span></th><td data-label="入手場所・組み方">浮島のホーリーストーンから。</td><td data-label="用途・つまずきやすい点">採掘の基礎と青銅攻略の予備。鉱石の採掘に必要な段階はゲーム内表示を確認。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-ambrosium_shard.png" alt="" loading="lazy" width="36" height="36"><span>アンブロシウムの欠片<span class="guide-name-en">Ambrosium Shard</span></span></span></th><td data-label="入手場所・組み方">アンブロシウム鉱石や戦利品。</td><td data-label="用途・つまずきやすい点">現地のたいまつと祭壇燃料。暗い島で消費する分と、加工の燃料を箱で分けておく。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-ambrosium_torch.png" alt="" loading="lazy" width="36" height="36"><span>アンブロシウムのたいまつ<span class="guide-name-en">Ambrosium Torch</span></span></span></th><td data-label="入手場所・組み方">アンブロシウムの欠片と棒。</td><td data-label="用途・つまずきやすい点">照明と孵化器の燃料。モアを複数育てるなら遠征の照明とは別枠に。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-zanite_gemstone.png" alt="" loading="lazy" width="36" height="36"><span>ザナイト宝石<span class="guide-name-en">Zanite Gemstone</span></span></span></th><td data-label="入手場所・組み方">地中のザナイト鉱石。</td><td data-label="用途・つまずきやすい点">防具・道具・祭壇の中心材。手に入ってすぐ装備に使い切らず、加工用を残す。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-gravitite_ore.png" alt="" loading="lazy" width="36" height="36"><span>グラビタイト<span class="guide-name-en">Gravitite Ore / Enchanted Gravitite</span></span></span></th><td data-label="入手場所・組み方">鉱脈を探し、祭壇で鉱石を加工。</td><td data-label="用途・つまずきやすい点">鉱石は上に浮くので真上の抜けを塞いで回収。加工済みブロックは装備素材で、信号を受けると上へ移動する。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-altar_side.png" alt="" loading="lazy" width="36" height="36"><span>祭壇<span class="guide-name-en">Altar</span></span></span></th><td data-label="入手場所・組み方">ホーリーストーン8個でザナイトを囲む。</td><td data-label="用途・つまずきやすい点">アンブロシウムを燃料に、グラビタイト等の加工、対応する道具の修理。機械のレシピ欄で処理できるものを確かめる。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-freezer_top.png" alt="" loading="lazy" width="36" height="36"><span>冷凍機<span class="guide-name-en">Freezer</span></span></span></th><td data-label="入手場所・組み方">上段ホーリーストーン3、中段はホーリーストーンでアイスストーンを挟み、下段にスカイルートの板材3。</td><td data-label="用途・つまずきやすい点">アイスストーンを燃料に冷凍レシピを実行。フェニックス系を冷やす用途など、燃料と加工する物を取り違えない。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-incubator_top.png" alt="" loading="lazy" width="36" height="36"><span>孵化器<span class="guide-name-en">Incubator</span></span></span></th><td data-label="入手場所・組み方">ホーリーストーン8個でアンブロシウムのたいまつを囲む。</td><td data-label="用途・つまずきやすい点">卵とアンブロシウムのたいまつを入れる。孵化前に囲いを作り、ひな用の花びらを手元に用意。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><span>青いモアの卵<span class="guide-name-en">Blue Moa Egg</span></span></span></th><td data-label="入手場所・組み方">モアやダンジョンの宝箱から。</td><td data-label="用途・つまずきやすい点">孵化器でかえす。卵の色で育った個体の空中ジャンプ上限が変わる。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-aechor_petal.png" alt="" loading="lazy" width="36" height="36"><span>エイコーの花びら<span class="guide-name-en">Aechor Petal</span></span></span></th><td data-label="入手場所・組み方">エイコーの植物。</td><td data-label="用途・つまずきやすい点">孵化器で育て始めたひなが空腹になったタイミングで与える。自分で使う食料とは分けて保管。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-cold_parachute.png" alt="" loading="lazy" width="36" height="36"><span>冷たい雲のパラシュート<span class="guide-name-en">Cold Parachute</span></span></span></th><td data-label="入手場所・組み方">白いコールド・エアクラウドを2×2に作業台で並べる。</td><td data-label="用途・つまずきやすい点">通常は1回分。島間を渡る前にホットバーへ。使う方向と着地予定を先に見る。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-golden_parachute.png" alt="" loading="lazy" width="36" height="36"><span>金色の雲のパラシュート<span class="guide-name-en">Golden Parachute</span></span></span></th><td data-label="入手場所・組み方">金色のエアクラウド4個。</td><td data-label="用途・つまずきやすい点">基準版は20回使用できる。何度も島を渡る日には金色を優先し、壊れそうなら白を予備に。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-book_of_lore.png" alt="" loading="lazy" width="36" height="36"><span>伝承の書<span class="guide-name-en">Book of Lore</span></span></span></th><td data-label="入手場所・組み方">最初の入場時の配布や、普通の本1冊と、火打石・グロウストーンダスト・アンブロシウムの欠片のいずれか1個。形は自由。</td><td data-label="用途・つまずきやすい点">知らない道具を本の枠に置く。装備枠やアイテムの特殊効果が分からないとき、UI内で確認できる。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-skyroot_remedy_bucket.png" alt="" loading="lazy" width="36" height="36"><span>治療のバケツ<span class="guide-name-en">Skyroot Remedy Bucket</span></span></span></th><td data-label="入手場所・組み方">スカイルートの毒入りバケツを、アンブロシウムを燃料にした祭壇で加工する。銀のダンジョンの道中の宝箱からも手に入る。</td><td data-label="用途・つまずきやすい点">飲むとエーテルの致死性の毒を治せる。毒入りの材料バケツと見分けて、治療用だけをホットバーに置く。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-enchanted_berry.png" alt="" loading="lazy" width="36" height="36"><span>アンチャントしたベリー<span class="guide-name-en">Enchanted Berry</span></span></span></th><td data-label="入手場所・組み方">低木から採った青いベリーを、アンブロシウムを燃料にした祭壇で加工。</td><td data-label="用途・つまずきやすい点">生の青いベリーより満腹度を大きく回復する。遠征食に加工し、祭壇の燃料が少ない間は必要な分ずつ用意。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-shield_of_repulsion.png" alt="" loading="lazy" width="36" height="36"><span>反発の盾<span class="guide-name-en">Shield of Repulsion</span></span></span></th><td data-label="入手場所・組み方">青銅の報酬候補。</td><td data-label="用途・つまずきやすい点">アクセサリー欄に装備すると、多くの飛び道具を撃った相手へ跳ね返す。反射するたび耐久が減る。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-sentry_boots.png" alt="" loading="lazy" width="36" height="36"><span>歩哨のブーツ<span class="guide-name-en">Sentry Boots</span></span></span></th><td data-label="入手場所・組み方">青銅の報酬候補。</td><td data-label="用途・つまずきやすい点">足に装備すると落下ダメージを防ぐ。島の外に落ちれば飛行できるわけではないので、島渡り用のパラシュートも残す。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-valkyrie_lance.png" alt="" loading="lazy" width="36" height="36"><span>ヴァルキリーのランス<span class="guide-name-en">Valkyrie Lance</span></span></span></th><td data-label="入手場所・組み方">青銅の高ランク報酬候補。</td><td data-label="用途・つまずきやすい点">間合いの長い近接武器。空中のゼファーが近づいたときやヴァルキリーの女王戦で距離を取りやすい。スライダー戦にはツルハシを使う。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-regeneration_stone.png" alt="" loading="lazy" width="36" height="36"><span>再生の石<span class="guide-name-en">Regeneration Stone</span></span></span></th><td data-label="入手場所・組み方">銀の高ランク報酬候補。</td><td data-label="用途・つまずきやすい点">アクセサリーとして装備すると体力が徐々に回復する。複数を装備すると効果が重なる。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-invisibility_cloak.png" alt="" loading="lazy" width="36" height="36"><span>透明化のマント<span class="guide-name-en">Invisibility Cloak</span></span></span></th><td data-label="入手場所・組み方">銀の高ランク報酬候補。</td><td data-label="用途・つまずきやすい点">ケープ枠に装備すると姿が透明になり、敵に気づかれにくくなる。ほかの装備やサーバーの設定も一緒に確認。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-life_shard.png" alt="" loading="lazy" width="36" height="36"><span>命の欠片<span class="guide-name-en">Life Shard</span></span></span></th><td data-label="入手場所・組み方">金の報酬候補。</td><td data-label="用途・つまずきやすい点">1個使うごとに最大体力がハート1個分、恒久的に増える。使える個数には上限があり、サーバー設定で変わる。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-sun_altar_top.png" alt="" loading="lazy" width="36" height="36"><span>太陽の祭壇<span class="guide-name-en">Sun Altar</span></span></span></th><td data-label="入手場所・組み方">金のダンジョンでサン・スピリットを倒すとドロップ。</td><td data-label="用途・つまずきやすい点">サン・スピリット撃破後に時間を扱う。マルチでは権限と対象次元の設定を先に確認する。</td></tr>
+                          <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-blue_aercloud.png" alt="" loading="lazy" width="36" height="36"><span>青いエアクラウド<span class="guide-name-en">Blue Aercloud</span></span></span></th><td data-label="入手場所・組み方">空の雲を集める。</td><td data-label="用途・つまずきやすい点">跳ね上がる性質を使って高低差を渡る。連続して跳ねる場所には落下時の着地点を作る。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-golden_amber.png" alt="" loading="lazy" width="36" height="36"><span>金の琥珀<span class="guide-name-en">Golden Amber</span></span></span></th><td data-label="入手場所・組み方">黄金のオークの原木をザナイトかグラビタイトの斧で切る。青銅・銀のダンジョンの宝箱からも手に入る。</td><td data-label="用途・つまずきやすい点">金のダーツやダーツシューターの材料。集めに行く前に対象の斧を持ったか確認。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-ice_ring.png" alt="" loading="lazy" width="36" height="36"><span>氷の指輪<span class="guide-name-en">Ice Ring</span></span></span></th><td data-label="入手場所・組み方">冷凍機で鉄か金の指輪を加工する。金のダンジョンの報酬にも入る。</td><td data-label="用途・つまずきやすい点">指輪枠に装備すると、歩いている足元の水や溶岩を凍らせる。拠点の水路や農場に入る前には外しておく。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-cloud_staff.png" alt="" loading="lazy" width="36" height="36"><span>雲の杖<span class="guide-name-en">Cloud Staff</span></span></span></th><td data-label="入手場所・組み方">青銅の報酬候補。</td><td data-label="用途・つまずきやすい点">通常の使用操作で雲のミニオンを呼ぶ。ミニオンはしばらく付き添い、敵に雲の結晶を撃つ。再使用できるまで待ち時間がある。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-hammer_of_kingbdogz.png" alt="" loading="lazy" width="36" height="36"><span>キングブドッグズのハンマー<span class="guide-name-en">Hammer of Kingbdogz</span></span></span></th><td data-label="入手場所・組み方">青銅の宝箱の希少候補。</td><td data-label="用途・つまずきやすい点">使用操作で重い弾を撃てる。発射後は画面のクールダウンを見て、連射できない間に距離を取る。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-phoenix_bow.png" alt="" loading="lazy" width="36" height="36"><span>フェニックスの弓<span class="guide-name-en">Phoenix Bow</span></span></span></th><td data-label="入手場所・組み方">青銅の報酬候補。</td><td data-label="用途・つまずきやすい点">引いて放つと火の付いた矢を撃つ。特殊な当て方が必要なスライダーやサン・スピリットには、それぞれの攻略手順を使う。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-vampire_blade.png" alt="" loading="lazy" width="36" height="36"><span>ヴァンパイアの剣<span class="guide-name-en">Vampire Blade</span></span></span></th><td data-label="入手場所・組み方">金の報酬候補。</td><td data-label="用途・つまずきやすい点">近接で敵にダメージを与えると自分の体力を回復できる。空を飛ぶ敵や遠距離戦に備え、回復食も持っておく。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-valkyrie_cape.png" alt="" loading="lazy" width="36" height="36"><span>ヴァルキリーのケープ<span class="guide-name-en">Valkyrie Cape</span></span></span></th><td data-label="入手場所・組み方">銀の宝箱。配布版の設定によって候補が変わる。</td><td data-label="用途・つまずきやすい点">ケープ枠に装備するとゆっくり降下する。高い島から低い島へ渡る際に着地点を狙いやすい。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/aether-aerogel.png" alt="" loading="lazy" width="36" height="36"><span>エアロゲル<span class="guide-name-en">Aerogel</span></span></span></th><td data-label="入手場所・組み方">エーテル内で溶岩を設置すると固まってできる。設置した場所で回収する。</td><td data-label="用途・つまずきやすい点">透明で爆発に強い建築素材。透明な窓や耐爆の壁に活用できる。</td></tr>
+            </tbody></table></div>
+          </div>
+        </section>
+
+        <section class="detail-section guide-section" id="gear">
+          <div class="detail-section-header"><h2>防具・アクセサリーの使い分け</h2></div>
+          <div class="guide-table-scroll"><table class="guide-table guide-stack"><thead><tr><th scope="col">装備・系統</th><th scope="col">長所</th><th scope="col">先に確認すること</th></tr></thead><tbody>
+              <tr><th scope="row">ザナイト</th><td data-label="長所">装備を消耗させると性質が変わる専用素材。初めての銀・青銅を回るための部品をそろえやすい。</td><td data-label="先に確認すること">加工機に使う宝石を残し、耐久の残りを見て最初の一本を使う。</td></tr>
+              <tr><th scope="row">グラビタイト</th><td data-label="長所">ジャンプや落下対策。道具の右クリックでは対応ブロックを浮かせることもできる。</td><td data-label="先に確認すること">防具の効果は必要な装備一式を確認。高価な装備を持って外側へ行く前に、拠点内で試す。</td></tr>
+              <tr><th scope="row">ヴァルキリー</th><td data-label="長所">銀の宝箱から集める防具や道具の系統。</td><td data-label="先に確認すること">装備が一式で働く効果と、部品単体の効果を伝承の書で確認。移動用アクセサリーと枠が競合しないか見る。</td></tr>
+              <tr><th scope="row">フェニックス／黒曜石</th><td data-label="長所">金ランクの火炎対策や、変化のある上位防具。</td><td data-label="先に確認すること">水につかるとフェニックス装備の状態が変わるので、維持したい装備で意図せず水に入らない。</td></tr>
+              <tr><th scope="row">指輪・ペンダント・手袋</th><td data-label="長所">防具枠で足りない効果を補助。素材の揃え方や用途が系統ごとに異なる。</td><td data-label="先に確認すること">専用枠へ付け替え、ほかの装備の外見・効果の装着状況も確認。AccessoriesがMod一覧に表示されるか確認します。</td></tr>
+            </tbody></table></div>
+        </section>
+
+        <section class="detail-section guide-section" id="tips">
+          <div class="detail-section-header">
+            <i class="fas fa-circle-question" aria-hidden="true"></i>
+            <h2>攻略で詰まったとき</h2>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card"><h3>島の端で吹き飛ばされる</h3><p>崖沿いを移動するときは、足場を先に置き、パラシュートをすぐ使える欄に入れます。長い距離を何度も渡るようになったら、育てたモアに鞍を付けて移動できます。</p></div>
+            <div class="feature-card"><h3>スライダーにダメージが入らない</h3><p>青銅のダンジョンにはツルハシを持って行きます。剣で攻撃しても進まない場合はツルハシに替え、ボスが突進する直線上から外れて反撃します。</p></div>
+            <div class="feature-card"><h3>モアのひなにエサを与えられない</h3><p>孵化器でかえしたひなが空腹になると粒が出ます。そのタイミングでエイコーの花びらを与え、成長後に鞍を付けます。</p></div>
+          </div>
+        </section>
+
+
+        <section class="detail-section guide-section" id="more">
+          <div class="detail-section-header"><h2>つまずきを状況から解決する</h2></div>
+          <div class="guide-records"><details id="aether-missing-slot">
+              <summary>アクセサリー欄が表示されない<small>導入環境</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>確認</dt><dd>Mod一覧で依存Modを確認し、キーバインドの競合やインベントリ画面のボタンを確認。サーバー参加時だけ出ないなら、クライアントとサーバーのMod版を合わせます。</dd></dl>
+              </div>
+            </details>
+            <details id="aether-ore">
+              <summary>鉱石が上に抜ける／設備が止まる<small>採掘と加工</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>鉱石</dt><dd>グラビタイト鉱石の上を囲い、回収できる空間を作ってから掘ります。</dd><dt>設備</dt><dd>インベントリ内のレシピやJEIがある場合は加工方法を確認します。祭壇と冷凍機と孵化器で燃料は異なります。出力がふさがっていないかも確認。</dd></dl>
+              </div>
+            </details>
+            <details id="aether-keys">
+              <summary>鍵を持っているのに宝箱が開かない<small>種類を照合</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>確認</dt><dd>青銅・銀・金の鍵と箱のランクを照合します。通常の宝箱を開ける鍵ではないため、攻略したダンジョンの報酬室を探します。</dd></dl>
+              </div>
+            </details>
+            <details id="aether-early">
+              <summary>初手で持ち物を失いやすい<small>最初の目標</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>順番</dt><dd>門の近くに簡易拠点→照明→柵付きの短い橋→最初のダンジョン。ダンジョンに持って行く道具は必要な分に絞り、貴重品の予備を門の向こうに置きます。</dd></dl>
+              </div>
+            </details></div>
+        </section>
+
+        <section class="detail-section guide-section" id="screenshots">
+          <div class="detail-section-header">
+            <i class="fas fa-camera" aria-hidden="true"></i>
+            <h2>スクリーンショット</h2>
+          </div>
+          <div class="guide-gallery">
+            <figure>
+              <img src="assets/screenshots/aether-floating-islands.webp" alt="紫がかった空の中に浮島が見える一人称の視点" loading="lazy" decoding="async">
+              <figcaption><strong>頭上に浮かぶ小さな島</strong><p>最初に足を踏み入れたエーテルで、頭上にも小さな島がいくつも浮かんでいます。字幕にゼファーの音があり、足場の端では吹き飛ばしにも気をつける場面です。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/aether-skyroot-terrace.webp" alt="水色の地面の段丘とスカイルートの木" loading="lazy" decoding="async">
+              <figcaption><strong>スカイルートの木が育つ段丘</strong><p>島が何段にも重なる地形に、スカイルートの林ができています。木と石を取りやすい場所を確保すると、天空での道具作りや照明の準備を始められます。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/aether-golden-oak.webp" alt="淡い空の下、金色の葉の木が浮島の崖際に立つ" loading="lazy" decoding="async">
+              <figcaption><strong>ゴールデンオークが浮島に育つ風景</strong><p>淡い緑の木々の中に、葉が金色に光るゴールデンオークが立っています。金のダンジョンがある浮島にも見られるので、遠くから島を見比べる目印になります。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/aether-island-bridge.webp" alt="頭上の浮島の下で、プレイヤーと木の橋が見える" loading="lazy" decoding="async">
+              <figcaption><strong>島の縁と向こう岸への足場</strong><p>崖のへりに沿って移動しています。左には島へ渡るための木の足場が遠くまで伸びています。パラシュートを手に届く場所に入れておくと、足元を踏み外したときに使えます。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/aether-moa.webp" alt="浮島の草地に立つ長い首の黒いモア" loading="lazy" decoding="async">
+              <figcaption><strong>黒い羽のモアと出会う</strong><p>島の道で黒いモアに遭遇。乗り物として育てるには卵を孵化器でかえし、花びらを与えてから鞍を付けます。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/aether-two-moas.webp" alt="浮島の岩壁の前に青いモアと黒いモア" loading="lazy" decoding="async">
+              <figcaption><strong>青いモアと黒いモアが並ぶ</strong><p>羽の色が違うモアを並べた場面。成長したモアに鞍を付ければ、空中で跳べる回数を使って島の間を移動できます。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/aether-silver-dungeon.webp" alt="飛行するプレイヤーの正面に柱のある神殿" loading="lazy" decoding="async">
+              <figcaption><strong>モアに乗って銀のダンジョンへ</strong><p>モアで足場の途切れた場所を渡ると、雲の上に銀のダンジョンの柱が見えます。中ではヴァルキリーを倒してメダルを集めます。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/aether-sun-spirit.webp" alt="赤い石の広間で炎に包まれたサン・スピリット" loading="lazy" decoding="async">
+              <figcaption><strong>金のダンジョンのサン・スピリット戦</strong><p>赤い石の部屋で、火をまとったサン・スピリットと対峙しています。炎の弾を避けつつ、冷たい結晶が放たれるのを待って打ち返します。</p></figcaption>
+            </figure>
+          </div>
+        </section>
+        
+        <a href="index.html#mods" class="back-link guide-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> MOD一覧に戻る</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>MINECRAFT WORLD</h3>
+          <p>Minecraftの魅力を伝える非公式紹介ファンサイトです。</p>
+        </div>
+        <div class="footer-links">
+          <h4>クイックリンク</h4>
+          <ul>
+            <li><a href="index.html#about">ゲーム紹介</a></li>
+            <li><a href="index.html#history">歴史とアプデ</a></li>
+            <li><a href="index.html#redstone">レッドストーン</a></li>
+            <li><a href="index.html#bgm">バイオームBGM</a></li>
+            <li><a href="index.html#mods">おすすめMOD</a></li>
+          </ul>
+        </div>
+        <div class="footer-disclaimer">
+          <h4>免責事項</h4>
+          <p>当サイトは個人によるファンサイトであり、Mojang StudiosおよびMicrosoft社とは一切関係ありません。MinecraftはMojang Synergies ABの商標です。</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Minecraft World Fan. Built for Minecraft lovers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // モバイルメニューの制御
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      icon.className = navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+    });
+  </script>
+</body>
+</html>

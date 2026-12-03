@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="音符ブロックの音色と、動物からボスまでMinecraftのMobの声を聴き比べる。">
+  <title>音符ブロックとMobの音 | Minecraft World</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="music.css">
+  <link rel="stylesheet" href="sounds.css">
+  <script defer src="sounds-data.js"></script>
+  <script defer src="sounds.js"></script>
+  <link rel="stylesheet" href="world.css">
+  <script defer src="world.js"></script>
+</head>
+<body class="music-page sounds-page">
+  <header id="main-header">
+    <nav class="nav-container music-navbar" aria-label="サイト">
+      <a href="index.html" class="logo"><span class="logo-accent">MINECRAFT</span><span class="logo-sub">WORLD</span></a>
+      <a href="music.html#music-catalog" class="music-back">音楽の世界に戻る</a>
+    </nav>
+  </header>
+  <main>
+    <section class="music-hero sounds-hero" aria-labelledby="sounds-heading">
+      <div class="container">
+        <h1 id="sounds-heading">Minecraftの音図鑑</h1>
+        <p>素材を変えて鳴らす音符ブロックと、動物・モンスター・ボスの声を聴き比べる。</p>
+        <div class="catalog-links">
+          <a class="btn btn-primary" href="#note-block">音符ブロック</a>
+          <a class="btn btn-secondary" href="#mob-sounds">Mobの音</a>
+        </div>
+      </div>
+    </section>
+    <div class="container sound-content">
+      <div class="sound-toolbar library-player" aria-label="効果音プレーヤー">
+        <p id="sound-status" role="status">聴きたい音を選んでください。</p>
+        <label for="sound-volume">音量 <input id="sound-volume" type="range" min="0" max="100" value="60"></label>
+        <button class="music-action" id="sound-stop" type="button" disabled>停止</button>
+      </div>
+      <noscript><p>効果音の一覧と再生にはJavaScriptを有効にしてください。</p></noscript>
+      <section id="note-block" class="sound-section" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">音符ブロックの音色</h2>
+        <p>普通の音色は音符ブロックの真下の素材で決まります。上は空けておきます。右クリック1回で音が半音上がります。Mobの頭を使う6種類は頭を真上に置き、レッドストーンで鳴らします。プレイヤーの頭には標準の音が割り当てられていません。</p>
+        <div class="sound-options">
+          <label for="note-pitch">音の高さ <input type="range" id="note-pitch" min="0" max="24" value="12"></label>
+          <output for="note-pitch" id="pitch-label">12 / 24 · F♯</output>
+          <button id="note-play-example" type="button" class="music-action">今の高さをハープで聴く</button>
+        </div>
+        <ul class="sound-grid" id="note-list"></ul>
+        <p class="music-note"><a href="https://minecraft.wiki/w/Note_Block#Instruments" target="_blank" rel="noopener noreferrer">ほかの対応素材をMinecraft Wikiで確認</a></p>
+      </section>
+      <section id="mob-sounds" class="sound-section" aria-labelledby="mobs-heading">
+        <h2 id="mobs-heading">Mobの声と動作音</h2>
+        <p>動物・水生生物・村人、近づくと襲うMob、ボスまで収録。普段の声がないMobは、飛行や攻撃などそのMobで鳴る音を聴けます。複数の録音がある音は繰り返し押すと聴き比べられます。</p>
+        <div class="sound-options">
+          <label for="mob-search">名前で探す <input id="mob-search" type="search" placeholder="例：クリーパー、Warden"></label>
+          <label for="mob-kind">種類 <select id="mob-kind">
+            <option value="">すべて</option>
+            <option value="passive">友好・非攻撃</option>
+            <option value="neutral">中立</option>
+            <option value="hostile">敵対</option>
+            <option value="boss">ボス</option>
+            <option value="command">コマンド限定</option>
+          </select></label>
+        </div>
+        <p class="music-count" id="mob-count" role="status"></p>
+        <ul class="sound-grid mob-grid" id="mob-list"></ul>
+        <p class="music-note" id="mob-empty" hidden>該当するMobがいません。</p>
+        <p class="music-note">Java版 26.3。効果音は <a href="https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3" target="_blank" rel="noopener noreferrer">Minecraftの公式ゲームデータ</a>（一部のブラウザーでは <a href="https://mcasset.cloud/26.3/" target="_blank" rel="noopener noreferrer">MC Assets</a> 経由）、Mobの画像は <a href="https://minecraft.wiki/w/Mob" target="_blank" rel="noopener noreferrer">Minecraft Wiki</a> を参照しています。</p>
+      </section>
+    </div>
+  </main>
+  <footer class="main-footer music-footer"><div class="container"><a class="music-back" href="music.html#music-catalog">音楽の世界に戻る</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Minecraftらしい形を残すReimaginedと、写実的なUnbound。雲や水などの設定を調整しながら、好みの画面を作れます。">
+  <title>Complementary Shaders | Minecraft World</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mod-detail.css">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="world.css">
+  <script defer src="world.js"></script>
+  <link rel="stylesheet" href="guide-reference.css">
+  <script defer src="guide-reference.js"></script>
+</head>
+<body>
+
+  <!-- ナビゲーションバー -->
+  <header id="main-header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo" id="nav-logo">
+        <span class="logo-accent">MINECRAFT</span><span class="logo-sub">WORLD</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#about" class="nav-link">ゲーム紹介</a></li>
+        <li><a href="index.html#history" class="nav-link">歴史とアプデ</a></li>
+        <li><a href="index.html#redstone" class="nav-link">レッドストーン回路</a></li>
+        <li><a href="index.html#bgm" class="nav-link">バイオームBGM</a></li>
+        <li><a href="index.html#mods" class="nav-link" id="link-mods">おすすめMOD</a></li>
+      </ul>
+      <button class="mobile-menu-toggle" id="menu-toggle" aria-label="メニューを開閉">
+        <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main class="guide-page guide-reference accent-purple">
+    <section class="mod-detail-hero guide-hero" style="--guide-image: url('assets/shader-previews/complementary-cover.webp')">
+      <div class="mod-detail-hero-content">
+        <a href="index.html#shaders" class="back-link guide-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> シェーダー一覧に戻る</a>
+        <a href="shaders.html#shader-picker" class="back-link guide-back shader-guide-back">好みから影Modを探す</a>
+        <p class="mod-detail-category">シェーダー</p>
+        <h1 class="mod-detail-title">Complementary Shaders</h1>
+        <p class="mod-detail-tagline">Minecraftらしい形を残すReimaginedと、写実的なUnbound。雲や水などの設定を調整しながら、好みの画面を作れます。</p>
+        <p class="guide-author">開発者 Complementary Development</p>
+        <div class="mod-detail-actions">
+          <a href="https://www.complementary.dev/shaders/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">公式ダウンロード</a>
+          <a href="https://www.curseforge.com/minecraft/shaders/complementary-reimagined" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">CurseForge（Reimagined）</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="mod-detail-content section-padding">
+      <div class="container">
+        <nav class="guide-nav" aria-label="このページの目次"><a href="#compatibility">対応版と特徴</a><a href="#start">導入手順</a><a href="#explore">描画の特徴</a><a href="#settings">設定の初動</a><a href="#profiles">用途別の設定</a><a href="#tuning">詳しい設定</a><a href="#troubleshoot">症状別の対処</a><a href="#preview">見え方の作例</a></nav>
+
+        <section class="detail-section guide-section" id="compatibility">
+          <div class="detail-section-header"><h2>対応版と比較の起点</h2></div>
+          <div class="guide-table-scroll"><table class="guide-table guide-stack"><thead><tr><th scope="col">確認項目</th><th scope="col">このページの基準</th></tr></thead><tbody>
+              <tr><th scope="row">パックの版</th><td data-label="このページの基準">r5.10</td></tr>
+              <tr><th scope="row">Java版の配布表示</th><td data-label="このページの基準">26.3と1.21.x・1.20.xなどの対応表あり</td></tr>
+              <tr><th scope="row">ローダー</th><td data-label="このページの基準">Iris・OptiFine</td></tr>
+              <tr><th scope="row">向いている場面</th><td data-label="このページの基準">Minecraftらしい雲と水を選ぶならReimagined。水辺の写実感から始めるならUnbound。</td></tr>
+            </tbody></table></div><p>使うファイルの一覧でMinecraftの版とローダーを照合します。導入でつまずいたら <a class="text-link" href="shaders.html#shader-install">影Mod共通の導入ガイド</a> でフォルダーと条件を確認できます。</p>
+        </section>
+
+        <section class="detail-section guide-section" id="start">
+          <div class="detail-section-header">
+            <i class="fas fa-sliders" aria-hidden="true"></i>
+            <h2>導入と最初の選択</h2>
+          </div>
+          <ol class="guide-steps">
+            <li><h3>公式インストーラーで導入する</h3><p>起動するとReimaginedとUnboundを選べます。インストーラーはIrisと選んだスタイルを設定します。すでに使っているModpackへ追加する場合は、次の手動導入が使いやすい場合があります。</p></li>
+            <li><h3>使っている環境に手動で入れる</h3><p>Minecraftの版とIrisまたはOptiFineの対応を確認し、配布ZIPを展開せずに shaderpacks に入れます。ゲーム内のシェーダーパック一覧から有効にします。</p></li>
+            <li><h3>スタイルの違いを見比べる</h3><p>同じ時刻・同じ地点で、雲の輪郭と水面を比べます。スタイルは初期設定の組み合わせなので、その後はシェーダー設定で各効果を変更できます。</p></li>
+          </ol>
+        </section>
+
+        <section class="detail-section guide-section" id="explore">
+          <div class="detail-section-header">
+            <i class="fas fa-cloud-sun" aria-hidden="true"></i>
+            <h2>ReimaginedとUnboundの違い</h2>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card" id="reimagined"><h3>Reimagined｜バニラらしい風景</h3><p>四角い雲やブロックの輪郭を活かした見た目から始まります。普段のサバイバルや、街や建築の色を大きく変えずに光と影を加えたいときに選びやすいです。</p></div>
+            <div class="feature-card" id="unbound"><h3>Unbound｜写実寄りの空と水</h3><p>水面の波や雲が自然に見える初期設定です。川や湖が多い景観、雨上がりの風景をじっくり眺めたいときに向いています。</p></div>
+            <div class="feature-card"><h3>好きな効果を組み合わせる</h3><p>Reimaginedで写実寄りの水を使い、Unboundでブロック調の雲を使うこともできます。スタイルの名前に関係なく、好みの効果をシェーダー設定から選べます。</p></div>
+          </div>
+        </section>
+
+        <section class="detail-section guide-section" id="settings">
+          <div class="detail-section-header">
+            <i class="fas fa-gauge-high" aria-hidden="true"></i>
+            <h2>プロファイル・拡張・トラブル対策</h2>
+          </div>
+          <ol class="guide-steps">
+            <li><h3>軽さは品質プロファイルで調整する</h3><p>Potatoなど下のプロファイルから試し、影や反射を必要なものから足します。どちらのスタイルでも負荷は変更した効果や描画距離によって変わります。</p></li>
+            <li><h3>Euphoria Patchesを使う場合</h3><p>追加の設定や効果を使う拡張です。対応するComplementaryとEuphoria Patchesのバージョンを配布ページで確認し、単体で動く状態を確かめてから追加します。</p></li>
+            <li><h3>設定を変えて画面が崩れた場合</h3><p>品質プロファイルを戻し、追加した効果やリソースパックを一つずつ切り替えます。違いを確認するときは同じワールドと地点を使うと原因を絞れます。</p></li>
+          </ol>
+        </section>
+
+
+        <section class="detail-section guide-section" id="profiles">
+          <div class="detail-section-header"><h2>用途別の設定例</h2></div>
+          <p class="guide-note">ここにある設定例は、同じワールドで比較を始めるための組み合わせです。描画負荷や見え方はGPU・解像度・ゲーム内の場所でも変わります。</p><div class="guide-preset-grid"><article class="guide-preset"><h3>軽さを優先</h3><ul><li>PotatoまたはVery Lowにしてから、Shadow DistanceとWater Reflection Qualityを見る。</li><li>スタイルは好みのままでよい。遠景に必要でない雲・影を先に落とす。</li></ul></article><article class="guide-preset"><h3>建築の形を残す</h3><ul><li>Reimagined＋Low〜Medium。ブロック調の雲を残し、水だけ別のスタイルに変えてもよい。</li><li>屋内はCave Lighting Multiplierを少しずつ動かし、昼の屋外も確認する。</li></ul></article><article class="guide-preset"><h3>水辺と撮影</h3><ul><li>Unbound＋Mediumを出発点に、水面反射と雲の品質だけ上げる。</li><li>World-Space Reflectionsは使える構成で単独テストし、湖畔を移動して重さを確認する。</li></ul></article></div>
+        </section>
+
+        <section class="detail-section guide-section" id="tuning">
+          <div class="detail-section-header"><h2>設定名から探す調整手順</h2></div>
+          <p class="guide-note">照合した版は r5.10。メニュー名は英語表示の項目を基準にしています。ほかの版では、同じ機能でも名前や階層が違うことがあります。</p><div class="guide-table-scroll"><table class="guide-table guide-stack"><thead><tr><th scope="col">変えたい見え方</th><th scope="col">主な設定名</th><th scope="col">調整時に見る場所</th></tr></thead><tbody>
+              <tr><th scope="row">スタイルと負荷</th><td data-label="主な設定名">Visual Style / Profile</td><td data-label="調整時に見る場所">Visual Styleで外見、Profileで総合品質を変える。同じスタイルのまま品質を下げられる。</td></tr>
+              <tr><th scope="row">水の見た目</th><td data-label="主な設定名">Materials → Water → Water Style / Water Refraction、Waving Water Normals → Wave Strength</td><td data-label="調整時に見る場所">水面の形、波、屈折は別。波の強さを控えると水辺の建築の輪郭を残しやすい。</td></tr>
+              <tr><th scope="row">反射の品質</th><td data-label="主な設定名">Performance Settings → Water Reflection Quality / World-Space Reflections</td><td data-label="調整時に見る場所">水とブロックの反射は別の設定。対応条件のある反射機能は、有効化できる構成を先に確認する。</td></tr>
+              <tr><th scope="row">雲と光</th><td data-label="主な設定名">Atmosphere → Clouds / Cloud Style、Performance Settings → Cloud Quality</td><td data-label="調整時に見る場所">雲の形を変えずに品質だけ落とせる。朝夕の雲と雨の日を同じ場所で比較。</td></tr>
+              <tr><th scope="row">暗い場所</th><td data-label="主な設定名">Lighting → Cave Lighting Multiplier / Shadow Light Multiplier</td><td data-label="調整時に見る場所">洞窟と影側の明るさは用途が違う。夜のバランスを壊さずに暗所だけ調整するときに使う。</td></tr>
+              <tr><th scope="row">ぼけと眩しさ</th><td data-label="主な設定名">Camera → Bloom Strength / Motion Blur / World Blur</td><td data-label="調整時に見る場所">移動中に見づらければ、まずMotion BlurとWorld Blurを切り、必要な発光だけ残す。</td></tr>
+              <tr><th scope="row">画面全体の色</th><td data-label="主な設定名">Camera → Color Balance → Color Grading</td><td data-label="調整時に見る場所">General Brightnessと色調を同時に動かさない。白い壁と緑の草で確認してから他の色も見る。</td></tr>
+            </tbody></table></div>
+        </section>
+
+        <section class="detail-section guide-section" id="troubleshoot">
+          <div class="detail-section-header"><h2>症状別の設定チェック</h2></div>
+          <div class="guide-records"><details id="complementary-issue-1" open>
+              <summary>Reimaginedだけど水は写実風にしたい<small></small></summary>
+              <div class="guide-record-body">
+                <dl><dt>対処</dt><dd>Water Styleを変更する。スタイル全体や品質プロファイルを変えず、水辺だけを比較できる。</dd></dl>
+              </div>
+            </details>
+            <details id="complementary-issue-2">
+              <summary>設定名や見た目が紹介と違う<small></small></summary>
+              <div class="guide-record-body">
+                <dl><dt>対処</dt><dd>パック名とr番号、追加のEuphoria Patchesの有無を切り分ける。追加の設定パックで項目や初期値が変わることがある。</dd></dl>
+              </div>
+            </details>
+            <details id="complementary-issue-3">
+              <summary>水辺に着くとFPSが落ちる<small></small></summary>
+              <div class="guide-record-body">
+                <dl><dt>対処</dt><dd>まずWater Reflection Qualityを下げ、変化が小さければ雲やShadow Distanceを個別に試す。高品質の反射は最後に戻す。</dd></dl>
+              </div>
+            </details></div>
+        </section>
+
+        <section class="detail-section guide-section" id="preview">
+          <div class="detail-section-header"><h2>作例で比べる見え方</h2></div>
+          <div class="guide-gallery"><figure class="guide-compact-image"><img src="assets/shader-previews/reimagined-sample.webp" alt="虹と四角い雲が浮かぶ湖畔の山" loading="lazy" decoding="async"><figcaption>Reimagined。ブロック調の雲の形と、建物や木の輪郭を見比べられます。</figcaption></figure><figure class="guide-compact-image"><img src="assets/shader-previews/complementary-sample.webp" alt="朝日にきらめく水面と対岸の森" loading="lazy" decoding="async"><figcaption>Unbound。波が割る反射と太陽の光の筋が分かりやすい水辺です。</figcaption></figure></div>
+        </section>
+
+        <a href="index.html#shaders" class="back-link guide-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> シェーダー一覧に戻る</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>MINECRAFT WORLD</h3>
+          <p>Minecraftの魅力を伝える非公式紹介ファンサイトです。</p>
+        </div>
+        <div class="footer-links">
+          <h4>クイックリンク</h4>
+          <ul>
+            <li><a href="index.html#about">ゲーム紹介</a></li>
+            <li><a href="index.html#history">歴史とアプデ</a></li>
+            <li><a href="index.html#redstone">レッドストーン</a></li>
+            <li><a href="index.html#bgm">バイオームBGM</a></li>
+            <li><a href="index.html#mods">おすすめMOD</a></li>
+          </ul>
+        </div>
+        <div class="footer-disclaimer">
+          <h4>免責事項</h4>
+          <p>当サイトは個人によるファンサイトであり、Mojang StudiosおよびMicrosoft社とは一切関係ありません。MinecraftはMojang Synergies ABの商標です。</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Minecraft World Fan. Built for Minecraft lovers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // モバイルメニューの制御
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      icon.className = navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+    });
+  </script>
+</body>
+</html>

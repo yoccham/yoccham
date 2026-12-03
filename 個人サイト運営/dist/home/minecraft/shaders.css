@@ -1,0 +1,182 @@
+.shader-navbar {
+  gap: 0.6rem;
+}
+
+.shader-navbar .guide-back {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.shader-picker-hero {
+  min-height: min(31rem, 70vh);
+  --guide-image: url('assets/shader-previews/reimagined-cover.webp');
+}
+
+.shader-picker {
+  scroll-margin-top: 5.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.shader-inputs {
+  margin: 0 0 1.8rem;
+  padding: clamp(1rem, 4vw, 1.65rem);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+}
+
+.shader-inputs fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+.shader-inputs legend {
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+.shader-inputs p,
+#shader-result-status,
+.shader-picker-note {
+  margin-top: 0.35rem;
+  color: var(--text-muted);
+}
+
+.shader-preferences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.85rem 0 1rem;
+}
+
+.shader-preferences label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-hover);
+  border-radius: 9px;
+  background: #13131b;
+  cursor: pointer;
+}
+
+.shader-preferences label:has(input:checked) {
+  color: #eadcff;
+  background: #28203b;
+  border-color: #9d72d7;
+}
+
+.shader-preferences input {
+  accent-color: #ad85e5;
+  width: 1rem;
+  height: 1rem;
+}
+
+.shader-inputs button {
+  margin: 0;
+  cursor: pointer;
+}
+
+.shader-inputs button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+
+#shader-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0.9rem;
+  margin: 0.85rem 0 1.25rem;
+}
+
+.shader-result {
+  --result-color: #b79aff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  border: 1px solid var(--border-hover);
+  border-radius: 13px;
+  padding: clamp(1rem, 3vw, 1.4rem);
+  background: #11121a;
+}
+
+.shader-result-top {
+  border-color: var(--result-color);
+  box-shadow: var(--glass-shadow);
+}
+
+.shader-result-cyan { --result-color: #78ddf0; }
+.shader-result-green { --result-color: #87e694; }
+.shader-result-gold { --result-color: #ffcc61; }
+
+.shader-result-style {
+  font-size: 0.875rem;
+  color: var(--result-color);
+  font-weight: 700;
+}
+
+.shader-result h3 {
+  font-size: 1.22rem;
+}
+
+.shader-result p:not(.shader-result-style),
+.shader-reasons {
+  color: var(--text-muted);
+}
+
+.shader-reasons {
+  padding-inline-start: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.shader-reasons li {
+  list-style: disc;
+  padding-left: 0.1rem;
+}
+
+.shader-result .guide-back {
+  margin: auto 0 0;
+}
+
+.shader-picker-note {
+  font-size: 0.9rem;
+}
+
+.shader-picker-footer {
+  padding: 2rem 0;
+}
+
+.shader-picker-footer .guide-back {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .shader-navbar {
+    padding-inline: 0.8rem;
+  }
+
+  .shader-navbar .logo {
+    font-size: 0.75rem;
+  }
+
+  .shader-navbar .guide-back {
+    font-size: 0.75rem;
+    padding-inline: 0.45rem;
+  }
+}
+
+.shader-version-field { display: grid; justify-items: start; gap: .3rem; margin-top: 1rem; }
+.shader-version-field select {
+  width: min(100%, 14rem);
+  padding: .5rem .65rem;
+  color: var(--text-main);
+  background: #14131c;
+  border: 1px solid var(--border-hover);
+  border-radius: .4rem;
+  font: inherit;
+}
+.shader-version-field + .shader-picker-note { margin-top: .45rem; }
+.shader-reference { padding-bottom: 3rem; }

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sonic Etherが制作したJava版向けシェーダー。従来型の描画を磨いたRenewedと、光の反射や回り込みを計算する実験的なPTGIがあります。">
+  <title>SEUS | Minecraft World</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mod-detail.css">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="world.css">
+  <script defer src="world.js"></script>
+  <link rel="stylesheet" href="guide-reference.css">
+  <script defer src="guide-reference.js"></script>
+</head>
+<body>
+
+  <!-- ナビゲーションバー -->
+  <header id="main-header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo" id="nav-logo">
+        <span class="logo-accent">MINECRAFT</span><span class="logo-sub">WORLD</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#about" class="nav-link">ゲーム紹介</a></li>
+        <li><a href="index.html#history" class="nav-link">歴史とアプデ</a></li>
+        <li><a href="index.html#redstone" class="nav-link">レッドストーン回路</a></li>
+        <li><a href="index.html#bgm" class="nav-link">バイオームBGM</a></li>
+        <li><a href="index.html#mods" class="nav-link" id="link-mods">おすすめMOD</a></li>
+      </ul>
+      <button class="mobile-menu-toggle" id="menu-toggle" aria-label="メニューを開閉">
+        <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main class="guide-page guide-reference accent-gold">
+    <section class="mod-detail-hero guide-hero" style="--guide-image: url('assets/shader-previews/seus-cover.webp')">
+      <div class="mod-detail-hero-content">
+        <a href="index.html#shaders" class="back-link guide-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> シェーダー一覧に戻る</a>
+        <a href="shaders.html#shader-picker" class="back-link guide-back shader-guide-back">好みから影Modを探す</a>
+        <p class="mod-detail-category">シェーダー</p>
+        <h1 class="mod-detail-title">SEUS<span class="mod-detail-en">Sonic Ether’s Unbelievable Shaders</span></h1>
+        <p class="mod-detail-tagline">Sonic Etherが制作したJava版向けシェーダー。従来型の描画を磨いたRenewedと、光の反射や回り込みを計算する実験的なPTGIがあります。</p>
+        <p class="guide-author">開発者 Sonic Ether</p>
+        <div class="mod-detail-actions">
+          <a href="https://www.sonicether.com/seus/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">公式ダウンロード</a>
+          
+        </div>
+      </div>
+    </section>
+
+    <div class="mod-detail-content section-padding">
+      <div class="container">
+        <nav class="guide-nav" aria-label="このページの目次"><a href="#compatibility">対応版と特徴</a><a href="#start">導入手順</a><a href="#explore">描画の特徴</a><a href="#settings">設定の初動</a><a href="#profiles">用途別の設定</a><a href="#tuning">詳しい設定</a><a href="#troubleshoot">症状別の対処</a><a href="#preview">見え方の作例</a></nav>
+
+        <section class="detail-section guide-section" id="compatibility">
+          <div class="detail-section-header"><h2>対応版と比較の起点</h2></div>
+          <div class="guide-table-scroll"><table class="guide-table guide-stack"><thead><tr><th scope="col">確認項目</th><th scope="col">このページの基準</th></tr></thead><tbody>
+              <tr><th scope="row">パックの版</th><td data-label="このページの基準">Renewed 1.0.1 / PTGI E12 / HRR Test 2.1</td></tr>
+              <tr><th scope="row">Java版の配布表示</th><td data-label="このページの基準">公式配布は旧世代中心。実際の対象版は各ダウンロードで確認</td></tr>
+              <tr><th scope="row">ローダー</th><td data-label="このページの基準">公式案内はOptiFine中心</td></tr>
+              <tr><th scope="row">向いている場面</th><td data-label="このページの基準">旧世代のOptiFine環境と、写実的な建築の光を検証する方向け。</td></tr>
+            </tbody></table></div><p>使うファイルの一覧でMinecraftの版とローダーを照合します。導入でつまずいたら <a class="text-link" href="shaders.html#shader-install">影Mod共通の導入ガイド</a> でフォルダーと条件を確認できます。</p>
+        </section>
+
+        <section class="detail-section guide-section" id="start">
+          <div class="detail-section-header">
+            <i class="fas fa-sliders" aria-hidden="true"></i>
+            <h2>対応する版で導入する</h2>
+          </div>
+          <ol class="guide-steps">
+            <li><h3>環境に合う配布版を探す</h3><p>公式配布ページで、Renewed、PTGI、旧版から選びます。掲載されているローダーとMinecraftの対応版を確認してから、使用するプロファイルを決めます。</p></li>
+            <li><h3>OptiFineのシェーダー画面で適用する</h3><p>対応するOptiFineプロファイルを起動し、ビデオ設定のシェーダーからパックフォルダを開いてZIPを入れます。使う前に、配布ページにある版別の説明や必要な設定を確認します。</p></li>
+            <li><h3>まず単体で描画を確認する</h3><p>追加のリソースパックや描画系Modを重ねる前に、同じワールドでSEUSだけを有効にします。屋外、室内、水面の順に確認すると不調が出る条件を切り分けられます。</p></li>
+          </ol>
+        </section>
+
+        <section class="detail-section guide-section" id="explore">
+          <div class="detail-section-header">
+            <i class="fas fa-sun" aria-hidden="true"></i>
+            <h2>RenewedとPTGIの見え方</h2>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card" id="renewed"><h3>SEUS Renewed｜屋内外の自然な陰影</h3><p>従来型のレンダリングで、太陽光、室内の影、雨上がりの反射を表現します。SEUSの雰囲気を試したいときに選びやすい版です。</p></div>
+            <div class="feature-card" id="ptgi"><h3>SEUS PTGI｜光の回り込みと反射</h3><p>間接光と反射をレイトレーシングで表現する実験版です。窓から差した光が室内へ回り込む場面や、水辺の建築などが見どころです。対応するGPUやローダーは使う版の案内を確認します。</p></div>
+            <div class="feature-card"><h3>E12とHRRの選び方</h3><p>PTGIの配布にはE12やHRR Test 2.1などがあります。描画の実験内容や想定環境が異なるので、版別の配布情報を確かめ、同じ場所で見え方と動作を比べます。</p></div>
+          </div>
+        </section>
+
+        <section class="detail-section guide-section" id="settings">
+          <div class="detail-section-header">
+            <i class="fas fa-gauge-high" aria-hidden="true"></i>
+            <h2>重さや表示の問題を確認する</h2>
+          </div>
+          <ol class="guide-steps">
+            <li><h3>負荷を分けて確認する</h3><p>まずゲームの描画距離と表示解像度を控えめにし、影や反射が多い場所で動作を比べます。長時間のサバイバルでは、負荷が安定した組み合わせを使います。</p></li>
+            <li><h3>黒い画面やちらつきが出た場合</h3><p>選んだファイルのMinecraft・OptiFineの条件、グラフィック環境、表示設定を確認します。追加のリソースパックや描画系Modを外したプロファイルで再確認できます。</p></li>
+          </ol>
+        </section>
+
+
+        <section class="detail-section guide-section" id="profiles">
+          <div class="detail-section-header"><h2>用途別の設定例</h2></div>
+          <p class="guide-note">ここにある設定例は、同じワールドで比較を始めるための組み合わせです。描画負荷や見え方はGPU・解像度・ゲーム内の場所でも変わります。</p><div class="guide-preset-grid"><article class="guide-preset"><h3>落ち着いた光で遊ぶ</h3><ul><li>用途をRenewedに絞り、対象Minecraft版とOptiFineの組み合わせで同じワールドを開く。</li><li>昼の日なた、窓のそば、松明の部屋を確認。最初は材質パックを重ねない。</li></ul></article><article class="guide-preset"><h3>光の回り込みを撮る</h3><ul><li>PTGIのうち対応条件がそろったファイルを選ぶ。壁際の色や狭い部屋への光を確認。</li><li>雨の橋や金属の部屋も比べるが、動かした瞬間の反射や残像を別に確認する。</li></ul></article><article class="guide-preset"><h3>重さを比較する</h3><ul><li>E12とHRRは別ファイルと設定として管理。両方を同じ解像度・場所・描画距離で試す。</li><li>見た目の差と停止・カクつきの差を分けて記録してから一方を普段用に決める。</li></ul></article></div>
+        </section>
+
+        <section class="detail-section guide-section" id="tuning">
+          <div class="detail-section-header"><h2>設定名から探す調整手順</h2></div>
+          <p class="guide-note">照合した版は Renewed 1.0.1 / PTGI E12 / HRR Test 2.1。メニュー名は英語表示の項目を基準にしています。ほかの版では、同じ機能でも名前や階層が違うことがあります。</p><div class="guide-table-scroll"><table class="guide-table guide-stack"><thead><tr><th scope="col">変えたい見え方</th><th scope="col">主な設定名</th><th scope="col">調整時に見る場所</th></tr></thead><tbody>
+              <tr><th scope="row">Renewed 1.0.1</th><td data-label="主な設定名">2020年配布の従来型描画</td><td data-label="調整時に見る場所">室内外の自然な陰影や水辺を楽しむ。PTGIの間接光を前提に調整しない。</td></tr>
+              <tr><th scope="row">PTGI E12 / E11</th><td data-label="主な設定名">実験版、公式ページ掲載</td><td data-label="調整時に見る場所">レイトレーシングの機能を含む。RTX専用ハードウェアを必須とはしていないが、ファイルとGPUごとの動作条件がある。</td></tr>
+              <tr><th scope="row">PTGI HRR Test 2.1</th><td data-label="主な設定名">実験的なHRRの配布版</td><td data-label="調整時に見る場所">描画方式の実験を含む。E12と設定ファイルを共用する前に、画の変化と負荷を確認。</td></tr>
+              <tr><th scope="row">旧版 v11 / v10.2</th><td data-label="主な設定名">別系統の配布</td><td data-label="調整時に見る場所">旧環境で使っていた見た目を再現するときの候補。今のMinecraftへ取り込む前に対応を確認。</td></tr>
+              <tr><th scope="row">反射が変に見える</th><td data-label="主な設定名">バニラテクスチャで先に比較</td><td data-label="調整時に見る場所">リソースパックの法線や反射データを足した直後なら、パックを一度外し、SEUSの指定に合う材質だけを戻す。</td></tr>
+              <tr><th scope="row">負荷が高い</th><td data-label="主な設定名">解像度と描画距離を一項目ずつ変更</td><td data-label="調整時に見る場所">条件を同時に変えると、段差のカクつきが描画側かチャンク側か判断しにくい。</td></tr>
+            </tbody></table></div>
+        </section>
+
+        <section class="detail-section guide-section" id="troubleshoot">
+          <div class="detail-section-header"><h2>症状別の設定チェック</h2></div>
+          <div class="guide-records"><details id="seus-issue-1" open>
+              <summary>黒い画面やコンパイルエラー<small></small></summary>
+              <div class="guide-record-body">
+                <dl><dt>対処</dt><dd>Minecraft、OptiFine、GPU、SEUS版の組み合わせから確認。設定を変え続ける前に、対象の組み合わせでシェーダーだけを導入する。</dd></dl>
+              </div>
+            </details>
+            <details id="seus-issue-2">
+              <summary>PTGIの結果をほかの版で再現できない<small></small></summary>
+              <div class="guide-record-body">
+                <dl><dt>対処</dt><dd>改変版や別系統、実験ファイルは別物です。ZIPの名前と入手先を照合。BedrockのRTXや他作者の派生版と混同しない。</dd></dl>
+              </div>
+            </details>
+            <details id="seus-issue-3">
+              <summary>Macでどの版を試すか<small></small></summary>
+              <div class="guide-record-body">
+                <dl><dt>対処</dt><dd>SEUSは配布ごとの条件を確認し、動作の保証を前提にしない。まずゲームの版とGPUが分かる環境で、対応が明記された影Modを比較対象にする。</dd></dl>
+              </div>
+            </details></div>
+        </section>
+
+        <section class="detail-section guide-section" id="preview">
+          <div class="detail-section-header"><h2>作例で比べる見え方</h2></div>
+          <div class="guide-gallery"><figure class="guide-compact-image"><img src="assets/shader-previews/seus-cover.webp" alt="日なたを映す川と両岸の木" loading="lazy" decoding="async"><figcaption>SEUS Renewedの公開ギャラリー。水面で影と日なたの差が見えます。</figcaption></figure><figure class="guide-compact-image"><img src="assets/shader-previews/seus-sample.webp" alt="明るいブロックの光で照らされた木の室内" loading="lazy" decoding="async"><figcaption>SEUS PTGIの公開ギャラリー。近くの壁や床への間接光が分かります。</figcaption></figure></div>
+        </section>
+
+        <a href="index.html#shaders" class="back-link guide-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> シェーダー一覧に戻る</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>MINECRAFT WORLD</h3>
+          <p>Minecraftの魅力を伝える非公式紹介ファンサイトです。</p>
+        </div>
+        <div class="footer-links">
+          <h4>クイックリンク</h4>
+          <ul>
+            <li><a href="index.html#about">ゲーム紹介</a></li>
+            <li><a href="index.html#history">歴史とアプデ</a></li>
+            <li><a href="index.html#redstone">レッドストーン</a></li>
+            <li><a href="index.html#bgm">バイオームBGM</a></li>
+            <li><a href="index.html#mods">おすすめMOD</a></li>
+          </ul>
+        </div>
+        <div class="footer-disclaimer">
+          <h4>免責事項</h4>
+          <p>当サイトは個人によるファンサイトであり、Mojang StudiosおよびMicrosoft社とは一切関係ありません。MinecraftはMojang Synergies ABの商標です。</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Minecraft World Fan. Built for Minecraft lovers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // モバイルメニューの制御
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      icon.className = navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+    });
+  </script>
+</body>
+</html>

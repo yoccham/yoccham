@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="雪と青い森が広がるエバーブライトと、朝焼けが続くエバードーン。現地で装備を整え、どちらの次元でも塔から奥のダンジョンを目指します。">
+  <title>ブルースカイ | Minecraft World</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mod-detail.css">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="world.css">
+  <script defer src="world.js"></script>
+  <link rel="stylesheet" href="guide-reference.css">
+  <script defer src="guide-reference.js"></script>
+</head>
+<body>
+
+  <!-- ナビゲーションバー -->
+  <header id="main-header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo" id="nav-logo">
+        <span class="logo-accent">MINECRAFT</span><span class="logo-sub">WORLD</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#about" class="nav-link">ゲーム紹介</a></li>
+        <li><a href="index.html#history" class="nav-link">歴史とアプデ</a></li>
+        <li><a href="index.html#redstone" class="nav-link">レッドストーン回路</a></li>
+        <li><a href="index.html#bgm" class="nav-link">バイオームBGM</a></li>
+        <li><a href="index.html#mods" class="nav-link" id="link-mods">おすすめMOD</a></li>
+      </ul>
+      <button class="mobile-menu-toggle" id="menu-toggle" aria-label="メニューを開閉">
+        <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main class="guide-page guide-reference accent-cyan">
+    <section class="mod-detail-hero guide-hero" style="--guide-image: url('assets/screenshots/blue-everbright.webp')">
+      <div class="mod-detail-hero-content">
+        <a href="index.html#mods" class="back-link guide-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> MOD一覧に戻る</a>
+        <p class="mod-detail-category">ディメンション追加MOD</p>
+        <h1 class="mod-detail-title">ブルースカイ<span class="mod-detail-en">Blue Skies</span></h1>
+        <p class="mod-detail-tagline">雪と青い森が広がるエバーブライトと、朝焼けが続くエバードーン。現地で装備を整え、どちらの次元でも塔から奥のダンジョンを目指します。</p>
+        <p class="guide-author">開発者 Modding Legacy</p>
+        <div class="mod-detail-actions">
+          <a href="https://www.curseforge.com/minecraft/mc-mods/blue-skies" target="_blank" rel="noopener noreferrer" class="btn btn-primary">CurseForgeで配布版を確認</a>
+          <a href="https://modrinth.com/mod/blue-skies" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Modrinth</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="mod-detail-content section-padding">
+      <div class="container">
+        <nav class="guide-nav" aria-label="このページの目次"><a href="#setup">導入・対応版</a><a href="#start">入口</a><a href="#explore">攻略の概要</a><a href="#bosses">ボス全ルート</a><a href="#field">次元・生活</a><a href="#items">基本アイテム</a><a href="#workshop">詳しいアイテム図鑑</a><a href="#gear">遠征キット</a><a href="#tips">詰まったとき</a><a href="#more">進行トラブル</a><a href="#screenshots">スクリーンショット</a></nav>
+        
+
+        <section class="detail-section guide-section" id="setup">
+          <div class="detail-section-header"><h2>Populationの導入と対応版</h2></div>
+          <p class="guide-note">このガイドは Java版 1.20.1 / Population 1.3.31 が基準です。Blue Skies本体に加え、配布欄で指定されるStructure Gel APIを同じゲーム版・ローダーでそろえます。</p><div class="guide-table-scroll"><table class="guide-table guide-stack"><thead><tr><th scope="col">Minecraft</th><th scope="col">配布ファイルの例</th><th scope="col">確認すること</th></tr></thead><tbody>
+              <tr><th scope="row">Java 1.20.1</th><td data-label="配布ファイルの例">Population 1.3.31（配布欄のForge／NeoForge表示を確認）</td><td data-label="確認すること">このページの基準版。Structure Gel APIを同じプロファイルに入れます。</td></tr>
+              <tr><th scope="row">Java 1.20.4</th><td data-label="配布ファイルの例">Population 1.3.32（NeoForge）</td><td data-label="確認すること">1.20.1用のJARや依存Modを流用しない。サーバーも同じ組み合わせにします。</td></tr>
+              <tr><th scope="row">既存Modpack</th><td data-label="配布ファイルの例">指定されている版</td><td data-label="確認すること">Modpackが装備・ダンジョン・難易度を変更している場合は、ゲーム内ジャーナルとパックのクエストの両方を確認。</td></tr>
+            </tbody></table></div><ol class="guide-steps"><li><h3>Mod一覧を先に見る</h3><p>本体とStructure Gel APIを選んだプロファイルの <code>mods</code> に入れます。起動後、Mod一覧から両方を確認。違うローダーや版の二重導入は整理します。</p></li><li><h3>門の部品と着火具を分ける</h3><p>家で片方の次元の枠を見つけても、ジールライターはもう片方にも使えます。帰還側の座標を記録し、二つの門を別の目印で覚えます。</p></li><li><h3>ジャーナルを開けるようにする</h3><p>ゲートキーパーとの取引でブルージャーナルを入手し、手に持って右クリックするとインベントリに青い本のタブが開放されます。見つからない項目は、次元への到達やボス撃破に応じた解放条件があります。</p></li></ol>
+        </section>
+
+        <section class="detail-section guide-section" id="start">
+          <div class="detail-section-header">
+            <i class="fas fa-door-open" aria-hidden="true"></i>
+            <h2>ゲートキーパーと2つの入口</h2>
+          </div>
+          <p>Minecraftの版とローダーに合うBlue Skies本体と、依存ModのStructure Gel APIを用意します。攻略は主にMinecraft 1.20.1世代のPopulationを基準にしています。</p><ol class="guide-steps"><li><h3>ゲートキーパーの家を見つける</h3><p>オーバーワールドの平原、雪のバイオーム、山岳などを探し、住人からブルージャーナル（Blue Journal）と着火具のジールライター（Zeal Lighter）を入手します。</p></li>
+<li><h3>石のポータルに火を入れる</h3><p>家に付属する枠をジールライターで起動します。青緑のTurquoise Stone Brickがエバーブライト、Lunar Stone Brickがエバードーンの目印です。もう一方の入口は別の家でも探せます。</p></li>
+<li><h3>拠点と現地装備を整える</h3><p>帰還ポータルの座標を控え、現地の木や鉱石で道具を作りましょう。外から持ち込んだ道具の性能が落ちるため、現地装備での遠征が安定します。ジャーナルで見つけた素材や生き物の情報を確認できます。</p></li></ol>
+        </section>
+        
+        <section class="detail-section guide-section" id="explore">
+          <div class="detail-section-header">
+            <i class="fas fa-map" aria-hidden="true"></i>
+            <h2>2つの世界と4つのボス</h2>
+          </div>
+          <div class="feature-grid"><div class="feature-card"><h3>エバーブライト｜召喚師</h3><p>永遠の昼が続く寒冷な次元です。吹雪で視界が悪くなることがあります。Blinding Dungeonの塔で鍵を集め、キーストーンから召喚師に挑みます。雷撃を避け、召喚されたゴーレムに囲まれないよう動きます。</p></div>
+<div class="feature-card"><h3>エバーブライト｜スターリット・クラッシャー</h3><p>召喚師の先にあるNature Dungeonは4階建ての迷路です。各階の鍵を拾い、最上階の木のボスへ。木の壁を斧で開け、地面攻撃の間に槍を当てます。ひるんだ後に斧で攻撃します。</p></div>
+<div class="feature-card"><h3>エバードーン｜錬金術師</h3><p>湿度の高い温暖な次元で、毒や火への対策が役立ちます。こちらのBlinding Dungeonを登り、ポーションや召喚物を使う錬金術師に挑戦します。</p></div>
+<div class="feature-card"><h3>エバードーン｜アラクナーク</h3><p>錬金術師の先のPoison Dungeonは、クモの巣が付いた大木が目印です。迷路を4層下って鍵を集めます。突進を盾で受けてひるませると、反撃の隙が生まれます。</p></div>
+<div class="feature-card"><h3>ボスへの再挑戦</h3><p>ボスから手に入れたアークをキーストーンに使うと、強化されたボスと再戦できます。複数人で挑む場合、ボスの強さは参加人数に応じて変わります。</p></div></div>
+        </section>
+        
+
+        <section class="detail-section guide-section" id="bosses">
+          <div class="detail-section-header"><h2>4体のボスの立ち回りと再戦</h2></div>
+          <div class="guide-pills"><a href="#blue-summoner">召喚師（Summoner）</a><a href="#blue-crusher">スターリット・クラッシャー</a><a href="#blue-alchemist">錬金術師（Alchemist）</a><a href="#blue-arachnarch">アラクナーク（Arachnarch）</a></div><div class="guide-records"><details id="blue-summoner" open>
+              <summary>召喚師（Summoner）<small>エバーブライト｜Blinding Dungeon</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>開始条件</dt><dd>塔の最上階にあるキーストーンにBlinding Dungeon Keyを4個。上へ向かうたび、階段と脇部屋を調べて鍵を見落とさないようにします。</dd><dt>回避</dt><dd>近づいただけではワープされます。射撃と近接のゴーレムを確認し、雷や浮く青い火を見たら正面を外します。</dd><dt>反撃</dt><dd>ゴーレムを減らし、再召喚を始めて動きを止めた間を狙います。詠唱が終わったら深追いせず、次の召喚を待てる場所へ戻ります。</dd><dt>報酬</dt><dd>ボス報酬の装備やEthereal Arcを確認。召喚台、召喚の書、投げると戻る槍などは、塔を繰り返し攻略する目的になります。</dd></dl>
+              </div>
+            </details>
+            <details id="blue-crusher">
+              <summary>スターリット・クラッシャー<small>エバーブライト｜Nature Dungeon</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>探し方</dt><dd>Snow Covered Pinesの緑のピラミッド。4層を上り、各層で鍵を探します。進むほど建材の風化が少ないことも目印です。</dd><dt>壁を開ける</dt><dd>木の壁が残っていると攻撃が届きにくいので、まず斧で壁の一つを切り開きます。根や召喚された鳥などで進路を塞がれる前に、射線を確保します。</dd><dt>ひるませる</dt><dd>壁を破壊した後の地面攻撃を避け、その間に槍などの飛び道具を当てます。ひるんだら斧を当て、根が広がる場面では安全な床へ戻ります。</dd><dt>報酬</dt><dd>Nature Arcやクラッシングハンマーが攻略後の目標。ハンマーを入手したら、範囲攻撃と通常の近接攻撃を別々に試します。</dd></dl>
+              </div>
+            </details>
+            <details id="blue-alchemist">
+              <summary>錬金術師（Alchemist）<small>エバードーン｜Blinding Dungeon</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>開始条件</dt><dd>こちらも塔最上部で同系統のBlinding Dungeon Keyを4個。召喚師戦のキーストーンはエバーブライト側、この錬金術師戦はエバードーン側です。</dd><dt>矢と棘</dt><dd>矢束は盾で受ける選択肢があります。防具を抜ける棘は横に避け、角のポーション雲に逃げ込まないようにします。</dd><dt>回復と床</dt><dd>詠唱中に近づいて反撃します。水と溶岩を変えることがあるため、消火に使う場所を毎回確認。弱って回復し始めたら攻撃の機会です。</dd><dt>報酬</dt><dd>Dusk Arcやアーク以外の道具を確認。錬金台、錬金の巻物、スパイクシールドを目標にすると装備や建材の調達の幅が広がります。</dd></dl>
+              </div>
+            </details>
+            <details id="blue-arachnarch">
+              <summary>アラクナーク（Arachnarch）<small>エバードーン｜Poison Dungeon</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>探し方</dt><dd>Sunset Maple Forestで、クモの巣に覆われた大木を探します。下へ進む4層のダンジョンなので、階段と戻りの順路を覚えながら鍵を回収します。</dd><dt>天井にいる間</dt><dd>天井に張り付いたボスを無理に攻撃せず、周囲の敵を減らして安全な足場を確保。地上へ降りるまで盾と回復を温存します。</dd><dt>突進と反撃</dt><dd>地上で突進するときに盾を向け、ぶつかってひるんだところへ攻撃。盾を下げるなら直線を外れてからにします。毒を受けたときの回復を用意。</dd><dt>報酬</dt><dd>Poisonous Arcなどの入手を確認。再戦用のアークは使う前に、報酬を受け取る箱と参加メンバーをそろえます。</dd></dl>
+              </div>
+            </details></div><ol class="guide-steps"><li><h3>ボスを倒したらキーストーン周辺を確認</h3><p>報酬を取得し、拾ったアークと道具を持ち帰ります。初戦の鍵と再戦に使うアークは用途が分かれるので、同じ箱に入れるなら名称を見て整理します。</p></li><li><h3>攻略済みの場所で鍵を補充する</h3><p>討伐済みのダンジョンでキーストーンを起動しようとすると、ゲートキーパーの鍵取引を解放できます。見つからない鍵を同じ部屋で探し続ける前に確認します。</p></li><li><h3>アークから再戦する</h3><p>そのボスに対応するアークを持ってキーストーンへ行き、使用して強化版との戦闘を始めます。連戦できない場合はアークの再充電を待ちます。参加人数も難易度に影響するため、初戦の感覚で始めず、全員の盾・回復・合流位置を整えます。</p></li></ol>
+        </section>
+
+        <section class="detail-section guide-section" id="field">
+          <div class="detail-section-header"><h2>次元ごとの探索・生活・建材</h2></div>
+          <div class="guide-table-scroll"><table class="guide-table guide-stack"><thead><tr><th scope="col">探索先</th><th scope="col">見つけたいもの</th><th scope="col">その場で役立つこと</th></tr></thead><tbody>
+              <tr><th scope="row">エバーブライトの雪原と針葉樹林</th><td data-label="見つけたいもの">BrightlandsやSnow Covered Pines。トナカイ、針葉樹、ネイチャー・ダンジョンを探す。</td><td data-label="その場で役立つこと">トナカイにはPine Fruitと鞍を使う。雪で視界が落ちる日は門に戻る座標と目印を併用。</td></tr>
+              <tr><th scope="row">エバーブライトの非山岳部</th><td data-label="見つけたいもの">ヴェンティウム、ファルサイト、寒冷地の燃料になるキノコ。</td><td data-label="その場で役立つこと">ヴェンティウムをバケツ・ハサミ・ツールボックスへ。ファルサイトは道具補強と付呪用に確保。</td></tr>
+              <tr><th scope="row">エバードーンのカエデ林</th><td data-label="見つけたいもの">朝焼けの木立、巣に覆われた大木、現地の木材。</td><td data-label="その場で役立つこと">大木の中へ進む前に、地表の帰り道を記録。クモの多い場所では盾・回復と迂回路を用意。</td></tr>
+              <tr><th scope="row">エバードーンの結晶の砂丘</th><td data-label="見つけたいもの">Crystal Dunesにホライゾナイト。原料の赤熱した見た目と周りの結晶を確認。</td><td data-label="その場で役立つこと">持ち帰った鉱石を、装備にする分と無燃料の炉に使う分へ分ける。</td></tr>
+              <tr><th scope="row">両次元の地下</th><td data-label="見つけたいもの">パイロープ、ディオプサイド、チャロアイト。深部へ行く前に採掘段階を確かめる。</td><td data-label="その場で役立つこと">パイロープ製では上位鉱石を回収できない。採掘段階の違うツルハシを早めに作る。</td></tr>
+              <tr><th scope="row">現地の村・移動拠点</th><td data-label="見つけたいもの">Stargazerのいる村とスターエミッターは移動の起点。</td><td data-label="その場で役立つこと">長距離の帰還を移動具だけに頼らず、登録先・到達距離・再充電を出発前に試す。</td></tr>
+              <tr><th scope="row">拠点の湧き対策</th><td data-label="見つけたいもの">Warding Pearlは敵対Mobの出現を抑えるための道具。</td><td data-label="その場で役立つこと">照明は視界確保として使い、エバーブライトの湧き対策をオーバーワールドと同じと考えない。</td></tr>
+            </tbody></table></div>
+        </section>
+
+        <section class="detail-section guide-section" id="items">
+          <div class="detail-section-header">
+            <i class="fas fa-toolbox" aria-hidden="true"></i>
+            <h2>アイテムの使い方</h2>
+          </div>
+          <div class="guide-item-grid">
+            <article class="guide-item">
+              <span class="guide-item-type">導入</span>
+              <h3>ブルージャーナル</h3>
+              <p class="guide-item-name">Blue Journal</p>
+              <dl>
+                <dt>入手</dt><dd>オーバーワールドのゲートキーパーの家を探し、本を渡して取引します。</dd>
+                <dt>使い方</dt><dd>手に持って一度右クリックすると、以後はインベントリ右側の青い本のタブから読めます。両次元のブロック、モブ、ダンジョンの情報を探索しながら確認でき、進むと新しい項目が開きます。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">導入</span>
+              <h3>ジールライター</h3>
+              <p class="guide-item-name">Zeal Lighter</p>
+              <dl>
+                <dt>入手</dt><dd>ゲートキーパーにエメラルドを渡します。</dd>
+                <dt>使い方</dt><dd>家やその周辺にある未点火の石枠の内側へ使います。青緑のレンガはエバーブライト側、Lunar Stone Brickの枠はエバードーン側です。どちらの枠にも同じ着火具を使えます。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">装備</span>
+              <h3>現地のツルハシと防具</h3>
+              <p class="guide-item-name">Diopside / Pyrope</p>
+              <dl>
+                <dt>入手</dt><dd>次元に着いたら木を切って最初の道具を作り、ディオプサイドやパイロープなどの鉱石を探します。</dd>
+                <dt>使い方</dt><dd>次元の外から持ち込んだ道具や武器は性能が落ちます。最初のツルハシを現地製にして採掘を進め、塔へ入る前に盾と防具も確認します。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">進行</span>
+              <h3>ダンジョンの鍵</h3>
+              <p class="guide-item-name">Dungeon Keys</p>
+              <dl>
+                <dt>入手</dt><dd>塔やネイチャー・ダンジョン、ポイズン・ダンジョンの各階を探索します。</dd>
+                <dt>使い方</dt><dd>両次元のBlinding Dungeonでは共通名の鍵を4個使います。NatureとPoisonはそれぞれ専用の鍵なので、キーストーンが要求する種類を確認します。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">進行</span>
+              <h3>キーストーン</h3>
+              <p class="guide-item-name">Keystone</p>
+              <dl>
+                <dt>入手</dt><dd>ダンジョンの奥に置かれています。</dd>
+                <dt>使い方</dt><dd>対応する鍵を集めて使い、ボスへの挑戦を開始します。攻略済みのダンジョンでは、起動を試みるとゲートキーパーに鍵の取引が追加される場合があります。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">ボス戦</span>
+              <h3>槍と斧</h3>
+              <p class="guide-item-name">Spear / Axe</p>
+              <dl>
+                <dt>入手</dt><dd>現地の素材で作り、ネイチャー・ダンジョンへ持ち込みます。</dd>
+                <dt>使い方</dt><dd>スターリット・クラッシャーが地面を攻撃した直後などに、槍でひるむ隙を作って斧を当てます。射程のある槍と、木のボスの防御を突破できる斧を使い分けます。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">再戦</span>
+              <h3>ボスのアーク</h3>
+              <p class="guide-item-name">Arc</p>
+              <dl>
+                <dt>入手</dt><dd>ボス撃破後の戦利品に含まれます。</dd>
+                <dt>使い方</dt><dd>普段はインベントリの「Arcs」タブの4枠に装備できます。再戦は対応するキーストーンへ使うと始まり、同じボスが強くなって現れます。報酬も変わるため、初戦の装備のまま使う前に回復と予備の道具をそろえます。</dd>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+
+        <section class="detail-section guide-section" id="workshop">
+          <div class="detail-section-header"><h2>アイテム・設備の詳しい図鑑</h2></div>
+          <div data-guide-lookup>
+          <div class="guide-lookup" hidden><label for="guide-search-blue">アイテム名・使い道を検索
+            <input type="search" id="guide-search-blue" placeholder="ゲーム内の名前・英語名・用途">
+          </label><output for="guide-search-blue" aria-live="polite"></output></div>
+          <div class="guide-table-scroll"><table class="guide-table guide-stack"><caption>Populationの装備・鍵・アーク・生活設備</caption><thead><tr><th scope="col">アイテム</th><th scope="col">入手場所・組み方</th><th scope="col">使い方</th></tr></thead><tbody>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-zeal_lighter.png" alt="" loading="lazy" width="36" height="36"><span>ジールライター<span class="guide-name-en">Zeal Lighter</span></span></span></th><td data-label="入手場所・組み方">ゲートキーパーとの取引。基準版ではチャロアイト＋ムーンストーンの欠片でも作れる。</td><td data-label="使い方">両次元の枠を着火。火打石と打ち金では代用できない。どの枠の内側に使ったか控える。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-pyrope_gem.png" alt="" loading="lazy" width="36" height="36"><span>パイロープ<span class="guide-name-en">Pyrope</span></span></span></th><td data-label="入手場所・組み方">両次元の地下。</td><td data-label="使い方">速く振れるが耐久が低く、上位鉱石の採掘段階には足りない。序盤の採集用と割り切る。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-charoite.png" alt="" loading="lazy" width="36" height="36"><span>チャロアイト<span class="guide-name-en">Charoite</span></span></span></th><td data-label="入手場所・組み方">地中から回収。必要な採掘段階を満たした道具を持つ。</td><td data-label="使い方">扱いやすい上位装備。ジールライターの予備、現地の付呪台の材料にも使う。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-diopside.png" alt="" loading="lazy" width="36" height="36"><span>ディオプサイド<span class="guide-name-en">Diopside</span></span></span></th><td data-label="入手場所・組み方">両次元の地下深部。</td><td data-label="使い方">重く一撃が大きい系統。素早い敵にはチャロアイトや槍との使い分けを。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-ventium_ingot.png" alt="" loading="lazy" width="36" height="36"><span>ヴェンティウム<span class="guide-name-en">Ventium Ingot</span></span></span></th><td data-label="入手場所・組み方">主にエバーブライトの非山岳地帯。</td><td data-label="使い方">バケツ・ハサミ・ツールボックスの素材。現地生活を始める段階で先に残しておく。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-falsite_ingot.png" alt="" loading="lazy" width="36" height="36"><span>ファルサイト<span class="guide-name-en">Falsite Ingot</span></span></span></th><td data-label="入手場所・組み方">エバーブライトの非山岳部。</td><td data-label="使い方">装備の補強に使う。粒にすれば現地の付呪にラピスラズリ相当として使える。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-tool_box_side.png" alt="" loading="lazy" width="36" height="36"><span>ツールボックス<span class="guide-name-en">Tool Box</span></span></span></th><td data-label="入手場所・組み方">上段にヴェンティウム2、その下の2段に板材2ずつの2列。</td><td data-label="使い方">ファルサイトで対応する道具を補強する。何を強化できるかは入力欄で確認。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><span>ムーンストーンの盾<span class="guide-name-en">Moonstone Shield</span></span></span></th><td data-label="入手場所・組み方">ガラスのようなムーンストーンの加工材と木の棒。</td><td data-label="使い方">構えたまま前を見やすい現地の盾。錬金術師の矢束やアラクナークの突進に使える。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><span>スパイクシールド<span class="guide-name-en">Spike Shield</span></span></span></th><td data-label="入手場所・組み方">エバードーンのBlinding Dungeon。</td><td data-label="使い方">防御に加え近接にも使える。盾の効果を当てにする場面では構える方向を意識。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-soulbound_spear.png" alt="" loading="lazy" width="36" height="36"><span>槍と魂縛の槍<span class="guide-name-en">Spear / Soulbound Spear</span></span></span></th><td data-label="入手場所・組み方">通常の槍は現地の木材系レシピ。魂縛はエバーブライトの塔の戦利品。</td><td data-label="使い方">遠くから当て、スターリット・クラッシャーをひるませる。魂縛の槍は投げると戻る。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-blinding_key.png" alt="" loading="lazy" width="36" height="36"><span>ダンジョンの鍵<span class="guide-name-en">Blinding / Nature / Poison Key</span></span></span></th><td data-label="入手場所・組み方">塔の部屋や各ダンジョンの階層で集める。</td><td data-label="使い方">Blindingは両世界にあり4個を要求。Nature・Poisonは階ごとに集め、各ダンジョンのキーストーンで使う。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-ethereal_arc.png" alt="" loading="lazy" width="36" height="36"><span>エセリアル・アーク<span class="guide-name-en">Ethereal Arc</span></span></span></th><td data-label="入手場所・組み方">召喚師ルートの報酬。</td><td data-label="使い方">インベントリの「Arcs」タブに装備。再戦するときはエバーブライトの塔のキーストーンに使用。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-dusk_arc.png" alt="" loading="lazy" width="36" height="36"><span>ダスク・アーク<span class="guide-name-en">Dusk Arc</span></span></span></th><td data-label="入手場所・組み方">錬金術師ルートの報酬。</td><td data-label="使い方">「Arcs」タブに装備。再戦するときはエバードーンの塔のキーストーンに使用。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-nature_arc.png" alt="" loading="lazy" width="36" height="36"><span>ネイチャー・アーク<span class="guide-name-en">Nature Arc</span></span></span></th><td data-label="入手場所・組み方">スターリット・クラッシャーの報酬。</td><td data-label="使い方">「Arcs」タブに装備。再戦するときはエバーブライトのピラミッドのキーストーンに使用。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-poison_arc.png" alt="" loading="lazy" width="36" height="36"><span>猛毒のアーク<span class="guide-name-en">Poisonous Arc</span></span></span></th><td data-label="入手場所・組み方">アラクナークの報酬。</td><td data-label="使い方">「Arcs」タブに装備。再戦するときはエバードーンの大木の地下にあるキーストーンに使用。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-summoning_tome.png" alt="" loading="lazy" width="36" height="36"><span>召喚の書と召喚台<span class="guide-name-en">Summoning Tome / Summoning Table</span></span></span></th><td data-label="入手場所・組み方">エバーブライトの塔の報酬。</td><td data-label="使い方">台で魔力弾と味方ゴーレムのモードを切り替え。目的のモードを選んでから戦闘へ。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-alchemy_table_side.png" alt="" loading="lazy" width="36" height="36"><span>錬金台<span class="guide-name-en">Alchemy Table</span></span></span></th><td data-label="入手場所・組み方">エバードーンの錬金術師から出ることがある。</td><td data-label="使い方">Lunar StoneとTurquoise Stoneなど、両次元の対応する原料を交換。アークと普通の石を組み合わせるレシピもある。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-alchemy_scroll.png" alt="" loading="lazy" width="36" height="36"><span>錬金の巻物<span class="guide-name-en">Alchemy Scroll</span></span></span></th><td data-label="入手場所・組み方">エバードーンの塔で入手を狙う希少品。</td><td data-label="使い方">通常使用とスニーク使用で、前方と周囲への棘の出し方が変わる。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-crushing_hammer.png" alt="" loading="lazy" width="36" height="36"><span>クラッシングハンマー<span class="guide-name-en">Crushing Hammer</span></span></span></th><td data-label="入手場所・組み方">スターリット・クラッシャーの報酬候補。</td><td data-label="使い方">地面を打つ範囲攻撃を利用。敵が散らばっているときは通常の一撃とも使い分ける。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-warding_pearl.png" alt="" loading="lazy" width="36" height="36"><span>魔除けの真珠<span class="guide-name-en">Warding Pearl</span></span></span></th><td data-label="入手場所・組み方">シークラムの真珠を中央、魂の欠片2つを左右、上下の段にファルサイトの粒6つ。</td><td data-label="使い方">敵対Mobのスポーン対策。設置位置を変えて、拠点に効果が届くか確かめる。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-horizonite_forge_front.png" alt="" loading="lazy" width="36" height="36"><span>ホライゾナイトの炉<span class="guide-name-en">Horizonite Forge</span></span></span></th><td data-label="入手場所・組み方">かまどの上と左右にホライゾナイトを計5個、下段にLunar Cobblestone3つ。</td><td data-label="使い方">燃料なしで精錬して、処理していない時間に自己充電。素材やサンストーンで充電を補助できる。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-astrolabe.png" alt="" loading="lazy" width="36" height="36"><span>アストロラーベ<span class="guide-name-en">Astrolabe</span></span></span></th><td data-label="入手場所・組み方">村のStargazerとの取引。</td><td data-label="使い方">スターエミッターに登録して帰還。距離に応じて再充電が必要なので、使える範囲を拠点の近くで試す。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-bag_of_spoils.png" alt="" loading="lazy" width="36" height="36"><span>戦利品の袋<span class="guide-name-en">Bag of Spoils</span></span></span></th><td data-label="入手場所・組み方">Nightwatcherや対応レシピで入手を目指す。</td><td data-label="使い方">異なる品を最大5種類収納。装備を持ち帰る前に空きを確認する。</td></tr>
+                          <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-aquite.png" alt="" loading="lazy" width="36" height="36"><span>アクアイト<span class="guide-name-en">Aquite</span></span></span></th><td data-label="入手場所・組み方">青色の鉱石を取り、加工して精錬する。</td><td data-label="使い方">鉄級に近い現地装備の選択肢。付呪を組み合わせて使うときの素材。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-horizonite_ingot.png" alt="" loading="lazy" width="36" height="36"><span>ホライゾナイト<span class="guide-name-en">Horizonite Ingot</span></span></span></th><td data-label="入手場所・組み方">エバードーンのCrystal Dunesで鉱石を探す。</td><td data-label="使い方">対応する道具では採掘と精錬をまとめられる。鉱石のまま必要な用途と、道具に加工する分を分ける。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-sunstone_crystal.png" alt="" loading="lazy" width="36" height="36"><span>サンストーン<span class="guide-name-en">Sunstone Crystal</span></span></span></th><td data-label="入手場所・組み方">夕焼けのカエデ林など、エバードーンの地下で探す。</td><td data-label="使い方">精錬燃料とホライゾナイトの炉の充電補助。出発前に予備を保管する。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-snowcap_mushroom.png" alt="" loading="lazy" width="36" height="36"><span>スノーキャップ・キノコ<span class="guide-name-en">Snowcap Mushroom</span></span></span></th><td data-label="入手場所・組み方">エバーブライトの寒い地上で探す。</td><td data-label="使い方">燃料に使えるキノコ。食品と取り違えず、現地で採集した燃料として分けておく。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-snowcap_oven_front.png" alt="" loading="lazy" width="36" height="36"><span>スノーキャップ・オーブン<span class="guide-name-en">Snowcap Oven</span></span></span></th><td data-label="入手場所・組み方">現地のレシピから作る加工設備。</td><td data-label="使い方">水などの素材から熱を取り出し、加熱することができる。燃料によって残る副産物も見ておく。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-trough_side.png" alt="" loading="lazy" width="36" height="36"><span>えさ箱<span class="guide-name-en">Trough</span></span></span></th><td data-label="入手場所・組み方">木の材料から対応レシピで作成。</td><td data-label="使い方">近くの子どもの動物が利用すると成長を助ける。ニンジンや松の実など対応する餌を入れる。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-food_prep_table_side.png" alt="" loading="lazy" width="36" height="36"><span>調理台<span class="guide-name-en">Food Prep Table</span></span></span></th><td data-label="入手場所・組み方">設備を作り、現地の食材を持ち込む。</td><td data-label="使い方">食材は最低3、最大5。種類の違う食材を試し、肉の量や花を加えた際の表示も確認する。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-azulfo_horn.png" alt="" loading="lazy" width="36" height="36"><span>アズルフォの角<span class="guide-name-en">Azulfo Horn</span></span></span></th><td data-label="入手場所・組み方">エバーブライトのアズルフォ。</td><td data-label="使い方">骨粉に加工して、現地の作物や遠征用の食材を増やす。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/blue-camel_saddle.png" alt="" loading="lazy" width="36" height="36"><span>クリスタル・キャメル用の鞍<span class="guide-name-en">Camel Saddle</span></span></span></th><td data-label="入手場所・組み方">コズミックフォックスの毛皮などで作る。</td><td data-label="使い方">スケールフルーツでならした現地のラクダに使う。チェストも搭載できるので遠征の荷物運びに向く。</td></tr>
+            </tbody></table></div>
+          </div>
+        </section>
+
+        <section class="detail-section guide-section" id="gear">
+          <div class="detail-section-header"><h2>遠征装備とダンジョンの選び方</h2></div>
+          <div class="guide-preset-grid"><article class="guide-preset"><h3>最初の遠征</h3><ul><li>両次元に別々の座標メモを作る。最初の目標はボスではなく、現地の木、採掘道具、盾を持って戻ること。</li><li>通常の道具の使い勝手が悪ければ、現地の木のツルハシから作り直す。翼がある見かけだけで飛べると思って崖を跳ばない。</li></ul></article><article class="guide-preset"><h3>召喚師・クラッシャー</h3><ul><li>ゴーレムから逃げる動線を確保し、塔では前方と側面を見られる武器を選ぶ。</li><li>後半のピラミッドには槍・斧を両方持って行き、役割が分かるように別のホットバー枠へ。</li></ul></article><article class="guide-preset"><h3>錬金術師・アラクナーク</h3><ul><li>矢と突進用の盾、毒の後に使う回復。炎への対策を追加し、召喚された危険に合わせて横移動。</li><li>仲間と別れた場合は合流してからキーストーンへ。鍵を持つ人を決めて、戦闘までに共有する。</li></ul></article></div>
+        </section>
+
+        <section class="detail-section guide-section" id="tips">
+          <div class="detail-section-header">
+            <i class="fas fa-circle-question" aria-hidden="true"></i>
+            <h2>攻略で詰まったとき</h2>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card"><h3>次元に入ったら採掘が遅くなった</h3><p>入ってすぐ近くで木を取り、現地のツルハシへ切り替えます。現地製の道具で採掘を進め、最初の塔に入る前に盾・回復食・予備の武器をそろえます。</p></div>
+            <div class="feature-card"><h3>ボスの部屋まで来たのに起動できない</h3><p>ブルージャーナルで今いるダンジョンを確認し、持っている鍵がそのダンジョンに対応しているか見ます。見落とした階があれば入口から戻って巡り、すでに攻略済みならゲートキーパーの取引も確認します。</p></div>
+            <div class="feature-card"><h3>2つ目の次元の入口を見つけたい</h3><p>ゲートキーパーの家ごとに付属するポータルは片方の次元につながります。平原、山岳、雪のバイオームで別の家を探し、枠の素材と行き先を確認します。ジールライターは両方に使えます。</p></div>
+          </div>
+        </section>
+
+
+        <section class="detail-section guide-section" id="more">
+          <div class="detail-section-header"><h2>症状から考える攻略・設備トラブル</h2></div>
+          <div class="guide-records"><details id="blue-no-portal">
+              <summary>門が点火しない<small>枠と道具</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>確認</dt><dd>火打石ではなくジールライターを使い、青緑のレンガとLunar Stone Brickを混ぜていないか確認します。家の枠から試すと部品の違いを切り分けられます。</dd></dl>
+              </div>
+            </details>
+            <details id="blue-no-keys">
+              <summary>鍵が足りない／すでに攻略済み<small>回収と取引</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>確認</dt><dd>Blindingなら最上階までの部屋、NatureとPoisonなら各階をもう一度確認。討伐済みの場合はキーストーンに触れ、ゲートキーパーの追加取引を見ます。</dd></dl>
+              </div>
+            </details>
+            <details id="blue-ore">
+              <summary>上位鉱石が回収できない<small>採掘段階</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>確認</dt><dd>パイロープの速さと採掘段階は別です。落ちない鉱石を見つけたら、上位材料まで掘れる現地製の道具に切り替えます。</dd></dl>
+              </div>
+            </details>
+            <details id="blue-smelt">
+              <summary>ホライゾナイトの炉が止まった<small>自然充電</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>確認</dt><dd>加熱を続けた後は材料を取り出して充電を待ちます。充電補助は正式な対応アイテムをインターフェースで確認し、一般の石炭は普通のかまど用に分けます。</dd></dl>
+              </div>
+            </details>
+            <details id="blue-journal">
+              <summary>ジャーナルに目的の情報がない<small>発見の条件</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>確認</dt><dd>目的の次元へ入った本人のジャーナルを見ます。一部のボスの詳細は討伐後に増え、その前にも予備情報が読めます。</dd></dl>
+              </div>
+            </details></div>
+        </section>
+
+        <section class="detail-section guide-section" id="screenshots">
+          <div class="detail-section-header">
+            <i class="fas fa-camera" aria-hidden="true"></i>
+            <h2>スクリーンショット</h2>
+          </div>
+          <div class="guide-gallery">
+            <figure>
+              <img src="assets/screenshots/blue-gatekeeper.webp" alt="木の床の家に立つ黒い服のゲートキーパー" loading="lazy" decoding="async">
+              <figcaption><strong>ゲートキーパーの家</strong><p>冒険の出発点になるゲートキーパーの家。行き先が分からないときに読むブルージャーナルと、枠を起動するジールライターをこの住人と取引できます。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/blue-everdawn-wildlife.webp" alt="赤い地平線の手前に紫色の地面と小さな生き物" loading="lazy" decoding="async">
+              <figcaption><strong>エバードーンの朝焼けと地上のモブ</strong><p>朝焼けに照らされた紫の地面に、小さな生き物がいます。青い雪原が広がるエバーブライトとは、色も地上の生き物も変わります。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/blue-everdawn-crystals.webp" alt="赤い空の下に並ぶ尖った結晶と四角い塔" loading="lazy" decoding="async">
+              <figcaption><strong>結晶が並ぶエバードーンの斜面</strong><p>降る粒で視界が狭くなる中、結晶の列と巨大な塔の輪郭が見えます。暗い場所で探索を続けるなら、帰りの道に目印を付けておくと引き返しやすいです。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/blue-blinding-tower.webp" alt="紫の縁取りがある塔の入口に立つプレイヤー" loading="lazy" decoding="async">
+              <figcaption><strong>エバードーンのブラインディング・タワー</strong><p>結晶の地形から見える背の高い塔です。内部を登りながらその塔の鍵を探し、奥のキーストーンで錬金術師への挑戦を始めます。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/blue-ice-mob.webp" alt="盾を構え、半透明の青白いモブに向き合う場面" loading="lazy" decoding="async">
+              <figcaption><strong>白い地形で氷のようなモブに接近</strong><p>エバーブライトで、近づいてきた半透明のモブに盾を構えています。青白い地形では周囲に溶け込みやすく、足元の段差にも注意が必要です。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/blue-everbright.webp" alt="水辺に広がる青い樹冠と雪" loading="lazy" decoding="async">
+              <figcaption><strong>エバーブライトの青い森</strong><p>平たい青い樹冠が雪の積もった水辺の先まで続きます。現地の木や石を集めて、持ち込んだ道具から次元の装備へ切り替えられます。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/blue-everbright-ridge.webp" alt="青空の下で高台から見下ろすエバーブライトの雪原" loading="lazy" decoding="async">
+              <figcaption><strong>高台から見える雪原</strong><p>雪をかぶった林と屋根が高い場所から見渡せます。遠征の前に高台から建物や地形を見ておくと、どちらへ進むか決めやすくなります。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/blue-icy-water.webp" alt="青い水面に雲が映り青緑の柱が立つ水場" loading="lazy" decoding="async">
+              <figcaption><strong>水面に雲が映るエバーブライトの水場</strong><p>明るい雪の間に、青いブロックと細い柱で区切られた水場があります。岩と雪だけの風景に、集落の建材が混じる一場面です。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/blue-portal-room.webp" alt="青い石の部屋で紫色のポータルと並ぶプレイヤー" loading="lazy" decoding="async">
+              <figcaption><strong>青いレンガの部屋とポータル</strong><p>プレイヤーの後ろに青系のブロックで囲まれたポータルが見えます。異世界へ入った直後に座標を控え、探索後の帰り先にできます。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/blue-nature-dungeon.webp" alt="雪原の先に建つ緑色のネイチャー・ダンジョン" loading="lazy" decoding="async">
+              <figcaption><strong>雪原に立つネイチャー・ダンジョン</strong><p>雪原の中にひときわ大きい緑色の建物が立っています。エバーブライト側の召喚師を倒した後に進むダンジョンで、各階を回って鍵を集めます。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/blue-nature-entrance.webp" alt="緑色の石で囲まれた入口で並ぶ二人のプレイヤー" loading="lazy" decoding="async">
+              <figcaption><strong>ネイチャー・ダンジョンの緑の通路</strong><p>緑の石壁と光る模様のある建物に入ったところです。迷路に入ると出口の向きが分かりにくくなるので、入口側の形や光を覚えておくと戻りやすくなります。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/blue-blue-trees.webp" alt="灰色の幹が枝分かれし青い樹冠が広がる岸辺" loading="lazy" decoding="async">
+              <figcaption><strong>岸辺で見上げた大きな青い木</strong><p>地上から見上げると、何段にも張り出した枝と青い樹冠が見えます。川沿いの道や背の高い木は、雪原から村へ戻るときの目印にもなります。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/blue-snowy-dock.webp" alt="雪と青い木が広がる集落の先に桟橋とボート" loading="lazy" decoding="async">
+              <figcaption><strong>雪の集落の船着き場</strong><p>青い屋根の家から桟橋に出ると、ボートで出られる穏やかな水辺が開けています。陸路とは違う角度から集落や地形を確かめられる場所です。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/blue-keystone.webp" alt="青緑の石の入口にある鍵穴付きのブロック" loading="lazy" decoding="async">
+              <figcaption><strong>鍵で先へ進むダンジョン</strong><p>青緑の入口付近に、鍵穴のあるブロックが付いています。先へ進めないときは、手持ちの鍵がこのダンジョンのものか確かめます。</p></figcaption>
+            </figure>
+          </div>
+        </section>
+        
+        <a href="index.html#mods" class="back-link guide-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> MOD一覧に戻る</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>MINECRAFT WORLD</h3>
+          <p>Minecraftの魅力を伝える非公式紹介ファンサイトです。</p>
+        </div>
+        <div class="footer-links">
+          <h4>クイックリンク</h4>
+          <ul>
+            <li><a href="index.html#about">ゲーム紹介</a></li>
+            <li><a href="index.html#history">歴史とアプデ</a></li>
+            <li><a href="index.html#redstone">レッドストーン</a></li>
+            <li><a href="index.html#bgm">バイオームBGM</a></li>
+            <li><a href="index.html#mods">おすすめMOD</a></li>
+          </ul>
+        </div>
+        <div class="footer-disclaimer">
+          <h4>免責事項</h4>
+          <p>当サイトは個人によるファンサイトであり、Mojang StudiosおよびMicrosoft社とは一切関係ありません。MinecraftはMojang Synergies ABの商標です。</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Minecraft World Fan. Built for Minecraft lovers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // モバイルメニューの制御
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      icon.className = navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+    });
+  </script>
+</body>
+</html>

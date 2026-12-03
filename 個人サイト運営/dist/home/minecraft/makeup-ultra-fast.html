@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MakeUp – Ultra Fastの導入、軽いプロファイル、水面と影を調整する方法を紹介します。">
+  <title>MakeUp – Ultra Fast | Minecraft World</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mod-detail.css">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="world.css">
+  <script defer src="world.js"></script>
+  <link rel="stylesheet" href="guide-reference.css">
+  <script defer src="guide-reference.js"></script>
+</head>
+<body>
+
+  <!-- ナビゲーションバー -->
+  <header id="main-header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo" id="nav-logo">
+        <span class="logo-accent">MINECRAFT</span><span class="logo-sub">WORLD</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#about" class="nav-link">ゲーム紹介</a></li>
+        <li><a href="index.html#history" class="nav-link">歴史とアプデ</a></li>
+        <li><a href="index.html#redstone" class="nav-link">レッドストーン回路</a></li>
+        <li><a href="index.html#bgm" class="nav-link">バイオームBGM</a></li>
+        <li><a href="index.html#mods" class="nav-link" id="link-mods">おすすめMOD</a></li>
+      </ul>
+      <button class="mobile-menu-toggle" id="menu-toggle" aria-label="メニューを開閉">
+        <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main class="guide-page guide-reference accent-green">
+    <section class="mod-detail-hero guide-hero" style="--guide-image: url('assets/shader-previews/makeup-cover.webp')">
+      <div class="mod-detail-hero-content">
+        <a href="index.html#shaders" class="back-link guide-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> シェーダー一覧に戻る</a>
+        <a href="shaders.html#shader-picker" class="back-link guide-back shader-guide-back">好みから影Modを探す</a>
+        <p class="mod-detail-category">シェーダー</p>
+        <h1 class="mod-detail-title">MakeUp – Ultra Fast</h1>
+        <p class="mod-detail-tagline">影や雲、水の反射を個別に調整して、描画負荷を抑えながら遊べるJava版向けシェーダーです。</p>
+        <p class="guide-author">開発者 XavierFST</p>
+        <div class="mod-detail-actions">
+          <a href="https://modrinth.com/shader/makeup-ultra-fast-shaders" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Modrinthで配布版を確認</a>
+          <a href="https://github.com/javiergcim/MakeUpUltraFast" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">開発者の案内</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="mod-detail-content section-padding">
+      <div class="container">
+        <nav class="guide-nav" aria-label="このページの目次"><a href="#compatibility">対応版と特徴</a><a href="#start">導入手順</a><a href="#explore">描画の特徴</a><a href="#settings">設定の初動</a><a href="#profiles">用途別の設定</a><a href="#tuning">詳しい設定</a><a href="#troubleshoot">症状別の対処</a><a href="#preview">見え方の作例</a></nav>
+
+        <section class="detail-section guide-section" id="compatibility">
+          <div class="detail-section-header"><h2>対応版と比較の起点</h2></div>
+          <div class="guide-table-scroll"><table class="guide-table guide-stack"><thead><tr><th scope="col">確認項目</th><th scope="col">このページの基準</th></tr></thead><tbody>
+              <tr><th scope="row">パックの版</th><td data-label="このページの基準">9.6b</td></tr>
+              <tr><th scope="row">Java版の配布表示</th><td data-label="このページの基準">1.12.2〜26.3の多数の版を掲載</td></tr>
+              <tr><th scope="row">ローダー</th><td data-label="このページの基準">Iris 1.5.1以降（対応版）・OptiFine</td></tr>
+              <tr><th scope="row">向いている場面</th><td data-label="このページの基準">長く探索したい、影より軽さを優先したい、水の色だけ整えたいときなど。</td></tr>
+            </tbody></table></div><p>使うファイルの一覧でMinecraftの版とローダーを照合します。導入でつまずいたら <a class="text-link" href="shaders.html#shader-install">影Mod共通の導入ガイド</a> でフォルダーと条件を確認できます。</p>
+        </section>
+
+        <section class="detail-section guide-section" id="start">
+          <div class="detail-section-header">
+            <i class="fas fa-sliders" aria-hidden="true"></i>
+            <h2>インストールと最初の設定</h2>
+          </div>
+          <ol class="guide-steps">
+            <li><h3>対応ファイルを選ぶ</h3><p>Java版のプロファイルにIrisまたはOptiFineを用意し、配布ページで対応版のMakeUpを選びます。ゲーム内のシェーダーパックフォルダーにZIPを入れ、有効にします。</p></li>
+            <li><h3>軽いプロファイルから始める</h3><p>動作を優先する場合は Shadowless Low が出発点です。影を残したい場合は Low も試し、影付きと影なしで普段の場所の動作を比べます。</p></li>
+          </ol>
+        </section>
+
+        <section class="detail-section guide-section" id="explore">
+          <div class="detail-section-header">
+            <i class="fas fa-sun" aria-hidden="true"></i>
+            <h2>見た目を残しながら軽くする</h2>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card"><h3>必要な描画だけ足す</h3><p>影、立体感のある雲、発光などを個別に切り替えられます。軽い設定から、よく遊ぶ場面に合う効果を一つずつ有効にできます。</p></div>
+            <div class="feature-card"><h3>水面は個別に調整</h3><p>水の反射と屈折があります。反射が欲しければ簡易的な設定を試し、水辺の動作が重ければ反射や影の設定を下げます。</p></div>
+            <div class="feature-card"><h3>色の好みに合わせる</h3><p>空、夕焼け、水などの色を調整できます。全体を高品質に上げる前に、色や雲の好みだけを合わせる方法もあります。</p></div>
+          </div>
+        </section>
+
+        <section class="detail-section guide-section" id="settings">
+          <div class="detail-section-header">
+            <i class="fas fa-gauge-high" aria-hidden="true"></i>
+            <h2>困ったときの見直し方</h2>
+          </div>
+          <ol class="guide-steps">
+            <li><h3>分かっている構成で試す</h3><p>公式の動作確認にはWindowsとLinuxなどの環境が記載されています。使うOSとGPUの対応を確認し、適用後は同じ場所でフレームレートを比べます。</p></li>
+            <li><h3>OptiFine側の品質設定を確認する</h3><p>OptiFine側にあるシェーダー描画の品質調整を変更していた場合は、標準に戻してからMakeUp内の設定を調整します。</p></li>
+          </ol>
+        </section>
+
+
+        <section class="detail-section guide-section" id="profiles">
+          <div class="detail-section-header"><h2>用途別の設定例</h2></div>
+          <p class="guide-note">ここにある設定例は、同じワールドで比較を始めるための組み合わせです。描画負荷や見え方はGPU・解像度・ゲーム内の場所でも変わります。</p><div class="guide-preset-grid"><article class="guide-preset"><h3>できる限り軽く</h3><ul><li>Shadowless Low。重ければNo effectsまで戻して、同じ場所のFPSを確認。</li><li>モーションブラー・被写界深度・体積雲は、最初は必要なものだけ加える。</li></ul></article><article class="guide-preset"><h3>影も欲しい</h3><ul><li>Lowから出発。Shadowsを有効にして距離を短めから伸ばす。</li><li>村や密林が重いなら、影の範囲と雲のサンプルを別々に調整する。</li></ul></article><article class="guide-preset"><h3>水辺を撮る</h3><ul><li>Shadowless MediumかLowを起点に、LightのReflectionと屈折を調整。</li><li>Waves strengthを控えると、建物と対岸の反射が見やすい。</li></ul></article></div>
+        </section>
+
+        <section class="detail-section guide-section" id="tuning">
+          <div class="detail-section-header"><h2>設定名から探す調整手順</h2></div>
+          <p class="guide-note">照合した版は 9.6b。メニュー名は英語表示の項目を基準にしています。ほかの版では、同じ機能でも名前や階層が違うことがあります。</p><div class="guide-table-scroll"><table class="guide-table guide-stack"><thead><tr><th scope="col">変えたい見え方</th><th scope="col">主な設定名</th><th scope="col">調整時に見る場所</th></tr></thead><tbody>
+              <tr><th scope="row">影</th><td data-label="主な設定名">Advanced options → Shadows → Shadows / Shadow distance</td><td data-label="調整時に見る場所">影が重い環境で、品質だけでなく影の距離を下げる。影が要らない場合はShadowlessを使う。</td></tr>
+              <tr><th scope="row">水面</th><td data-label="主な設定名">Advanced options → Water → Waves strength / Vanilla like water</td><td data-label="調整時に見る場所">波と元の水の見た目を個別に変更。平たい水面のまま色だけ合わせることもできる。</td></tr>
+              <tr><th scope="row">反射と光</th><td data-label="主な設定名">Advanced options → Light → Reflection / Refraction</td><td data-label="調整時に見る場所">反射はLight側、水面の揺れはWater側。両方を一度に変更せず、岸と水中で差を見る。</td></tr>
+              <tr><th scope="row">雲</th><td data-label="主な設定名">Advanced options → Sun & clouds → Cloud samples / Volumetric cloud style</td><td data-label="調整時に見る場所">サンプル数を下げると縁のなめらかさが変わり得る。負荷優先なら体積雲を外す。</td></tr>
+              <tr><th scope="row">アンチエイリアス</th><td data-label="主な設定名">Advanced options → Post effects</td><td data-label="調整時に見る場所">残像が強ければTAAや選択式TAAを比較。差が分かりやすい葉とフェンスで試す。</td></tr>
+              <tr><th scope="row">色</th><td data-label="主な設定名">Color scheme / Custom colors</td><td data-label="調整時に見る場所">全体の色から選び、必要なら昼・夕方・夜・水を別々に変更。昼だけで決めず、夜の歩きやすさも確認。</td></tr>
+            </tbody></table></div>
+        </section>
+
+        <section class="detail-section guide-section" id="troubleshoot">
+          <div class="detail-section-header"><h2>症状別の設定チェック</h2></div>
+          <div class="guide-records"><details id="makeup-issue-1" open>
+              <summary>軽量設定なのに重い<small></small></summary>
+              <div class="guide-record-body">
+                <dl><dt>対処</dt><dd>高解像度、遠距離チャンク、多数のMobは影Mod以外の負荷にもなる。No effectsとシェーダーOFFを同じ条件で測る。</dd></dl>
+              </div>
+            </details>
+            <details id="makeup-issue-2">
+              <summary>影なしで水の効果だけ出したい<small></small></summary>
+              <div class="guide-record-body">
+                <dl><dt>対処</dt><dd>Shadowlessを基準に、水・Lightの反射だけ変える。海の波と雲を一度に上げると差を判断しにくい。</dd></dl>
+              </div>
+            </details>
+            <details id="makeup-issue-3">
+              <summary>Macで対応が分からない<small></small></summary>
+              <div class="guide-record-body">
+                <dl><dt>対処</dt><dd>公式の9.6b説明の動作確認にはWindows・Linuxが掲載される。macOSでの動作は使う版とGPUで個別に確かめる。</dd></dl>
+              </div>
+            </details></div>
+        </section>
+
+        <section class="detail-section guide-section" id="preview">
+          <div class="detail-section-header"><h2>作例で比べる見え方</h2></div>
+          <div class="guide-gallery"><figure class="guide-compact-image"><img src="assets/shader-previews/makeup-cover.webp" alt="川面と木々に囲まれた日なた" loading="lazy" decoding="async"><figcaption>MakeUpの公開ギャラリー。水の波と、木陰に入ったときの色の変化を見る場面です。</figcaption></figure><figure class="guide-compact-image"><img src="assets/shader-previews/makeup-sample.webp" alt="庭に置かれた白い設備とMakeUpのタイトル" loading="lazy" decoding="async"><figcaption>公開された8.x世代の作例。9.6bの設定で同じ描画になるかは、個別に確認してください。</figcaption></figure></div>
+        </section>
+
+        <a href="index.html#shaders" class="back-link guide-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> シェーダー一覧に戻る</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>MINECRAFT WORLD</h3>
+          <p>Minecraftの魅力を伝える非公式紹介ファンサイトです。</p>
+        </div>
+        <div class="footer-links">
+          <h4>クイックリンク</h4>
+          <ul>
+            <li><a href="index.html#about">ゲーム紹介</a></li>
+            <li><a href="index.html#history">歴史とアプデ</a></li>
+            <li><a href="index.html#redstone">レッドストーン</a></li>
+            <li><a href="index.html#bgm">バイオームBGM</a></li>
+            <li><a href="index.html#mods">おすすめMOD</a></li>
+          </ul>
+        </div>
+        <div class="footer-disclaimer">
+          <h4>免責事項</h4>
+          <p>当サイトは個人によるファンサイトであり、Mojang StudiosおよびMicrosoft社とは一切関係ありません。MinecraftはMojang Synergies ABの商標です。</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Minecraft World Fan. Built for Minecraft lovers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // モバイルメニューの制御
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      icon.className = navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="黄昏が続く森で、ボスを倒すたびに新しい地域への道が開きます。森の中庭から氷河、地下迷宮、最後の城まで、進捗をたどって探索するModです。">
+  <title>黄昏の森 | Minecraft World</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mod-detail.css">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="world.css">
+  <script defer src="world.js"></script>
+  <link rel="stylesheet" href="guide-reference.css">
+  <script defer src="guide-reference.js"></script>
+</head>
+<body>
+
+  <!-- ナビゲーションバー -->
+  <header id="main-header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo" id="nav-logo">
+        <span class="logo-accent">MINECRAFT</span><span class="logo-sub">WORLD</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#about" class="nav-link">ゲーム紹介</a></li>
+        <li><a href="index.html#history" class="nav-link">歴史とアプデ</a></li>
+        <li><a href="index.html#redstone" class="nav-link">レッドストーン回路</a></li>
+        <li><a href="index.html#bgm" class="nav-link">バイオームBGM</a></li>
+        <li><a href="index.html#mods" class="nav-link" id="link-mods">おすすめMOD</a></li>
+      </ul>
+      <button class="mobile-menu-toggle" id="menu-toggle" aria-label="メニューを開閉">
+        <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main class="guide-page guide-reference accent-green">
+    <section class="mod-detail-hero guide-hero guide-hero-twilight" style="--guide-image: url('assets/screenshots/twilight-dark-tower.webp')">
+      <div class="mod-detail-hero-content">
+        <a href="index.html#mods" class="back-link guide-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> MOD一覧に戻る</a>
+        <p class="mod-detail-category">ディメンション追加MOD</p>
+        <h1 class="mod-detail-title">黄昏の森<span class="mod-detail-en">The Twilight Forest</span></h1>
+        <p class="mod-detail-tagline">黄昏が続く森で、ボスを倒すたびに新しい地域への道が開きます。森の中庭から氷河、地下迷宮、最後の城まで、進捗をたどって探索するModです。</p>
+        <p class="guide-author">開発者 Benimatic / TeamTwilight</p>
+        <div class="mod-detail-actions">
+          <a href="https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest" target="_blank" rel="noopener noreferrer" class="btn btn-primary">CurseForgeで配布版を確認</a>
+          <a href="https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest/files/7797302" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">攻略の基準版を見る</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="mod-detail-content section-padding">
+      <div class="container">
+        <nav class="guide-nav" aria-label="このページの目次"><a href="#setup">導入・対応版</a><a href="#start">入口</a><a href="#explore">攻略の概要</a><a href="#bosses">ボス全ルート</a><a href="#field">地形・寄り道</a><a href="#items">基本アイテム</a><a href="#workshop">詳しいアイテム図鑑</a><a href="#gear">遠征キット</a><a href="#tips">詰まったとき</a><a href="#more">進行トラブル</a><a href="#screenshots">スクリーンショット</a></nav>
+        
+
+        <section class="detail-section guide-section" id="setup">
+          <div class="detail-section-header"><h2>導入とバージョンの選び方</h2></div>
+          <p class="guide-note">攻略・アイテムの確認基準は Java版 1.21.1 / NeoForge版 4.8.3345。26系のパックや古いModpackで遊ぶ場合は、ゲーム内の進捗とレシピを基準にしてください。</p><div class="guide-table-scroll"><table class="guide-table guide-stack"><thead><tr><th scope="col">環境</th><th scope="col">配布ファイルの例</th><th scope="col">入れる前に確認すること</th></tr></thead><tbody>
+              <tr><th scope="row">Java 1.21.1</th><td data-label="配布ファイルの例">NeoForge 4.8.3345</td><td data-label="入れる前に確認すること">このページの基準。Fabric向けには別ファイルがあります。配布一覧でリリース種別まで見ます。</td></tr>
+              <tr><th scope="row">Java 26.2</th><td data-label="配布ファイルの例">NeoForge 4.10.3972、Fabric 4.10.845</td><td data-label="入れる前に確認すること">26.1.2・26.3とは別版。同じ26系でも、Minecraft本体とローダーの版を一致させます。</td></tr>
+              <tr><th scope="row">既存のModpack</th><td data-label="配布ファイルの例">そのパック指定の版</td><td data-label="入れる前に確認すること">クライアントとサーバーのMod・ローダーをそろえます。進行やレシピが変わるパックでは、移行前のセーブを別の場所にコピーします。</td></tr>
+            </tbody></table></div><ol class="guide-steps"><li><h3>プロファイルを作る</h3><p>対象のローダーを起動して、選んだゲームディレクトリの <code>mods</code> に対応するJARを入れ、一覧にThe Twilight Forestが出ることを確認。NeoForge用の拡張子が同じJARでも、Fabricプロファイルでは動きません。</p></li><li><h3>最初の遠征を短くする</h3><p>ポータルの出入口に目印とチェストを置き、予備の食料と装備を残して出発。進捗画面を開き「黄昏の森」のルートが見えるか確認します。</p></li></ol>
+        </section>
+
+        <section class="detail-section guide-section" id="start">
+          <div class="detail-section-header">
+            <i class="fas fa-door-open" aria-hidden="true"></i>
+            <h2>黄昏の森への入り方</h2>
+          </div>
+          <ol class="guide-steps"><li><h3>地面に水場を作る</h3><p>地面に2×2の浅い水場を作って水源で満たし、その縁を花・苗木・キノコなどで囲みます。</p></li>
+<li><h3>ダイヤモンドで開通する</h3><p>水にダイヤモンドを投げ入れると落雷が起き、紫色のポータルが開きます。渡ったら帰りの座標を控えましょう。</p></li>
+<li><h3>魔法の地図と進捗を使う</h3><p>カラスの羽・グロウストーンダスト・トーチベリーで魔法の地図の核を作り、紙と合わせます。地図で建造物を探し、保護された地域に出会ったら進捗画面で次の目標を確認します。</p></li></ol>
+        </section>
+        
+        <section class="detail-section guide-section" id="explore">
+          <div class="detail-section-header">
+            <i class="fas fa-map" aria-hidden="true"></i>
+            <h2>ボス攻略と寄り道</h2>
+          </div>
+          <p>標準設定の主な進行です。古い配布版やModpackでは進捗の条件が変わることがあります。</p><div class="feature-grid"><div class="feature-card"><h3>序盤｜ナーガ → リッチ</h3><p>石壁に囲まれた中庭でナーガを倒して鱗を拾います。その進捗でリッチの塔へ。リッチが放つ弾のうち跳ね返せるものを打ち返し、盾を減らしてから攻撃します。</p></div>
+<div class="feature-card"><h3>沼地｜ミノッシュルーム → ヒドラ</h3><p>ラビリンスの地下でミノッシュルームを倒し、ミーフストロガノフを食べて炎の沼地へ。ヒドラ戦では火炎に備え、頭部が口を開く隙を狙います。</p></div>
+<div class="feature-card"><h3>闇の森｜ナイトファントム → ウルガスト</h3><p>地下要塞の台座にボスのトロフィーを置いて封印を解除します。奥のナイトファントムを突破したら、ダークタワーの頂上でウルガストに挑みます。</p></div>
+<div class="feature-card"><h3>雪の森｜アルファイエティ → 雪の女王</h3><p>イエティの巣でアルファイエティを倒し、氷河へ進みます。氷河のオーロラ宮殿が雪の女王の居場所です。</p></div>
+<div class="feature-card"><h3>高原｜トロールの洞窟と最後の城</h3><p>高原では魔法の豆を探して巨人のいる雲へ登ります。巨人のツルハシで巨大な黒曜石を壊し、灰のランプで茨を焼いて、最後の高原に進みます。</p></div>
+<div class="feature-card"><h3>寄り道｜地形と収集</h3><p>空洞の丘では鉱石や宝箱、生け垣の迷路では小規模な探索を楽しめます。クエストの羊には未渡しの色の羊毛を集めて届けます。</p></div></div>
+        </section>
+        
+
+        <section class="detail-section guide-section" id="bosses">
+          <div class="detail-section-header"><h2>ボス別の立ち回りと解除条件</h2></div>
+          <div class="guide-pills"><a href="#boss-naga">ナーガ</a><a href="#boss-lich">トワイライト・リッチ</a><a href="#boss-minoshroom">ミノッシュルーム</a><a href="#boss-hydra">ヒドラ</a><a href="#boss-knights">ナイトファントム</a><a href="#boss-ur-ghast">ウルガスト</a><a href="#boss-yeti">アルファイエティ</a><a href="#boss-snow-queen">雪の女王</a><a href="#boss-highlands">高原から最後の城まで</a></div><div class="guide-records"><details id="boss-naga" open>
+              <summary>ナーガ<small>中庭／最初の進行</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>見つけ方</dt><dd>低い石壁と蛇の意匠があるナーガの中庭。魔法の地図の建造物アイコンと現地の石壁を照合します。</dd><dt>立ち回り</dt><dd>追い回すより、広い場所で頭の向きと突進を見ます。基準版では盾で突進を受けると反撃しやすくなります。壁際で旋回を追わず、接近が止まった後に頭へ短く攻撃して離れます。</dd><dt>報酬と解除</dt><dd>ナーガの鱗を拾い、進捗を確かめてからリッチの塔へ。鱗の防具はチェストプレートとレギンスを作れます。</dd></dl>
+              </div>
+            </details>
+            <details id="boss-lich">
+              <summary>トワイライト・リッチ<small>リッチの塔／3ルートの分岐</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>準備</dt><dd>塔の外周に帰り道を作り、回復をすぐ選べる欄へ。戦闘に入ってから無理に階段を探さないよう、最上階までの経路を覚えます。</dd><dt>第1段階</dt><dd>周囲の盾がある間は本体への通常攻撃が通りません。分身を追わず、エンダーパールに似た弾を打ち返して本体へ当てます。爆発する見た目の別の弾は距離を取ります。</dd><dt>第2段階以降</dt><dd>盾がなくなったら召喚されたミニオンで足止めされないよう動き、本体との距離が詰まったタイミングで攻撃。終盤は吹き飛ばされても逃げ場がある位置で受けます。</dd><dt>報酬と解除</dt><dd>4種の杖から手に入ったものを拾い、進捗を確認。沼地・闇の森・雪の森へ分かれます。各ルートを別の日に進めても構いません。</dd></dl>
+              </div>
+            </details>
+            <details id="boss-minoshroom">
+              <summary>ミノッシュルーム<small>ラビリンス／沼地</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>見つけ方</dt><dd>地面の入口から迷宮へ。上層の通り道を確保してから下層へ進み、帰りの階段を目印で区別します。迷宮の地図は使用した層の探索に役立ちます。</dd><dt>立ち回り</dt><dd>柵越しに位置を確かめます。突進と地面を打つ範囲攻撃を見たら距離を離し、攻撃後に短く反撃。曲がり角で長く足を止めると、通常の迷宮Mobにも挟まれます。</dd><dt>報酬と解除</dt><dd>ミーフストロガノフを拾って食べると次の進捗。空腹を残しておくとその場で食べられます。予備が取れたら持ち帰ってから別のプレイヤーにも渡せます。</dd></dl>
+              </div>
+            </details>
+            <details id="boss-hydra">
+              <summary>ヒドラ<small>炎の沼地／地上の大洞窟</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>準備</dt><dd>火炎耐性、十分な食料、離れて狙える弓を用意。先に炎の沼地の進捗条件を満たしてから近づきます。</dd><dt>立ち回り</dt><dd>胴を叩き続けず、口を開いた頭へタイミングを合わせます。火炎を吐き始めたら横にずれ、頭の動きが変わったら次の攻撃に備えます。複数の頭と地形に挟まれない方向へ回ります。</dd><dt>報酬と解除</dt><dd>炎の血とトロフィーが目標。炎の血は鉄と組み合わせる装備素材になり、ヒドラの撃破は高原の解放条件の一つです。</dd></dl>
+              </div>
+            </details>
+            <details id="boss-knights">
+              <summary>ナイトファントム<small>ゴブリン騎士の地下要塞／闇の森</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>入口</dt><dd>闇の森の遺跡から降り、トロフィー台座にボスのトロフィーを置きます。入口が開いたら、別の下り階段と混同しないよう目印を置きます。</dd><dt>立ち回り</dt><dd>複数体の隊列と突進を見て、部屋の中央で囲まれない位置に立ちます。投げ道具と接近攻撃のあいだに、一体ずつ狙います。</dd><dt>報酬と解除</dt><dd>全体を倒し、出現した報酬を回収します。ダークタワー側で装置が使えるか進捗を確かめてから移動します。</dd></dl>
+              </div>
+            </details>
+            <details id="boss-ur-ghast">
+              <summary>ウルガスト<small>ダークタワー屋上／闇の森</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>塔の探索</dt><dd>塔の機構扉や分岐を越える前に、戻れる床と回復できる部屋を確認。ロックがある箇所では先に同じ塔の区画を探し、扉に対応する鍵を持ちます。</dd><dt>立ち回り</dt><dd>屋上のガストトラップ周辺で小型ガストを倒し、装置が充電されたら信号で起動します。ボスが引き寄せられる時間に攻撃。浮いているときや涙が降る間は長時間正面に立たないようにします。</dd><dt>報酬と解除</dt><dd>撃破後の報酬箱を確認し、炎の涙を手に取って進捗を確認。ウルガストの撃破は高原へ入るための三つの条件の一つです。</dd></dl>
+              </div>
+            </details>
+            <details id="boss-yeti">
+              <summary>アルファイエティ<small>イエティの巣／雪の森</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>発見と準備</dt><dd>雪の森で大きく掘れた巣を探します。通常のイエティに進路を塞がれないうちに、引き返す方向を決めておきます。</dd><dt>立ち回り</dt><dd>持ち上げ攻撃を避けるため正面に立ち続けず、落ちる氷の影や地形を見て移動。暴れ終えた後、座り込む時間を攻撃に使います。</dd><dt>報酬と解除</dt><dd>アルファイエティの毛皮を拾い、氷河の保護が解けたことを進捗で確認。雪の女王への道が開きます。</dd></dl>
+              </div>
+            </details>
+            <details id="boss-snow-queen">
+              <summary>雪の女王<small>オーロラ宮殿／氷河</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>到達</dt><dd>氷河の虹色の宮殿。反対側の塔に登り始めると時間を使うため、橋と階段のつながりを先に確かめます。足場が凍っている場所では跳び降りる前に戻り道を確認。</dd><dt>立ち回り</dt><dd>氷の足場の下から攻撃が通りにくいときは、降下やビームの後に本体を狙います。召喚された氷の敵は視界を奪うので、ボスと並ぶ位置に放置しないようにします。</dd><dt>報酬と解除</dt><dd>トロフィー、弓などの報酬を回収。ヒドラとウルガストも済んでいれば、高原へ進むための合流進捗を確認します。</dd></dl>
+              </div>
+            </details>
+            <details id="boss-highlands">
+              <summary>高原から最後の城まで<small>終盤／道具で道を開く</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>トロール洞窟</dt><dd>大きな洞窟に入り、魔法の豆と育てる土の位置を探します。巨人の島へ向かう前に、豆を植えた場所を座標で控えます。</dd><dt>雲の巨人</dt><dd>巨大なツルハシを手に入れて地上へ戻り、洞窟の巨大な黒曜石を破壊。灰のランプを確保できたら、茨に対して試します。</dd><dt>到達の目安</dt><dd>茨を焼いて高原の先へ進み、城の構造を探索します。基準版の城以降は開発途中で、一般の攻略ルートに完結する最終ボス戦はありません。Modpackの城で何かが起きる場合は追加Modも確認します。</dd></dl>
+              </div>
+            </details></div>
+        </section>
+
+        <section class="detail-section guide-section" id="field">
+          <div class="detail-section-header"><h2>バイオームと寄り道の目印</h2></div>
+          <div class="guide-table-scroll"><table class="guide-table guide-stack"><thead><tr><th scope="col">場所</th><th scope="col">現地で見るもの</th><th scope="col">持ち帰りたいもの・注意</th></tr></thead><tbody>
+              <tr><th scope="row">空洞の丘</th><td data-label="現地で見るもの">地面が盛り上がった外形。中は天井から鉱石がぶら下がり、地上の広さから空洞を想像しにくい。</td><td data-label="持ち帰りたいもの・注意">丘の規模で危険が変わります。先に出口と照明を確保し、吊り鉱石の真下にMobがいないか見てから掘ります。</td></tr>
+              <tr><th scope="row">生け垣の迷路</th><td data-label="現地で見るもの">森の中に低い生け垣が続き、狭い区画にスポナーや宝箱がある。</td><td data-label="持ち帰りたいもの・注意">迷路の中央へ直進しようとすると敵が重なります。入口から枝道ごとに探索し、食料やお守り系の戦利品を持ち帰ります。</td></tr>
+              <tr><th scope="row">クエストの羊</th><td data-label="現地で見るもの">魔法の森で大きな羊を探す。体の色の輪で、渡した羊毛を見分けられる。</td><td data-label="持ち帰りたいもの・注意">通常の16色の羊毛をそれぞれ渡し、最後に報酬を確認。クランブルホーンは探索用の道具になります。</td></tr>
+              <tr><th scope="row">ラビリンスの金庫</th><td data-label="現地で見るもの">通常の宝箱部屋と分けて、下層の金庫を探す。</td><td data-label="持ち帰りたいもの・注意">罠があるので周りと床を観察。メイズブレイカーが欲しい場合は金庫を先に調べます。</td></tr>
+              <tr><th scope="row">巨大キノコと大樹</th><td data-label="現地で見るもの">大きな木やキノコの足元から上を見て、入口や周囲の構造を見る。</td><td data-label="持ち帰りたいもの・注意">採集した原木や葉は建築のアクセントに。木の上へ登るなら落下用の足場を作ります。</td></tr>
+              <tr><th scope="row">氷河</th><td data-label="現地で見るもの">寒冷保護の進捗を満たしてから氷上に出る。</td><td data-label="持ち帰りたいもの・注意">宮殿の装飾に使う色付きのブロックと、滑る床の移動を試せます。</td></tr>
+            </tbody></table></div>
+        </section>
+
+        <section class="detail-section guide-section" id="items">
+          <div class="detail-section-header">
+            <i class="fas fa-toolbox" aria-hidden="true"></i>
+            <h2>アイテムの使い方</h2>
+          </div>
+          <div class="guide-item-grid">
+            <article class="guide-item">
+              <span class="guide-item-type">探索</span>
+              <h3>魔法の地図</h3>
+              <p class="guide-item-name">Magic Map</p>
+              <dl>
+                <dt>入手</dt><dd>森のカラスから手に入る羽、洞窟などのトーチベリー、グロウストーンダストで地図の核を作り、紙と組み合わせます。</dd>
+                <dt>使い方</dt><dd>黄昏の森で手に持って使います。中庭や塔などのアイコンが出るので、次の目的地の方角を確認できます。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">探索</span>
+              <h3>迷宮の地図</h3>
+              <p class="guide-item-name">Maze Map</p>
+              <dl>
+                <dt>入手</dt><dd>ラビリンスで迷宮の地図の核を入手し、紙と組み合わせます。</dd>
+                <dt>使い方</dt><dd>地下で開くと、探索した通路を地図にできます。地上の建造物を探すなら魔法の地図、地下の分岐を覚えるなら迷宮の地図を使います。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">進行</span>
+              <h3>ミーフストロガノフ</h3>
+              <p class="guide-item-name">Meef Stroganoff</p>
+              <dl>
+                <dt>入手</dt><dd>沼地のラビリンスでミノッシュルームを倒し、戦利品から拾います。</dd>
+                <dt>使い方</dt><dd>食べて進捗を解除すると炎の沼地を探索できます。手に入れた後に炎の沼地で行き詰まったら、食べるところまで済んだか確認します。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">進行</span>
+              <h3>ボスのトロフィー</h3>
+              <p class="guide-item-name">Boss Trophy</p>
+              <dl>
+                <dt>入手</dt><dd>ナーガなどのボスを倒し、戦利品から対応する頭像を手に入れます。</dd>
+                <dt>使い方</dt><dd>闇の森にある騎士の地下要塞では、入口の台座にトロフィーを置いて封印を解除します。拠点の飾りにしている場合は外して持参できます。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">進行</span>
+              <h3>魔法の豆と培養土</h3>
+              <p class="guide-item-name">Magic Beans / Uberous Soil</p>
+              <dl>
+                <dt>入手</dt><dd>高原のトロールの洞窟を探索し、魔法の豆と地上の培養土を探します。</dd>
+                <dt>使い方</dt><dd>培養土に豆を使うと雲へ伸びる豆の木が育ちます。上の巨人から巨大なツルハシを得て、洞窟側の巨大な黒曜石を壊します。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">進行</span>
+              <h3>灰のランプ</h3>
+              <p class="guide-item-name">Lamp of Cinders</p>
+              <dl>
+                <dt>入手</dt><dd>トロールの洞窟にある巨大な黒曜石の保管庫を探します。</dd>
+                <dt>使い方</dt><dd>最後の高原へ続く茨に向けて使い、通り道を作ります。茨に近づきすぎず、通れる幅を先に確保すると移動しやすくなります。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">探索準備</span>
+              <h3>所持品を守るお守り</h3>
+              <p class="guide-item-name">Charm of Keeping</p>
+              <dl>
+                <dt>入手</dt><dd>ダンジョンの宝箱などで見つかります。</dd>
+                <dt>使い方</dt><dd>持ち歩くと死亡時に自動で消費され、持ち物の一部を引き継げます。守れる範囲は等級で広がります。</dd>
+              </dl>
+            </article>
+            <article class="guide-item">
+              <span class="guide-item-type">装備</span>
+              <h3>炎のインゴット</h3>
+              <p class="guide-item-name">Fiery Ingot</p>
+              <dl>
+                <dt>入手</dt><dd>ヒドラの炎の血、またはウルガストの炎の涙を鉄インゴットと組み合わせます。</dd>
+                <dt>使い方</dt><dd>炎の防具、剣、ツルハシの製作に使います。素材を拾ったら、普段の探索や採掘でよく使う部位から作れます。</dd>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+
+        <section class="detail-section guide-section" id="workshop">
+          <div class="detail-section-header"><h2>アイテム図鑑と使い分け</h2></div>
+          <div data-guide-lookup>
+          <div class="guide-lookup" hidden><label for="guide-search-twilight">アイテム名・使い道を検索
+            <input type="search" id="guide-search-twilight" placeholder="ゲーム内の名前・英語名・用途">
+          </label><output for="guide-search-twilight" aria-live="polite"></output></div>
+          <div class="guide-table-scroll"><table class="guide-table guide-stack"><caption>黄昏の森の探索・装備・進行アイテム</caption><thead><tr><th scope="col">アイテム</th><th scope="col">入手場所・材料</th><th scope="col">使い方</th></tr></thead><tbody>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-naga_scale.png" alt="" loading="lazy" width="36" height="36"><span>ナーガの鱗<span class="guide-name-en">Naga Scale</span></span></span></th><td data-label="入手場所・材料">ナーガ撃破。</td><td data-label="使い方">チェストプレート・レギンス。拾った段階で進捗も確認し、遠征に使わない分は予備として保管。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-torchberries.png" alt="" loading="lazy" width="36" height="36"><span>トーチベリー<span class="guide-name-en">Torchberries</span></span></span></th><td data-label="入手場所・材料">洞窟や地面近くの発光する植物を探す。</td><td data-label="使い方">魔法の地図の核に使う。地図の準備ではカラスの羽とグロウストーンダストも同時にそろえる。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-raven_feather.png" alt="" loading="lazy" width="36" height="36"><span>カラスの羽<span class="guide-name-en">Raven Feather</span></span></span></th><td data-label="入手場所・材料">カラスを見つけて入手。</td><td data-label="使い方">地図の核の材料。普通のニワトリの羽では代用できないため、回収時に名前を確認。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-magic_map_focus.png" alt="" loading="lazy" width="36" height="36"><span>魔法の地図の核<span class="guide-name-en">Magic Map Focus</span></span></span></th><td data-label="入手場所・材料">カラスの羽・トーチベリー・グロウストーンダストを組み合わせる。</td><td data-label="使い方">核と紙から魔法の地図へ。次元内で開いて建造物の分布を記録する。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-maze_map_focus.png" alt="" loading="lazy" width="36" height="36"><span>迷宮地図の核<span class="guide-name-en">Maze Map Focus</span></span></span></th><td data-label="入手場所・材料">迷宮のミノタウロスなどから探す。</td><td data-label="使い方">紙で迷宮地図にする。持っている階で開き、別の階の地図とラベルを付けて区別する。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-mazebreaker_pickaxe.png" alt="" loading="lazy" width="36" height="36"><span>メイズブレイカー<span class="guide-name-en">Mazebreaker</span></span></span></th><td data-label="入手場所・材料">ラビリンスの隠し金庫。</td><td data-label="使い方">迷宮石を掘りやすいツルハシ。進行の保護が有効な場所では、道具があっても進捗の解除が必要。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-moonworm_queen.png" alt="" loading="lazy" width="36" height="36"><span>月光虫の女王<span class="guide-name-en">Moonworm Queen</span></span></span></th><td data-label="入手場所・材料">黄昏の森の宝箱を探す。</td><td data-label="使い方">手の届きにくい壁などを射出した光で照らす。基準版ではトーチベリー1つにつき使用量を64回分補充できる。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-twilight_scepter.png" alt="" loading="lazy" width="36" height="36"><span>黄昏の杖<span class="guide-name-en">Scepter of Twilight</span></span></span></th><td data-label="入手場所・材料">リッチの杖報酬の一つ。</td><td data-label="使い方">遠距離から魔法弾で攻撃する。必要なら予備の遠距離武器を持ち、杖の残り使用量を見る。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-lifedrain_scepter.png" alt="" loading="lazy" width="36" height="36"><span>吸命の杖<span class="guide-name-en">Scepter of Life Draining</span></span></span></th><td data-label="入手場所・材料">リッチの杖報酬の一つ。</td><td data-label="使い方">相手から体力を吸う。近くに敵が複数いると中断されやすいので、単体に狙いを定める。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-zombie_scepter.png" alt="" loading="lazy" width="36" height="36"><span>ゾンビの杖<span class="guide-name-en">Zombie Scepter</span></span></span></th><td data-label="入手場所・材料">リッチの杖報酬の一つ。</td><td data-label="使い方">味方のゾンビを出して戦わせる。狭い通路では味方との位置関係も見る。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-fortification_scepter.png" alt="" loading="lazy" width="36" height="36"><span>防壁の杖<span class="guide-name-en">Scepter of Fortification</span></span></span></th><td data-label="入手場所・材料">リッチの杖報酬の一つ。</td><td data-label="使い方">自身の周囲に盾を出す。初見のボスで距離を取り直す際の予備手段。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-fiery_blood.png" alt="" loading="lazy" width="36" height="36"><span>炎の血・炎の涙<span class="guide-name-en">Fiery Blood / Fiery Tears</span></span></span></th><td data-label="入手場所・材料">血はヒドラ、涙はウルガストの報酬。</td><td data-label="使い方">鉄と組み合わせて炎のインゴットを作る。装備に使う前に進捗を確認する。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-knightmetal_ingot.png" alt="" loading="lazy" width="36" height="36"><span>ナイトメタル<span class="guide-name-en">Knightmetal Ingot</span></span></span></th><td data-label="入手場所・材料">装甲片を集めて、対応する素材レシピを確認。</td><td data-label="使い方">闇の森ルートの近接装備や道具を整える。ゴブリン系の装備ドロップと混同しないよう名前を見る。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-phantom_helmet.png" alt="" loading="lazy" width="36" height="36"><span>ファントムの防具<span class="guide-name-en">Phantom Helmet / Chestplate</span></span></span></th><td data-label="入手場所・材料">ナイトファントム撃破後の報酬を探す。</td><td data-label="使い方">装備して使う頭・胸の防具。死亡時の挙動はサーバー設定や装備欄との相性を、予備を持って確認する。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-carminite.png" alt="" loading="lazy" width="36" height="36"><span>カーミナイト<span class="guide-name-en">Carminite</span></span></span></th><td data-label="入手場所・材料">ダークタワーの戦利品など。</td><td data-label="使い方">カーミナイト系の装置・建材に使う。タワー発見時は戦利品の種別を整理して残しておく。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-alpha_yeti_fur.png" alt="" loading="lazy" width="36" height="36"><span>アルファイエティの毛皮<span class="guide-name-en">Alpha Yeti Fur</span></span></span></th><td data-label="入手場所・材料">アルファイエティを撃破。</td><td data-label="使い方">イエティ装備を作る。氷河への進行は、装備の完成を待たず進捗と毛皮の入手を確認する。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-magic_beans.png" alt="" loading="lazy" width="36" height="36"><span>魔法の豆<span class="guide-name-en">Magic Beans</span></span></span></th><td data-label="入手場所・材料">トロールの洞窟の戦利品。</td><td data-label="使い方">肥沃な専用土へ植えて雲までの道を作る。通常の土に植えようとせず、培養土の名前を確認する。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><span>巨人のツルハシ<span class="guide-name-en">Giant’s Pickaxe</span></span></span></th><td data-label="入手場所・材料">雲の上の採掘者の巨人を探す。</td><td data-label="使い方">巨大黒曜石へ使用。地上拠点で範囲採掘を試すときは、周囲の設備を巻き込まない位置を選ぶ。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-lamp_of_cinders.png" alt="" loading="lazy" width="36" height="36"><span>灰のランプ<span class="guide-name-en">Lamp of Cinders</span></span></span></th><td data-label="入手場所・材料">トロール洞窟の巨大黒曜石の中の宝箱。</td><td data-label="使い方">茨に対して使って道を作る。通常の武器として消耗させる目的の道具ではない。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-crumble_horn.png" alt="" loading="lazy" width="36" height="36"><span>クランブルホーン<span class="guide-name-en">Crumble Horn</span></span></span></th><td data-label="入手場所・材料">クエストの羊に16色の羊毛を渡す。</td><td data-label="使い方">対応した石系ブロックなどを崩す。使いたい素材で先に少量を試し、残す建物には向けない。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-charm_of_life_1.png" alt="" loading="lazy" width="36" height="36"><span>命のお守り<span class="guide-name-en">Charm of Life</span></span></span></th><td data-label="入手場所・材料">ダンジョンの宝箱など。</td><td data-label="使い方">持ち歩くと致命傷を受けたときに消費して生存を助ける。戦闘用の予備の回復とは分けて扱う。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-charm_of_keeping_1.png" alt="" loading="lazy" width="36" height="36"><span>所持品のお守り<span class="guide-name-en">Charm of Keeping</span></span></span></th><td data-label="入手場所・材料">探索で入手。上位は複数個を素材に作成する。</td><td data-label="使い方">死亡時に保持する範囲が段階で変わる。確実に残したい装備は持ち物の位置とTierを確認する。</td></tr>
+                          <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-ironwood_ingot.png" alt="" loading="lazy" width="36" height="36"><span>鉄木のインゴット<span class="guide-name-en">Ironwood Ingot</span></span></span></th><td data-label="入手場所・材料">未加工の鉄木を精錬。</td><td data-label="使い方">迷宮の前に作る装備の候補。作成時や戦利品で付くエンチャントは個別に表示を確認。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><span>スチールリーフ<span class="guide-name-en">Steeleaf</span></span></span></th><td data-label="入手場所・材料">ラビリンスなどで宝箱を探す。</td><td data-label="使い方">専用の防具・武器・ツルハシなどの素材。迷宮で見つけた装備と素材を別に保管すると必要数が分かる。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-arctic_fur.png" alt="" loading="lazy" width="36" height="36"><span>アークティックファー<span class="guide-name-en">Arctic Fur</span></span></span></th><td data-label="入手場所・材料">雪の地域の戦利品や関連Mob。</td><td data-label="使い方">染色できる寒冷地の防具素材。アルファイエティの毛皮とは別の装備に使う。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-ore_map.png" alt="" loading="lazy" width="36" height="36"><span>鉱石の地図<span class="guide-name-en">Ore Map</span></span></span></th><td data-label="入手場所・材料">未使用の迷宮地図に鉄・金・ダイヤモンドの各ブロック1個を合わせる。</td><td data-label="使い方">鉱石を探すための階層地図。探索目標が建造物だけなら魔法の地図を使うほうが迷いにくい。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><span>分解作業台<span class="guide-name-en">Uncrafting Table</span></span></span></th><td data-label="入手場所・材料">対応設定が有効なら迷宮地図の核を作業台8個で囲む。</td><td data-label="使い方">経験値を使って対応レシピの材料を取り出す。すり減った道具や禁止レシピ、サーバー設定によって使えないものがある。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-ore_magnet.png" alt="" loading="lazy" width="36" height="36"><span>鉱石磁石<span class="guide-name-en">Ore Magnet</span></span></span></th><td data-label="入手場所・材料">宝箱を探索して入手を狙う。</td><td data-label="使い方">地中の対応する鉱石を近くへ引き寄せる。未発見の鉱石の方向を確かめるときに使い、鉱石を取り出すツルハシは別に用意。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-peacock_feather_fan.png" alt="" loading="lazy" width="36" height="36"><span>孔雀の羽の扇<span class="guide-name-en">Peacock Feather Fan</span></span></span></th><td data-label="入手場所・材料">探索の戦利品。</td><td data-label="使い方">風で周囲に作用する道具。崖際で初めて使わず、安全な場所で風向きと距離を試す。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><span>氷の弓<span class="guide-name-en">Ice Bow</span></span></span></th><td data-label="入手場所・材料">雪の女王ルートの報酬候補。</td><td data-label="使い方">対象の動きを抑える遠距離武器。地形を使って距離を取りたいときに持ち替える。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-triple_bow.png" alt="" loading="lazy" width="36" height="36"><span>三連弓<span class="guide-name-en">Tri-bow</span></span></span></th><td data-label="入手場所・材料">雪の女王ルートの報酬候補。</td><td data-label="使い方">矢が複数の方向へ飛ぶ。狭い廊下と広い場面では当たり方が違うので、通常の弓と選び分ける。</td></tr>
+              <tr><th scope="row"><span class="guide-table-item"><img src="assets/guide-items/twilight-transformation_powder.png" alt="" loading="lazy" width="36" height="36"><span>変身の粉<span class="guide-name-en">Transformation Powder</span></span></span></th><td data-label="入手場所・材料">迷宮や探索の宝箱から探す。</td><td data-label="使い方">対応する生き物を別の姿へ変える。相互変換できる種類はゲーム内の対象を見て判断する。</td></tr>
+            </tbody></table></div>
+          </div>
+        </section>
+
+        <section class="detail-section guide-section" id="gear">
+          <div class="detail-section-header"><h2>遠征の装備と帰り道</h2></div>
+          <div class="guide-preset-grid"><article class="guide-preset"><h3>初めての塔</h3><ul><li>鉄以上の装備、盾、食料と回復。範囲攻撃を知らない初戦は、装備より回復・退路を先に準備します。</li><li>地図、明るい目印、ポータルの座標。入口付近に同じ素材が続いても帰還先を見失いにくくします。</li></ul></article><article class="guide-preset"><h3>沼地・氷河の準備</h3><ul><li>沼地から炎の沼地へ進む日は、火炎耐性とミーフストロガノフを先に確認。</li><li>雪の森や氷河では予備の足場。宮殿の段差や飛び降りは地上側に戻る手段を先に作ります。</li></ul></article><article class="guide-preset"><h3>探索・収集だけの日</h3><ul><li>宝箱を多く回るなら空の箱とアイテム名が分かるラベルを用意。</li><li>高価な装備は拠点に残し、羊毛の色やトロフィーを目的別に数えると、再度同じ道を歩かずに済みます。</li></ul></article></div>
+        </section>
+
+        <section class="detail-section guide-section" id="tips">
+          <div class="detail-section-header">
+            <i class="fas fa-circle-question" aria-hidden="true"></i>
+            <h2>攻略で詰まったとき</h2>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card"><h3>リッチの盾が消えない</h3><p>部屋に入ってすぐ剣を振ると盾に阻まれます。リッチが飛ばすエンダーパールのような弾をタイミングよく打ち返し、盾が減るのを確かめてから本体を攻撃します。</p></div>
+            <div class="feature-card"><h3>次の地域に入れない</h3><p>進捗画面で直前の条件を確認します。たとえば沼地の次に進むときはミノッシュルームを倒した後、ミーフストロガノフを食べるところまで進めます。闇の森の地下要塞にはボスのトロフィーを持参します。</p></div>
+            <div class="feature-card"><h3>白い城へ向かう途中でダメージを受ける</h3><p>高原に入る前に、沼地・闇の森・雪の森の各ルートを進めます。高原では魔法の豆、巨人のツルハシ、灰のランプの順に道具をそろえ、茨を焼いて道を確保します。</p></div>
+          </div>
+        </section>
+
+
+        <section class="detail-section guide-section" id="more">
+          <div class="detail-section-header"><h2>進行が止まったときの切り分け</h2></div>
+          <div class="guide-records"><details id="tf-locked">
+              <summary>ダメージや霧で進めない<small>保護の判定</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>確認</dt><dd>地図で今のバイオームと目的地を照合し、進捗タブで直前の条件を見る。対応する戦利品を拾う必要がある場合は、箱から取り出して手に入れます。</dd><dt>複数人</dt><dd>入れないプレイヤー本人の進捗を確認します。ボスが倒されている場合は別個体を探す前に、前回の戦利品や本人の進捗条件を確認します。</dd></dl>
+              </div>
+            </details>
+            <details id="tf-door">
+              <summary>ダークタワーや要塞の扉が開かない<small>扉ごとの鍵</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>確認</dt><dd>地下要塞入口の台座とダークタワーの鍵付き機構は別々です。台座はボスのトロフィー、塔は区画の鍵など、対象の装置に対応する道具を見ます。</dd></dl>
+              </div>
+            </details>
+            <details id="tf-map">
+              <summary>魔法の地図に新しい場所が出ない<small>範囲と階層</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>確認</dt><dd>魔法の地図と迷宮の地図を取り違えていないか確認。探索が地図の端を越えたら、未使用の地図を別の地点で開いて記録します。</dd></dl>
+              </div>
+            </details>
+            <details id="tf-last">
+              <summary>最後の城に着いた後の遊び方<small>基準版の終点</small></summary>
+              <div class="guide-record-body">
+                <dl><dt>続き</dt><dd>未回収のトロフィー、羊毛16色、4本の杖、隠し金庫のメイズブレイカーを目標にすると、残っている寄り道を目的別に回れます。</dd></dl>
+              </div>
+            </details></div>
+        </section>
+
+        <section class="detail-section guide-section" id="screenshots">
+          <div class="detail-section-header">
+            <i class="fas fa-camera" aria-hidden="true"></i>
+            <h2>スクリーンショット</h2>
+          </div>
+          <div class="guide-gallery">
+            <figure>
+              <img src="assets/screenshots/twilight-portal.webp" alt="花壇の中の紫色のポータル" loading="lazy" decoding="async">
+              <figcaption><strong>花で囲んだポータル</strong><p>花で囲った2×2の水場が紫色に変わり、黄昏の森への入口が開いたところ。付近の石柱は目印にしておくと、戻ってきたときに見つけやすいです。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/twilight-bighorn.webp" alt="緑の毛をまとったビッグホーンと黄昏の森の林" loading="lazy" decoding="async">
+              <figcaption><strong>入口のそばにいた角のある羊</strong><p>着いた直後の森でビッグホーンに遭遇。赤い大キノコの間に帰りのポータルがあり、字幕にもポータルと羊の音が表示されています。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/twilight-nagastone.webp" alt="渦や四角い彫刻のある灰色のナーガ石" loading="lazy" decoding="async">
+              <figcaption><strong>ナーガの中庭にある模様石</strong><p>角や縁にさまざまな模様のナーガ石が組み合わさっています。この石で囲まれた大きな中庭が、序盤のボスを探す目印になります。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/twilight-hollow-hill-ore.webp" alt="鉱石とグロウストーンが長く垂れた空洞の天井" loading="lazy" decoding="async">
+              <figcaption><strong>空洞の丘の鉱石が垂れる天井</strong><p>地下に入って見上げると、石炭やレッドストーンなどを含んだ岩の突起が何本も垂れています。採掘するなら、下の足場と周辺のモブを確認してから登ると安全です。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/twilight-aurora-sky.webp" alt="青緑の塔と夜空を横切るオーロラ" loading="lazy" decoding="async">
+              <figcaption><strong>オーロラの下に立つ宮殿</strong><p>氷河の上に伸びる青緑の塔を、下から見上げた場面です。周囲の木々より大きく、雪の女王を探すときの遠くからの目印になります。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/twilight-aurora-palace.webp" alt="氷河のペンギンと青緑のオーロラ宮殿" loading="lazy" decoding="async">
+              <figcaption><strong>宮殿の足元に集まるペンギン</strong><p>ペンギンが氷原を歩く、オーロラ宮殿の外側。塔がまとまって見える場所から、一階の入口を探せます。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/twilight-minoshroom.webp" alt="木の柵の奥とミノッシュルームの体力バー" loading="lazy" decoding="async">
+              <figcaption><strong>ラビリンスの最深部</strong><p>柵の向こうがミノッシュルームの部屋です。倒した後は戦利品のミーフストロガノフを拾って食べると、炎の沼地に進めます。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/twilight-hollow-hill-floor.webp" alt="巨大な地下空洞の底に並んだプレイヤー" loading="lazy" decoding="async">
+              <figcaption><strong>空洞の丘の底から見上げた岩棚</strong><p>見上げると高い天井に鉱石とグロウストーンが並び、床からの高さがよく分かります。足場を作って掘る場所と、モブが来る通路を分けておくと動きやすい地形です。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/twilight-dark-tower.webp" alt="赤褐色の壁を持つ複数の塔と空中の渡り廊下" loading="lazy" decoding="async">
+              <figcaption><strong>闇の森のダークタワー</strong><p>赤褐色の塔が何本も立ち、途中が渡り廊下でつながっています。塔の上層を目指すときは、横の塔へ渡れる足場にも注目します。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/twilight-fiery-gear.webp" alt="金色に縁取られた装備とツルハシを持つプレイヤー" loading="lazy" decoding="async">
+              <figcaption><strong>炎の装備を身につけた場面</strong><p>拠点で炎の素材を使った装備を確認。ヒドラやウルガストの戦利品から炎のインゴットを作ると、防具や道具の素材になります。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/twilight-questing-ram.webp" alt="色の帯が増えた羊と森の石造りの遺跡" loading="lazy" decoding="async">
+              <figcaption><strong>羊毛を渡していくクエストの羊</strong><p>遺跡で会ったクエストの羊には、すでに渡した色の帯が付きます。毛並みにまだない色の羊毛を探し、全16色をそろえる寄り道です。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/twilight-final-castle-distance.webp" alt="暗い木々の上からのぞく白い城の塔" loading="lazy" decoding="async">
+              <figcaption><strong>茨の向こうに見える白い城</strong><p>森の外から白い塔の先端が見えています。高原で灰のランプを手に入れ、行く手を塞ぐ茨の通り道を開いて進みます。</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/screenshots/twilight-final-castle.webp" alt="近くから見上げた白い塔と空中の高架橋" loading="lazy" decoding="async">
+              <figcaption><strong>最後の城の塔と高架の橋</strong><p>城に近づくと、白い柱や塔を結ぶ高架が見えます。遠くから見た輪郭と比べると、複数の建物がつながった構造が分かります。</p></figcaption>
+            </figure>
+          </div>
+        </section>
+        
+        <a href="index.html#mods" class="back-link guide-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> MOD一覧に戻る</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>MINECRAFT WORLD</h3>
+          <p>Minecraftの魅力を伝える非公式紹介ファンサイトです。</p>
+        </div>
+        <div class="footer-links">
+          <h4>クイックリンク</h4>
+          <ul>
+            <li><a href="index.html#about">ゲーム紹介</a></li>
+            <li><a href="index.html#history">歴史とアプデ</a></li>
+            <li><a href="index.html#redstone">レッドストーン</a></li>
+            <li><a href="index.html#bgm">バイオームBGM</a></li>
+            <li><a href="index.html#mods">おすすめMOD</a></li>
+          </ul>
+        </div>
+        <div class="footer-disclaimer">
+          <h4>免責事項</h4>
+          <p>当サイトは個人によるファンサイトであり、Mojang StudiosおよびMicrosoft社とは一切関係ありません。MinecraftはMojang Synergies ABの商標です。</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Minecraft World Fan. Built for Minecraft lovers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // モバイルメニューの制御
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      icon.className = navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+    });
+  </script>
+</body>
+</html>

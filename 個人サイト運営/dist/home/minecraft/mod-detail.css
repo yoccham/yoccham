@@ -1,0 +1,412 @@
+/* ==========================================================================
+   Minecraft World - MOD詳細ページ専用スタイル (mod-detail.css)
+   ========================================================================== */
+
+/* 1. ヒーローバナー */
+.mod-detail-hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 8rem 0 4rem;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.mod-detail-hero-content {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  z-index: 2;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+  transition: var(--transition-fast);
+}
+
+.back-link:hover {
+  color: var(--text-main);
+  transform: translateX(-4px);
+}
+
+.mod-detail-category {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--accent-green);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.mod-detail-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.mod-detail-title .mod-detail-en {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.mod-detail-tagline {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+
+.mod-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.mod-detail-actions .btn {
+  padding: 1rem 2.2rem;
+}
+
+/* 2. 詳細コンテンツ共通 */
+.mod-detail-content {
+  padding: 6rem 0;
+}
+
+.detail-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 4rem;
+  border-radius: 24px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--glass-shadow);
+  margin-bottom: 4rem;
+}
+
+.detail-section:last-child {
+  margin-bottom: 0;
+}
+
+.detail-section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 1.25rem;
+}
+
+.detail-section-header i {
+  font-size: 1.8rem;
+  color: var(--accent-green);
+}
+
+.detail-section-header h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.detail-section > p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.detail-section > p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* 3. 特徴グリッド（バイオーム / 装備） */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 2rem;
+  margin-top: 1.25rem;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  padding: 2.2rem;
+  border-radius: 16px;
+  transition: var(--transition-normal);
+}
+
+.feature-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-main);
+}
+
+.feature-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.guide-page {
+  --guide-accent: var(--accent-green);
+}
+
+.guide-page.accent-cyan {
+  --guide-accent: #69dcee;
+}
+
+.guide-page.accent-gold {
+  --guide-accent: var(--accent-gold);
+}
+
+.guide-page.accent-purple {
+  --guide-accent: #c5a0f5;
+}
+
+.guide-hero {
+  background-image: linear-gradient(90deg, rgba(7, 7, 9, 0.9), rgba(7, 7, 9, 0.4)),
+                    linear-gradient(0deg, var(--bg-dark), transparent 68%),
+                    var(--guide-image, radial-gradient(ellipse at top right, color-mix(in srgb, var(--guide-accent) 26%, #11131b), #11131b 70%));
+}
+
+.guide-hero .mod-detail-tagline {
+  color: var(--text-main);
+  max-width: 38em;
+  margin-bottom: 1rem;
+}
+
+.guide-hero .mod-detail-category,
+.guide-page .detail-section-header i {
+  color: var(--guide-accent);
+}
+
+.guide-author {
+  color: var(--text-muted);
+  margin-bottom: 1.4rem;
+}
+
+.guide-back {
+  padding: 0.6rem 1rem;
+  margin-bottom: 1.6rem;
+  border: 1px solid var(--border-hover);
+  border-radius: 8px;
+  color: var(--text-main);
+  background: rgba(7, 7, 9, 0.8);
+}
+
+.guide-back:hover {
+  border-color: var(--guide-accent);
+}
+
+.guide-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.4rem;
+}
+
+.guide-nav a {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border-hover);
+  border-radius: 8px;
+}
+
+.guide-nav a:hover {
+  color: var(--guide-accent);
+}
+
+.guide-section {
+  margin-bottom: 1.75rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.guide-steps {
+  list-style: decimal;
+  padding-inline-start: 1.35rem;
+  margin-top: 1rem;
+}
+
+.guide-steps li + li {
+  margin-top: 1rem;
+}
+
+.guide-steps li::marker {
+  color: var(--guide-accent);
+  font-weight: 700;
+}
+
+.guide-steps p {
+  color: var(--text-muted);
+}
+
+.guide-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.guide-gallery figure {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: #101118;
+}
+
+.guide-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #040405;
+}
+
+.guide-gallery figcaption {
+  padding: 0.75rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.guide-gallery figcaption p {
+  margin-top: 0.3rem;
+  line-height: 1.7;
+}
+
+.guide-gallery figcaption strong {
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.guide-item-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+
+.guide-item {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.guide-item-type {
+  color: var(--guide-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.guide-item h3 {
+  font-size: 1.15rem;
+  margin-top: 0.15rem;
+}
+
+.guide-item-name {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.guide-item dl {
+  margin-top: 1rem;
+}
+
+.guide-item dt {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.guide-item dd {
+  margin: 0.15rem 0 0;
+  color: var(--text-muted);
+}
+
+.guide-item dd + dt {
+  margin-top: 0.65rem;
+}
+
+.guide-hero-twilight {
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg-dark);
+}
+
+.guide-hero-twilight::before,
+.guide-hero-twilight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.guide-hero-twilight::before {
+  background: var(--guide-image) center 46% / cover;
+  filter: brightness(1.68) contrast(0.92);
+}
+
+.guide-hero-twilight::after {
+  background: linear-gradient(90deg, rgba(7, 7, 9, 0.78), rgba(7, 7, 9, 0.30) 54%, rgba(7, 7, 9, 0.05)),
+              linear-gradient(0deg, var(--bg-dark), transparent 42%);
+}
+
+@media (max-width: 768px) {
+  .mod-detail-hero {
+    min-height: 50vh;
+    padding: 7rem 0 3rem;
+  }
+
+  .mod-detail-hero-content {
+    padding-inline: 1.25rem;
+  }
+
+  .mod-detail-title {
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .mod-detail-title .mod-detail-en {
+    font-size: 1.1rem;
+  }
+
+  .detail-section,
+  .feature-card {
+    padding: 1.35rem;
+  }
+
+  .detail-section-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .guide-hero-twilight::before {
+    background-position: 56% 46%;
+  }
+
+  .guide-section {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+.guide-page .feature-card[id] {
+  scroll-margin-top: 6rem;
+}
+
+.shader-guide-back {
+  margin-inline-start: 0.35rem;
+}

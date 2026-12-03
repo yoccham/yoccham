@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Minecraftのレッドストーン回路を用途・難易度や好みで探し、ブロックの配置図から作る。">
+  <title>レッドストーン回路集 | Minecraft World</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="music.css">
+  <link rel="stylesheet" href="redstone.css">
+  <script defer src="redstone-data.js"></script>
+  <script defer src="redstone.js"></script>
+  <link rel="stylesheet" href="world.css">
+  <script defer src="world.js"></script>
+</head>
+<body class="music-page circuit-page">
+  <header id="main-header">
+    <nav class="nav-container music-navbar" aria-label="サイト">
+      <a href="index.html" class="logo"><span class="logo-accent">MINECRAFT</span><span class="logo-sub">WORLD</span></a>
+      <a href="index.html#redstone" class="music-back">レッドストーンに戻る</a>
+    </nav>
+  </header>
+  <main>
+    <section class="music-hero circuit-hero" aria-labelledby="circuit-heading">
+      <div class="container">
+        <h1 id="circuit-heading">レッドストーン回路集</h1>
+        <p>ランプの配線から、全自動収穫、隠し扉、アイテム仕分けまで。材料と高さごとの配置図を見ながら作れます。</p>
+        <a class="btn circuit-primary" href="#circuit-catalog">回路を探す</a>
+      </div>
+    </section>
+    <section id="circuit-catalog" class="container circuit-content" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">回路を探す</h2>
+      <form id="circuit-filters" class="circuit-filters">
+        <div class="circuit-filter-fields">
+          <label for="circuit-search">キーワード <input type="search" id="circuit-search" placeholder="例：扉、サトウキビ"></label>
+          <label for="circuit-category">用途 <select id="circuit-category"><option value="">すべて</option></select></label>
+          <label for="circuit-sort">並び替え <select id="circuit-sort">
+            <option value="recommended">おすすめ順</option>
+            <option value="easy">難易度が低い順</option>
+            <option value="hard">難易度が高い順</option>
+            <option value="name">名前順</option>
+          </select></label>
+        </div>
+        <fieldset class="circuit-priorities">
+          <legend>重視すること</legend>
+          <div id="circuit-priorities"></div>
+          <p>複数選ぶと、より多くの条件に合う回路が上に出ます。</p>
+        </fieldset>
+        <button type="reset" class="music-action">条件をリセット</button>
+      </form>
+      <p id="circuit-count" class="music-count" role="status"></p>
+      <noscript><p>回路の絞り込みと配置図の表示にはJavaScriptを有効にしてください。</p></noscript>
+      <ul id="circuit-list" class="circuit-list"></ul>
+      <p id="circuit-empty" hidden>条件に合う回路がありません。キーワードか用途を変えて試してください。</p>
+      <p class="music-note">Java版 26.3 の配置・動作を基準にしています。難易度は材料の種類、向きの調整、組み立てる層数をもとにした4段階の目安です。</p>
+    </section>
+  </main>
+  <footer class="main-footer music-footer"><div class="container"><a class="music-back" href="index.html#redstone">レッドストーンに戻る</a></div></footer>
+</body>
+</html>

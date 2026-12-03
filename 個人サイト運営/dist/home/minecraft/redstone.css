@@ -1,0 +1,86 @@
+.circuit-hero {
+  min-height: 21rem;
+  background: linear-gradient(90deg, #200d10 7%, #260c11cc 52%, #170c14a8), url('assets/hero-bg.png') center 62% / cover;
+}
+.circuit-build-hero {
+  min-height: auto;
+  padding-bottom: 2.4rem;
+}
+.circuit-primary {
+  background: #d9494d;
+  color: #fff;
+}
+.circuit-primary:hover { background: #b92e3c; }
+.circuit-content { padding-block: 2.4rem 4rem; scroll-margin-top: 4.5rem; }
+.circuit-content h2 { margin-bottom: .6rem; }
+.circuit-content > p, .circuit-content section > p { color: #c4bec3; }
+.circuit-filters, .circuit-diagram {
+  padding: 1rem;
+  margin: 1rem 0;
+  background: #161316;
+  border: 1px solid #432b33;
+  border-radius: .8rem;
+}
+.circuit-filter-fields, .circuit-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: .8rem;
+}
+.circuit-filter-fields label { display: grid; gap: .3rem; color: #ddd3d7; font-size: .9rem; }
+.circuit-filter-fields input, .circuit-filter-fields select {
+  color: #fff7f9;
+  min-width: 0;
+  background: #22191d;
+  border: 1px solid #654752;
+  border-radius: .4rem;
+  padding: .5rem .7rem;
+  font: inherit;
+}
+.circuit-priorities { border: 0; margin: .9rem 0; }
+.circuit-priorities > div { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
+.circuit-priorities p { color: #c4bec3; font-size: .86rem; margin-top: .35rem; }
+.circuit-chip { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .6rem; border: 1px solid #563844; border-radius: 1rem; cursor: pointer; }
+.circuit-chip:has(input:checked) { background: #52222f; border-color: #b96073; }
+.circuit-chip input { accent-color: #db586b; }
+.circuit-list { grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); list-style: none; margin: 1rem 0; }
+.circuit-card { padding: 1.1rem; display: grid; align-content: start; justify-items: start; gap: .55rem; background: #181416; border: 1px solid #422b32; border-radius: .75rem; }
+.circuit-meta { color: #ffb2bd; font-size: .85rem; }
+.circuit-card .circuit-reason { color: #cabdc4; font-size: .88rem; }
+.circuit-card .music-action { margin-top: .3rem; }
+
+.circuit-preview { min-width: 0; }
+.circuit-preview .circuit-diagram { margin: 0; padding: .7rem; }
+.circuit-diagram .diagram-layers { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .65rem; }
+.diagram-layers button[aria-pressed=true] { background: #642a37; border-color: #d48193; }
+.diagram-scroll { max-width: 100%; overflow-x: auto; }
+.diagram-north, .diagram-legend { color: #d0bac3; font-size: .85rem; margin-bottom: .35rem; }
+.diagram-table { border-spacing: .18rem; }
+.diagram-table th, .diagram-corner { padding: 0 .2rem; color: #d9c9ce; font-size: .75rem; text-align: center; }
+.diagram-table tbody td {
+  position: relative;
+  width: clamp(1.55rem, 6vw, 2.65rem);
+  height: clamp(1.55rem, 6vw, 2.65rem);
+  min-width: 1.55rem;
+  border: 1px dashed #45353d;
+  border-radius: .24rem;
+  background: #1d181b;
+  vertical-align: middle;
+}
+.diagram-table tbody .diagram-tile { border: 1px solid #624451; background: #343137; }
+.diagram-tile img { width: 100%; aspect-ratio: 1; object-fit: cover; image-rendering: pixelated; padding: .12rem; border-radius: .2rem; }
+.diagram-arrow { position: absolute; bottom: 0; right: 0; padding: .03rem .19rem; background: #100d12e8; color: #fff3f5; border-radius: .2rem; font: 700 .87rem/1.05 system-ui, sans-serif; }
+.diagram-legend { margin-top: .7rem; }
+.diagram-legend summary { cursor: pointer; }
+.diagram-coordinates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13.5rem, 100%), 1fr)); gap: .2rem .7rem; margin-top: .5rem; }
+.build-columns { display: grid; grid-template-columns: minmax(14rem,.75fr) minmax(0,1.25fr); gap: 1.5rem 2rem; padding-top: 1rem; }
+.build-columns ul, .build-columns ol { padding-left: 1.4rem; }
+.build-columns ul > li { list-style: disc; }
+.build-columns ol > li { list-style: decimal; }
+.build-columns li { padding-left: .25rem; margin-bottom: .45rem; }
+.home-circuit-link { margin-top: 1.2rem; }
+.home-circuit-link .btn { text-align: center; }
+.circuit-explain .music-action { display: inline-block; }
+@media (max-width: 640px) {
+  .build-columns { grid-template-columns: 1fr; }
+  .circuit-content { padding-inline: 1rem; }
+}

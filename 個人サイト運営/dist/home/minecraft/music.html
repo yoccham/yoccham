@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MinecraftのバイオームBGMとレコードを試聴。曲名・作曲者で検索し、レコードの入手場所と方法も確認できます。">
+  <title>Minecraft 音楽の世界 | Minecraft World</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="music.css">
+  <script defer src="music-data.js"></script>
+  <script defer src="music-player.js"></script>
+  <script defer src="music-official.js"></script>
+  <script defer src="music-library.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      const status = document.querySelector('#music-loading');
+      if (status && !status.hidden) {
+        status.textContent = '曲一覧を読み込めませんでした。ページを再読み込みしてください。';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'music-action music-retry';
+        retry.textContent = '再読み込み';
+        retry.addEventListener('click', () => location.reload());
+        status.append(retry);
+      }
+    });
+  </script>
+  <link rel="stylesheet" href="world.css">
+  <script defer src="world.js"></script>
+</head>
+<body class="music-page">
+  <header id="main-header">
+    <nav class="nav-container music-navbar" aria-label="サイト">
+      <a href="index.html" class="logo">
+        <span class="logo-accent">MINECRAFT</span><span class="logo-sub">WORLD</span>
+      </a>
+      <a href="index.html#bgm" class="music-back">BGMに戻る</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="music-hero" aria-labelledby="music-heading">
+      <div class="container">
+        <h1 id="music-heading">Minecraft 音楽の世界</h1>
+        <p>バイオームや場面を彩るBGMと、ジュークボックスで流れるレコードを聴き比べよう。</p>
+        <a class="btn btn-primary" href="#music-catalog">曲を探す</a>
+      </div>
+    </section>
+
+    <section id="music-catalog" class="container music-catalog" aria-labelledby="catalog-heading">
+      <div class="music-catalog-header">
+        <h2 id="catalog-heading">曲を探す</h2>
+        <div class="sound-directory-link">
+          <a class="btn btn-secondary" href="sounds.html">
+            <span class="world-perch world-mob--flee" data-world-mob="flee" aria-hidden="true"><img src="assets/world/sheep.png" alt="" width="49" height="58"></span>
+            音符ブロックとMobの音
+          </a>
+        </div>
+      </div>
+      <p class="music-note">試聴は原則約30秒です。</p>
+      <p id="music-loading" class="music-note" role="status">曲一覧を読み込んでいます…</p>
+      <noscript><p class="music-note">曲一覧と試聴にはJavaScriptが必要です。</p><style>#music-loading{display:none}</style></noscript>
+
+      <div class="music-filters" inert>
+        <div class="music-types" role="group" aria-label="曲の種類">
+          <button type="button" class="biome-btn active" data-music-type="bgm" aria-controls="bgm-results" aria-pressed="true">バイオーム・場面BGM</button>
+          <button type="button" class="biome-btn" data-music-type="discs" aria-controls="disc-results" aria-pressed="false">レコード</button>
+        </div>
+        <div class="music-filter-fields">
+          <label>曲名検索 <input id="music-title-filter" type="search" placeholder="例：Sweden"></label>
+          <label>作曲者 <select id="music-artist-filter"><option value="">すべての作曲者</option></select></label>
+          <label id="music-place-field">バイオーム・場面 <select id="music-place-filter"><option value="">すべて</option></select></label>
+          <label>並び替え <select id="music-sort">
+            <option value="title">曲名順</option>
+            <option value="artist">作曲者順</option>
+            <option value="duration">曲が短い順</option>
+            <option value="difficulty-up" data-disc-sort hidden disabled>入手難易度が低い順</option>
+            <option value="difficulty-down" data-disc-sort hidden disabled>入手難易度が高い順</option>
+          </select></label>
+        </div>
+      </div>
+      <div class="music-queue" inert>
+        <div class="music-queue-controls">
+          <button type="button" class="btn btn-primary" id="queue-start" title="ボタンを押した時点の検索結果を上から再生" disabled>表示中のBGMを連続再生</button>
+          <label for="queue-repeat">リピート</label>
+          <select id="queue-repeat">
+            <option value="all">リストを繰り返す</option>
+            <option value="one">1曲を繰り返す</option>
+            <option value="off">オフ</option>
+          </select>
+          <button type="button" class="music-action" id="queue-next" hidden>次の曲</button>
+          <button type="button" class="music-action" id="queue-stop" hidden>リストを終了</button>
+        </div>
+        <p id="queue-status" class="music-note" role="status"></p>
+      </div>
+
+      <div id="library-player" class="library-player" aria-label="試聴プレーヤー">
+        <div class="library-playing-info">
+          <div aria-live="polite">
+            <h3 data-player-title>曲を選んで試聴</h3>
+            <p data-player-meta></p>
+          </div>
+          <p class="music-credit">試聴音源：<a href="https://minecraft.wiki/w/Music" target="_blank" rel="noopener noreferrer">Minecraft Wiki</a></p>
+        </div>
+        <audio controls preload="none" aria-label="選択した曲の試聴"></audio>
+        <p class="music-error" data-player-error role="status"></p>
+      </div>
+
+      <p id="music-count" class="music-count" role="status"></p>
+
+      <div id="bgm-results">
+        <ul class="music-tracks" id="bgm-list" aria-label="BGMの検索結果"></ul>
+      </div>
+
+      <div id="disc-results" hidden>
+        <p class="music-note" id="disc-guide">入手方法はJava版が基準です。難易度1〜4は、探索の手間・戦闘・抽選確率をもとにした当サイトの目安です。複数の入手経路がある場合は、比較的入手しやすい経路を基準にしています。</p>
+        <p class="music-note music-table-hint">表は横にスクロールできます。</p>
+        <div class="music-table-wrap" tabindex="0" role="region" aria-label="レコードの入手ガイド">
+          <table class="music-table" aria-describedby="disc-guide">
+            <caption>レコードの入手ガイド</caption>
+            <thead>
+              <tr>
+                <th scope="col">曲名 / 作曲者</th>
+                <th scope="col">入手場所</th>
+                <th scope="col">入手方法</th>
+                <th scope="col" id="difficulty-header">
+                  <button type="button" class="music-sort-button" id="difficulty-sort">入手難易度 <span id="difficulty-direction" aria-hidden="true">↕</span></button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="disc-list"></tbody>
+          </table>
+        </div>
+      </div>
+      <p id="music-empty" class="music-empty" hidden>条件に合う曲が見つかりませんでした。</p>
+    </section>
+  </main>
+
+  <dialog id="official-player" class="official-dialog" aria-labelledby="official-track-title">
+    <div class="official-dialog-header">
+      <div>
+        <h2 id="official-track-title"></h2>
+        <p id="official-track-meta"></p>
+      </div>
+      <button type="button" id="official-close" class="music-action" autofocus>閉じる</button>
+    </div>
+    <div id="official-frame"></div>
+    <div class="official-dialog-links">
+      <a id="official-youtube" target="_blank" rel="noopener noreferrer">YouTubeで開く（新しいタブ）</a>
+    </div>
+  </dialog>
+
+  <footer class="main-footer music-footer">
+    <div class="container">
+      <a href="index.html#bgm" class="music-back">バイオームBGMに戻る</a>
+    </div>
+  </footer>
+
+</body>
+</html>

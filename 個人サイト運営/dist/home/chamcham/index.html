@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eee1cf" />
+    <link rel="icon" type="image/png" href="assets/chamcham-favicon.png" />
+    <title>ちゃむちゃむの観察日記</title>
+    <link rel="preload" href="assets/frames/idle-0.webp" as="image" />
+    <link rel="stylesheet" href="style.css?v=20260805i" />
+    <link rel="stylesheet" href="/home/assets/scroll-position.css?v=6dbc359752">
+  <script src="/home/assets/scroll-position.js?v=e67c7384de" defer></script>
+</head>
+  <body>
+    <main class="book">
+      <header class="game-header">
+        <div>
+          <p class="eyebrow">きょうの おともだち</p>
+          <h1>ちゃむちゃむの観察日記</h1>
+        </div>
+        <div class="header-tools">
+          <span class="day-stamp" aria-hidden="true">のんびり日和</span>
+          <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false">
+            ♪ 音をつける
+          </button>
+        </div>
+      </header>
+      <audio id="bgm" src="assets/audio/sunday-morning-poyo-loop.mp3" preload="metadata" loop hidden></audio>
+      <p id="status" class="status" aria-live="polite">ちゃむちゃむは、窓の光を見ている。</p>
+
+      <section class="room" aria-label="ちゃむちゃむのいる部屋">
+        <div class="wall-glow" aria-hidden="true"></div>
+        <div id="room-extras" class="room-extras" aria-label="部屋に置いたもの"></div>
+        <div id="futon" class="futon" hidden aria-hidden="true">
+          <span class="futon-mattress"></span>
+          <span class="futon-pillow"></span>
+          <span class="futon-quilt"><i></i><i></i><i></i></span>
+        </div>
+        <button id="ball" class="toy-ball" aria-label="毛糸玉を転がす"><span>毛糸玉</span></button>
+        <div id="thought" class="thought" hidden></div>
+        <div id="sparkles" class="sparkles" aria-hidden="true"></div>
+
+        <button id="pet" class="creature action-idle" aria-label="指やマウスを動かしてちゃむちゃむをなでる">
+          <span class="sprout" aria-hidden="true">
+            <i class="leaf leaf-left"></i><i class="leaf leaf-right"></i>
+            <b class="flower">✿</b>
+            <span class="clover"><i></i><i></i><i></i><i></i><b></b></span>
+          </span>
+          <img id="chamu-frame" src="assets/frames/idle-0.webp" width="300" height="300" alt="白くて丸い謎生物のちゃむちゃむ" />
+        </button>
+
+        <div id="gift" class="gift" hidden aria-live="polite"></div>
+        <p class="hint">ちゃむちゃむの上で 指やマウスを動かしてなでてね</p>
+      </section>
+
+      <section class="snack-dock" aria-labelledby="snack-heading">
+        <div class="snack-dock-copy">
+          <p class="eyebrow">いま持っている おやつ</p>
+          <h2 id="snack-heading">つまんで、ちゃむちゃむへ</h2>
+          <small>おやつをドラッグして渡してね</small>
+        </div>
+        <div id="snack-tray" class="snack-tray" aria-live="polite"></div>
+        <button id="bedtime" class="paper-button bedtime-button">おふとんをしく <span>🛏️</span></button>
+      </section>
+
+      <section class="meters" aria-label="ちゃむちゃむのようす">
+        <div><span>なかよし</span><i><b id="bond-bar"></b></i><em id="bond">12</em></div>
+        <div><span>おなか</span><i><b id="fullness-bar"></b></i><em id="fullness">54</em></div>
+        <div><span>ごきげん</span><i><b id="joy-bar"></b></i><em id="joy">70</em></div>
+      </section>
+      <p id="condition-badge" class="condition-badge" hidden></p>
+
+      <section class="collection" aria-labelledby="collection-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ちゃむちゃむの たからもの</p>
+            <h2 id="collection-heading">とどいたもの</h2>
+          </div>
+          <div class="collection-actions">
+            <span id="count">0 / 24 種</span>
+            <span class="coin-wallet"><i>●</i><strong id="coins">0</strong> コイン</span>
+            <button id="open-shop" class="mini-button">交換所</button>
+            <button id="open-cash" class="mini-button cash-button">コイン交換</button>
+            <button id="open-store" class="mini-button store-button">ストア</button>
+          </div>
+        </div>
+        <div id="items" class="collection-grid"></div>
+      </section>
+    </main>
+
+    <dialog id="shop-dialog" class="paper-dialog">
+      <form method="dialog">
+        <header><div><p class="eyebrow">たからものと交換</p><h2>おやつ交換所</h2></div><button class="close-button" aria-label="閉じる">×</button></header>
+        <p class="dialog-copy">集めたものを、特別なおやつと交換できます。個数を選べば、まとめて交換できます。</p>
+        <div id="shop-list" class="shop-list"></div>
+      </form>
+    </dialog>
+
+    <dialog id="cash-dialog" class="paper-dialog cash-dialog">
+      <form method="dialog">
+        <header>
+          <div><p class="eyebrow">とどいたものを換金</p><h2>コイン交換</h2></div>
+          <div class="dialog-wallet"><i>●</i><strong id="cash-coins">0</strong></div>
+          <button class="close-button" aria-label="閉じる">×</button>
+        </header>
+        <p class="dialog-copy">レアなものほど、たくさんのコインになります。個数を選んでまとめて換金できます。</p>
+        <div id="cash-list" class="cash-list"></div>
+      </form>
+    </dialog>
+
+    <dialog id="store-dialog" class="paper-dialog store-dialog">
+      <form method="dialog">
+        <header>
+          <div><p class="eyebrow">お部屋をもっとにぎやかに</p><h2>ちゃむちゃむストア</h2></div>
+          <div class="dialog-wallet"><i>●</i><strong id="store-coins">0</strong></div>
+          <button class="close-button" aria-label="閉じる">×</button>
+        </header>
+        <p class="dialog-copy">お友達、インテリア、おもちゃをコインで迎えられます。購入後は表示をON／OFFできます。</p>
+        <div id="store-list" class="store-list"></div>
+      </form>
+    </dialog>
+
+    <script src="script.js?v=20260805i"></script>
+  </body>
+</html>

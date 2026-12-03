@@ -1,0 +1,15 @@
+.history-hero {
+  min-height: 22rem;
+  background: linear-gradient(90deg, #121907f2, #0c221cbf 67%, #0d2016aa), url('assets/hero-bg.png') center 35% / cover;
+}
+.history-directory { padding-block: 2rem 4rem; }
+.history-era { scroll-margin-top: 4.8rem; margin: 1rem 0 3rem; }
+.history-era h2 { font-size: clamp(1.35rem, 3vw, 2rem); margin-bottom: .7rem; }
+.history-events { display: grid; gap: .4rem; }
+.history-events li { display: grid; grid-template-columns: 9.7rem 1fr; align-items: baseline; gap: .75rem; padding: .85rem .9rem; border-left: 3px solid #4d895f; background: #141d18; }
+.history-events time, .history-version { color: #a1d7ab; font-size: .9rem; }
+.history-events h3 { font-size: 1.1rem; line-height: 1.4; margin-bottom: .18rem; }
+.history-events p { color: #c8d0ca; font-size: .93rem; }
+@media (max-width: 560px) {
+  .history-events li { grid-template-columns: 1fr; gap: .25rem; }
+}

@@ -1,0 +1,6 @@
+const FRUIT_ART=['fruitRed','fruitBlue','flagRed','flagBlue'];
+export const ART_NAMES=['pokko','cat','bunny','star','flower','seed','tree','mountain','cloud','bulb','flag','game','chest','puzzle','mail','crystal'];
+export function art(name,cls=''){if(FRUIT_ART.includes(name))return fruitSvg(name,0,0,32,`art-icon fruit-icon ${cls}`);const i=Math.max(0,ART_NAMES.indexOf(name));return `<span class="art-icon ${cls}" style="--sx:${i%4/3*100}%;--sy:${Math.floor(i/4)/3*100}%" aria-hidden="true"></span>`;}
+export function artSvg(name,x,y,size){if(FRUIT_ART.includes(name))return fruitSvg(name,x,y,size);const i=Math.max(0,ART_NAMES.indexOf(name));return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="${i%4*100} ${Math.floor(i/4)*100} 100 100" overflow="hidden"><image href="./assets/generated/sprites.webp" width="400" height="400"/></svg>`;}
+
+function fruitSvg(name,x,y,size,cls=''){const i=FRUIT_ART.indexOf(name),flag=i>=2;return `<svg class="${cls}" x="${x}" y="${y}" width="${size}" height="${size}" viewBox="${i%2*640} ${flag?590:0} 640 ${flag?690:590}" overflow="hidden" aria-hidden="true"><image href="./assets/generated/fruit-delivery.webp" width="1280" height="1280"/></svg>`;}
