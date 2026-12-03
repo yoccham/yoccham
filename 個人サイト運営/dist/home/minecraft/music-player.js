@@ -7,6 +7,7 @@ class WikiMusicPlayer {
     this.title = container.querySelector('[data-player-title]');
     this.meta = container.querySelector('[data-player-meta]');
     this.error = container.querySelector('[data-player-error]');
+    this.sourceLink = container.querySelector('[data-player-source]');
     this.disc = container.querySelector('[data-player-disc]');
     this.audio.addEventListener('error', () => {
       if (this.audio.error) this.showError();
@@ -25,6 +26,7 @@ class WikiMusicPlayer {
     if (this.track !== track || (play && (this.audio.error || this.audio.networkState === HTMLMediaElement.NETWORK_NO_SOURCE))) {
       this.track = track;
       this.title.textContent = track.title;
+      if (this.sourceLink) this.sourceLink.href = minecraftWiki + track.wiki;
       this.meta.textContent = [track.artist, track.places?.join('・') ?? 'レコード'].join(' / ');
       this.error.textContent = '';
 

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="music.css">
   <script defer src="music-data.js"></script>
-  <script defer src="music-player.js"></script>
+  <script defer src="music-player.js?v=20261203"></script>
   <script defer src="music-official.js"></script>
   <script defer src="music-library.js"></script>
   <script>
@@ -58,7 +58,7 @@
           </a>
         </div>
       </div>
-      <p class="music-note">試聴は原則約30秒です。</p>
+      <p class="music-note">「試聴」はMinecraft Wiki掲載の音声を再生します。「フルで聴く」は曲に応じてBandcampまたはYouTubeの配信元プレーヤーを開きます。<a href="https://www.minecraft.net/en-us/article/can-i-use-minecraft-music-" target="_blank" rel="noopener noreferrer">Mojangの動画・配信向け音楽利用案内</a></p>
       <p id="music-loading" class="music-note" role="status">曲一覧を読み込んでいます…</p>
       <noscript><p class="music-note">曲一覧と試聴にはJavaScriptが必要です。</p><style>#music-loading{display:none}</style></noscript>
 
@@ -101,7 +101,7 @@
             <h3 data-player-title>曲を選んで試聴</h3>
             <p data-player-meta></p>
           </div>
-          <p class="music-credit">試聴音源：<a href="https://minecraft.wiki/w/Music" target="_blank" rel="noopener noreferrer">Minecraft Wiki</a></p>
+          <p class="music-credit">試聴音源：<a data-player-source href="https://minecraft.wiki/w/Music" target="_blank" rel="noopener noreferrer">Minecraft Wiki掲載の音声</a></p>
         </div>
         <audio controls preload="none" aria-label="選択した曲の試聴"></audio>
         <p class="music-error" data-player-error role="status"></p>

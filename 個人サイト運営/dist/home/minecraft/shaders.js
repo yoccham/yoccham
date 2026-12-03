@@ -181,13 +181,14 @@ function renderRecommendations() {
     .sort((a, b) => b.score - a.score || b.minimum - a.minimum);
 
   results.replaceChildren(...ranked.map((entry, index) => resultCard(entry, selected.length > 0 && index === 0)));
+  const count = `表示 ${ranked.length}件 / 全${shaderOptions.length}候補`;
   scoreStatus.textContent = ranked.length === 0
-    ? '条件に合う候補が見つかりません。ゲーム版かこだわりポイントを変更してください。'
-    : selected.length ? `${ranked.length}件 · 選んだ条件に合う順` : `全${ranked.length}件`;
+    ? `${count} · ゲーム版かこだわりポイントを変更してください。`
+    : selected.length ? `${count} · 選んだ条件に合う順` : count;
   clearButton.disabled = selected.length === 0 && !gameVersion.value;
 }
 
 shaderForm.addEventListener('change', renderRecommendations);
-shaderForm.addEventListener('reset', () => queueMicrotask(renderRecommendations));
+shaderForm.addEventListener('reset', () => setTimeout(renderRecommendations, 0));
 window.addEventListener('pageshow', renderRecommendations);
 renderRecommendations();

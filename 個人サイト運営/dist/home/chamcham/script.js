@@ -1263,7 +1263,7 @@ function renderCashList() {
         </div>
         <div class="cash-action">
           <label>個数 <input type="number" min="1" max="${Math.max(1, amount)}" value="${normalizedQuantity(previousQuantities[item.id] || 1, Math.max(1, amount))}" data-sell-qty="${item.id}" ${discovered && amount > 0 ? '' : 'disabled'}></label>
-          <button type="button" data-sell="${item.id}" ${discovered && amount > 0 ? '' : 'disabled'}>${discovered ? 'まとめて換金' : '？'}</button>
+          <button type="button" data-sell="${item.id}" ${discovered && amount > 0 ? '' : 'disabled'}>${discovered ? 'まとめて交換' : '？'}</button>
         </div>
       </article>`;
   }).join('');
