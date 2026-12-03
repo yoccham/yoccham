@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://yoccham.com/home/minecraft/about">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="world.css">
+  <link rel="stylesheet" href="field-images.css">
   <link rel="stylesheet" href="about.css">
   <link rel="stylesheet" href="/home/assets/credits.css">
   <script src="world.js" defer></script>
@@ -15,23 +16,26 @@
 <body class="explore-page">
   <header class="explore-header">
     <nav class="container explore-header-nav" aria-label="サイト">
-      <a class="explore-brand" href="/home/minecraft/">Minecraft World</a>
+      <a class="logo" href="/home/minecraft/"><span class="logo-accent">MINECRAFT</span><span class="logo-sub">WORLD</span></a>
       <a href="/home/minecraft/#about">ゲーム紹介へ戻る</a>
     </nav>
   </header>
   <main id="main">
     <section class="explore-intro">
-      <div class="container">
-        <p class="explore-kicker">Java Edition 26.3 · 非公式ファンガイド</p>
-        <h1>Minecraftとは？</h1>
-        <p class="explore-lead">木を切って道具を作り、村や洞窟を探し、ポータルの先へ。3つの世界でできることと、持ち帰れるものを紹介します。</p>
-        <p>サバイバルでは素材や食料を集め、クリエイティブでは豊富なブロックと飛行で建築を楽しめます。このガイドの手順は、MODなしのJava版サバイバルが基準です。Bedrock版では一部の生成・戦闘ルールが異なります。</p>
-        <nav class="explore-nav" aria-label="ガイドの目次">
-          <a href="#dimensions">3つの世界</a>
-          <a href="#mobs">ボスと強敵</a>
-          <a href="#biomes">バイオーム</a>
-          <a href="#structures">構造物</a>
-        </nav>
+      <div class="container explore-intro-grid">
+        <div>
+          <p class="explore-kicker">Java Edition 26.3 · 非公式ファンガイド</p>
+          <h1>Minecraftとは？</h1>
+          <p class="explore-lead">木を切って道具を作り、村や洞窟を探し、ポータルの先へ。3つの世界でできることと、持ち帰れるものを紹介します。</p>
+          <p>サバイバルでは素材や食料を集め、クリエイティブでは豊富なブロックと飛行で建築を楽しめます。このガイドの手順は、MODなしのJava版サバイバルが基準です。Bedrock版では一部の生成・戦闘ルールが異なります。</p>
+          <nav class="explore-nav" aria-label="ガイドの目次">
+            <a href="#dimensions">3つの世界</a>
+            <a href="#mobs">ボスと強敵</a>
+            <a href="#biomes">バイオーム</a>
+            <a href="#structures">構造物</a>
+          </nav>
+        </div>
+        <figure class="scene-figure"><img class="scene-image" src="assets/field-guide/sakura-dusk.webp" width="960" height="540" alt="サクラの向こうに夕日が沈み、丘の木造拠点に明かりがともる。" fetchpriority="high"><figcaption class="scene-caption">サクラの丘と夕暮れの拠点 · シェーダー使用<span class="scene-credit">撮影 瀧澤よつば</span></figcaption></figure>
       </div>
     </section>
 
@@ -43,6 +47,8 @@
           <li class="dimension-card dimension-overworld" id="overworld">
             <p class="dimension-name" lang="en">Overworld</p>
             <h3>現世（オーバーワールド）</h3>
+            <figure class="scene-figure"><img class="scene-image" src="assets/field-guide/overworld.webp" width="960" height="601" alt="草地とむき出しの岩が重なる山。斜面には村の建物が見える。" loading="lazy" decoding="async"><figcaption class="scene-caption">山の斜面に広がる現世<span class="scene-credit">撮影 瀧澤よつば</span></figcaption></figure>
+            <ul class="dimension-icons"><li><img src="assets/sounds/creeper.png" alt="" width="22" height="22" loading="lazy">クリーパー</li><li><img src="assets/world/diamond.png" alt="" width="22" height="22" loading="lazy">ダイヤモンド</li></ul>
             <p>昼夜があり、森、海、雪山、洞窟が広がる出発地点。拠点を作り、食料や道具を整えましょう。</p>
             <dl>
               <dt>入り方・戻り方</dt>
@@ -57,6 +63,8 @@
           <li class="dimension-card dimension-nether" id="nether">
             <p class="dimension-name" lang="en">The Nether</p>
             <h3>ネザー</h3>
+            <figure class="scene-figure"><img class="scene-image" src="assets/field-guide/nether-lava.webp" width="960" height="601" alt="金のヘルメットとダイヤモンドの防具を着たプレイヤーがストライダーに乗る。奥に玄武岩の柱がある。" loading="lazy" decoding="async"><figcaption class="scene-caption">ストライダーで渡るネザーの溶岩湖<span class="scene-credit">撮影 瀧澤よつば</span></figcaption></figure>
+            <ul class="dimension-icons"><li><img src="assets/sounds/blaze.png" alt="" width="22" height="22" loading="lazy">ブレイズ</li><li><img src="assets/sounds/ghast.png" alt="" width="22" height="22" loading="lazy">ガスト</li></ul>
             <p>溶岩の海や巨大な菌類の森が広がります。水入りバケツでふつうに水を置けず、通常のベッドを使うと爆発します。</p>
             <dl>
               <dt>入り方・戻り方</dt>
@@ -66,11 +74,14 @@
               <dt>集めたい素材</dt>
               <dd>ブレイズロッドはブレイズパウダーや醸造台の材料。古代の残骸はネザライト装備につながり、砦の遺跡ではネザライト強化用の鍛冶型を探せます。</dd>
             </dl>
+            <figure class="scene-figure"><img class="scene-image" src="assets/field-guide/ancient-debris.webp" width="960" height="601" alt="赤いネザーラックの壁に、年輪のような模様がある古代の残骸が見える。" loading="lazy" decoding="async"><figcaption class="scene-caption">ネザーで露出した古代の残骸<span class="scene-credit">撮影 瀧澤よつば</span></figcaption></figure>
             <a href="#nether-structures">ネザーの構造物を見る</a>
           </li>
           <li class="dimension-card dimension-end" id="end">
             <p class="dimension-name" lang="en">The End</p>
             <h3>ジ・エンド</h3>
+            <figure class="scene-figure"><img class="scene-image" src="assets/field-guide/end-pillars.webp" width="960" height="600" alt="紫がかった空に黒曜石の塔がそびえ、塔の上部に鉄格子が見える。" loading="lazy" decoding="async"><figcaption class="scene-caption">エンドの黒曜石の塔<span class="scene-credit">撮影 瀧澤よつば</span></figcaption></figure>
+            <ul class="dimension-icons"><li><img src="assets/sounds/enderman.png" alt="" width="22" height="22" loading="lazy">エンダーマン</li><li><img src="assets/sounds/shulker.png" alt="" width="22" height="22" loading="lazy">シュルカー</li><li><img src="assets/world/ender_eye.png" alt="" width="22" height="22" loading="lazy">エンダーアイ</li></ul>
             <p>奈落に浮かぶエンドストーンの島々。中央島でエンダードラゴン、外島でエンドシティを探します。</p>
             <dl>
               <dt>入り方・戻り方</dt>
@@ -91,7 +102,7 @@
         <p class="explore-note">エンダードラゴンとウィザーはボスです。ウォーデン、エルダーガーディアン、ピグリンブルートは、それぞれの探索先で警戒したい強敵です。</p>
         <div class="encounter-list">
           <article class="encounter" id="ender-dragon">
-            <div><p class="encounter-type">ボス · ジ・エンド</p><h3>エンダードラゴン</h3></div>
+            <div><p class="encounter-type">ボス · ジ・エンド</p><h3>エンダードラゴン</h3><figure class="encounter-portrait"><img src="assets/sounds/ender_dragon.png" alt="黒い翼と紫色の目を持つエンダードラゴン" loading="lazy" decoding="async"></figure></div>
             <div>
               <p>中央島の黒曜石の塔にあるエンドクリスタルで回復します。</p>
               <ol>
@@ -103,7 +114,7 @@
             </div>
           </article>
           <article class="encounter" id="wither">
-            <div><p class="encounter-type">ボス · プレイヤーが召喚</p><h3>ウィザー</h3></div>
+            <div><p class="encounter-type">ボス · プレイヤーが召喚</p><h3>ウィザー</h3><figure class="encounter-portrait"><img src="assets/sounds/wither.png" alt="3つの頭を持つ黒いウィザー" loading="lazy" decoding="async"></figure></div>
             <div>
               <p>ソウルサンド4個をT字に置き、その上にウィザースケルトンの頭蓋骨3個を並べると召喚できます。倒すとビーコンの材料になるネザースターを得られます。</p>
               <ol>
@@ -114,7 +125,7 @@
             </div>
           </article>
           <article class="encounter" id="warden">
-            <div><p class="encounter-type">強敵 · ディープダーク</p><h3>ウォーデン</h3></div>
+            <div><p class="encounter-type">強敵 · ディープダーク</p><h3>ウォーデン</h3><figure class="encounter-portrait"><img src="assets/sounds/warden.png" alt="頭部に突起があり、胸の中心が光るウォーデン" loading="lazy" decoding="async"></figure></div>
             <div>
               <p>自然生成のスカルクシュリーカーを繰り返し反応させると現れることがあります。目は見えませんが、振動やにおいでプレイヤーを見つけます。</p>
               <ol>
@@ -125,7 +136,7 @@
             </div>
           </article>
           <article class="encounter" id="elder-guardian">
-            <div><p class="encounter-type">強敵 · 海底神殿</p><h3>エルダーガーディアン</h3></div>
+            <div><p class="encounter-type">強敵 · 海底神殿</p><h3>エルダーガーディアン</h3><figure class="encounter-portrait"><img src="assets/sounds/elder_guardian.png" alt="体をトゲで覆った大型のエルダーガーディアン" loading="lazy" decoding="async"></figure></div>
             <div>
               <p>海底神殿にいる大型のガーディアンです。照準を合わせたビームで攻撃し、近くのプレイヤーに採掘速度低下をかけます。</p>
               <ol>
@@ -137,7 +148,7 @@
             </div>
           </article>
           <article class="encounter" id="piglin-brute">
-            <div><p class="encounter-type">強敵 · 砦の遺跡</p><h3>ピグリンブルート</h3></div>
+            <div><p class="encounter-type">強敵 · 砦の遺跡</p><h3>ピグリンブルート</h3><figure class="encounter-portrait"><img src="assets/sounds/piglin_brute.png" alt="金の斧を持つピグリンブルート" loading="lazy" decoding="async"></figure></div>
             <div>
               <p>砦の遺跡で宝を守り、金の斧で攻撃します。通常のピグリンと違い、金の防具を着ていても襲い、金インゴットで気をそらせません。</p>
               <ol>
@@ -153,6 +164,14 @@
       <section class="explore-section" id="biomes" aria-labelledby="biomes-title">
         <h2 id="biomes-title">バイオーム図鑑</h2>
         <p class="explore-note">バイオームは、地形・植生・出会うMobが異なる地域です。Java版26.3に登録されている全67件を、環境ごとに開いて比べられます。「奈落」は通常の冒険で訪れるバイオームとは分けています。</p>
+        <div class="scene-grid">
+          <figure class="scene-figure"><img class="scene-image" src="assets/field-guide/jungle.webp" width="960" height="600" alt="青空の下に高い木とツタが連なり、森の奥まで続く。" loading="lazy" decoding="async"><figcaption class="scene-caption">ツタが垂れ下がるジャングル<span class="scene-credit">撮影 瀧澤よつば</span></figcaption></figure>
+          <figure class="scene-figure"><img class="scene-image" src="assets/field-guide/warm-ocean.webp" width="960" height="540" alt="水中の砂地から赤や紫のサンゴが伸びる。" loading="lazy" decoding="async"><figcaption class="scene-caption">暖かい海のサンゴ礁<span class="scene-credit">撮影 瀧澤よつば</span></figcaption></figure>
+          <figure class="scene-figure"><img class="scene-image" src="assets/field-guide/eroded-badlands.webp" width="960" height="601" alt="空に向かって細いテラコッタの柱が並ぶ。" loading="lazy" decoding="async"><figcaption class="scene-caption">侵食された荒野の柱<span class="scene-credit">撮影 瀧澤よつば</span></figcaption></figure>
+          <figure class="scene-figure"><img class="scene-image" src="assets/field-guide/snowy-peaks.webp" width="960" height="601" alt="見渡す限りの雪の斜面ととがった山頂。" loading="lazy" decoding="async"><figcaption class="scene-caption">雪に覆われた山岳<span class="scene-credit">撮影 瀧澤よつば</span></figcaption></figure>
+          <figure class="scene-figure"><img class="scene-image" src="assets/field-guide/frozen-ocean.webp" width="960" height="601" alt="明るい空の下、青い氷山が海面から突き出す。" loading="lazy" decoding="async"><figcaption class="scene-caption">氷山が連なる凍った海<span class="scene-credit">撮影 瀧澤よつば</span></figcaption></figure>
+          <figure class="scene-figure"><img class="scene-image" src="assets/field-guide/mushroom-fields.webp" width="960" height="601" alt="夜の菌糸の地面に、赤と茶色の巨大キノコとムーシュルーム。" loading="lazy" decoding="async"><figcaption class="scene-caption">巨大キノコが生えるキノコ島<span class="scene-credit">撮影 瀧澤よつば</span></figcaption></figure>
+        </div>
         <details class="biome-group">
           <summary>現世｜平地・森・ジャングル</summary>
           <dl class="explore-directory">
@@ -266,6 +285,11 @@
       <section class="explore-section" id="structures" aria-labelledby="structures-title">
         <h2 id="structures-title">自然にできる構造物</h2>
         <p class="explore-note">構造物は、特定の条件でワールドに作られる建物や遺跡です。村の外観違いなどは同じ項目にまとめています。地図で探せるものもあります。</p>
+        <div class="scene-grid">
+          <figure class="scene-figure"><img class="scene-image" src="assets/field-guide/trial-chamber.webp" width="960" height="601" alt="銅と凝灰岩で作られた地下の空間に、ダイヤモンド装備のプレイヤー。" loading="lazy" decoding="async"><figcaption class="scene-caption">試練の間の内部<span class="scene-credit">撮影 瀧澤よつば</span></figcaption></figure>
+          <figure class="scene-figure"><img class="scene-image" src="assets/field-guide/shipwreck.webp" width="960" height="601" alt="海草の向こうに木造船の船体とマストが残る。" loading="lazy" decoding="async"><figcaption class="scene-caption">海底に沈んだ難破船<span class="scene-credit">撮影 瀧澤よつば</span></figcaption></figure>
+          <figure class="scene-figure"><img class="scene-image" src="assets/field-guide/end-city.webp" width="960" height="600" alt="エンドストーンの斜面とエンダーマンの先に、紫の塔がそびえる。" loading="lazy" decoding="async"><figcaption class="scene-caption">外島にそびえるエンドシティ<span class="scene-credit">撮影 瀧澤よつば</span></figcaption></figure>
+        </div>
         <div class="structure-group" id="overworld-structures">
           <h3>現世の構造物</h3>
           <dl class="explore-directory">
@@ -313,6 +337,7 @@
 
       <section class="explore-section explore-references" id="sources" aria-labelledby="sources-title">
         <h2 id="sources-title">参照資料</h2>
+        <p class="visual-sources">Minecraftのゲーム画面を使用しています。Mob画像の出典 <a href="https://minecraft.wiki/w/Mob">Minecraft Wiki</a>。ゲーム素材の権利は各権利者に帰属します。</p>
         <p>確認日 <time datetime="2026-12-03">2026年12月3日</time>。バイオーム名と構造物の種類は、MojangのJava版26.3公式配布データおよび日本語表示データと照合しました。</p>
         <ul>
           <li><a href="https://www.minecraft.net/en-us/about-minecraft">Minecraft公式のゲーム紹介</a></li>

@@ -1,0 +1,107 @@
+.hero-scene, .hero-scene-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-scene { object-fit: cover; object-position: 58% 48%; }
+.hero-scene-shade {
+  background: linear-gradient(90deg, #080d0df5, #080d0d9e 38%, transparent 76%),
+    linear-gradient(0deg, #070709 0%, transparent 32%);
+}
+.hero-scene-credit {
+  position: absolute;
+  inset: auto clamp(1rem, 4vw, 3.5rem) 1rem auto;
+  z-index: 2;
+  color: #d2dfdb;
+  font-size: .78rem;
+  text-align: end;
+}
+.visual-home-hero { height: min(78svh, 50rem); min-height: 35rem; }
+.visual-home-hero .hero-subtitle { color: #e1e7e3; }
+.visual-home-hero .hero-buttons { flex-wrap: wrap; gap: .75rem 1rem; }
+.visual-home-hero .scroll-indicator { z-index: 1; }
+
+.visual-destinations { padding-block: clamp(1.75rem, 5vw, 3.75rem); background: #0a110f; }
+.visual-destinations h2 { font-size: clamp(1.5rem, 3.5vw, 2.35rem); margin-bottom: .85rem; }
+.visual-destination-grid, .scene-grid {
+  display: grid;
+  gap: .85rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.visual-destination {
+  display: block;
+  overflow: hidden;
+  background: #18201d;
+  border: 1px solid #ffffff26;
+  border-radius: .5rem;
+}
+.visual-destination:hover { border-color: #b3d6bd; }
+.visual-destination figcaption { padding: .65rem .85rem .8rem; }
+.visual-destination strong { display: block; font-size: 1rem; }
+.visual-destination small, .scene-caption { color: #cad5cf; font-size: .81rem; }
+.scene-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #17201c; }
+.scene-caption { display: block; padding-top: .42rem; line-height: 1.55; }
+.scene-credit { color: #b5c4bd; display: block; font-size: .74rem; }
+.scene-figure { min-width: 0; }
+.scene-figure .scene-image { border-radius: .42rem; border: 1px solid #ffffff24; }
+.visual-sources { color: #bfcbc5; font-size: .83rem; margin-top: .85rem; }
+.visual-sources a { text-decoration: underline; text-underline-offset: .17em; }
+.visual-home .about-card { padding-top: 1.4rem; }
+.visual-home .about-card .scene-figure { margin-bottom: .85rem; }
+.visual-home .about-card h3 { margin-bottom: .65rem; }
+.visual-home .about-section { padding-top: clamp(3.5rem, 7vw, 6.5rem); }
+
+.explore-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.15rem, 3.6vw, 3.75rem);
+}
+.explore-intro .explore-intro-grid h1 { font-size: clamp(2rem, 4.6vw, 4rem); text-wrap: balance; }
+.explore-intro-grid .scene-image {
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 .65rem 2.5rem #0007;
+}
+.dimension-card > .scene-figure { margin-bottom: .8rem; }
+.dimension-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: 0 0 .8rem;
+  font-size: .76rem;
+}
+.dimension-icons li {
+  display: inline-flex;
+  align-items: center;
+  gap: .28rem;
+  padding: .2rem .42rem;
+  border: 1px solid #ffffff24;
+  border-radius: .28rem;
+}
+.dimension-icons img { width: 1.35rem; height: 1.35rem; object-fit: contain; image-rendering: pixelated; }
+.encounter-portrait {
+  display: grid;
+  place-items: center;
+  width: min(100%, 13rem);
+  min-height: 7.25rem;
+  margin-top: .75rem;
+  border-radius: .45rem;
+  border: 1px solid #ffffff1f;
+  background: radial-gradient(ellipse at center, #344039, #151e1c 75%);
+}
+.encounter-portrait img { width: 7.1rem; height: 6.4rem; object-fit: contain; image-rendering: pixelated; }
+.explore-section > .scene-grid { margin-block: 1.15rem 1.45rem; }
+
+@media (max-width: 51rem) {
+  .explore-intro-grid { grid-template-columns: 1fr; }
+  .explore-intro-grid .scene-image { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 39rem) {
+  .visual-destination-grid, .scene-grid { grid-template-columns: 1fr; }
+  .visual-destinations .container { padding-inline: 1rem; }
+  .hero-scene-shade { background: linear-gradient(90deg, #080d0dd9, #080d0d75), linear-gradient(0deg,#070709,transparent 26%); }
+  .visual-home-hero .scroll-indicator { display: none; }
+  .visual-home-hero { height: min(82svh, 48rem); min-height: 32rem; padding-inline: 1rem; }
+}

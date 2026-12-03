@@ -10,7 +10,6 @@
   min-height: 4.3rem;
   padding-block: .6rem;
 }
-.explore-brand { font-weight: 750; letter-spacing: .035em; }
 .explore-header-nav > :last-child { font-size: .875rem; color: var(--explore-link); }
 .explore-intro {
   padding-block: clamp(2.3rem, 6.5vw, 5.7rem) clamp(2.25rem, 5vw, 4.5rem);
