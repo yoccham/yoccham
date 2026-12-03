@@ -62,16 +62,45 @@ function curriculum(stage){if(stage.world===2)return fruitStage(stage);const w=s
  if(w>=1)arr=compactMoves(arr,n=>n>1?[block('repeat',{count:n,body:[block('move')]})]:[block('move')]);
  if(w>=2)arr=arr.map(b=>b.op==='star'?block('if',{condition:'star',body:[b]}):b);
  // Each chapter has a concrete observable use of the concept on its route.
- if(w===3)arr=arr.flatMap(b=>b.op==='repeat'?[block('set',{value:b.count-1}),block('add'),block('repeatVar',{body:b.body})]:[b]);
+ if(stage.number===31){
+  arr=[
+   block('set',{value:1}),block('add'),
+   block('repeatVar',{body:[block('move')]}),block('star'),
+   block('repeat',{count:3,body:[block('move')]}),block('star'),
+   block('repeatVar',{body:[block('move')]})
+  ];
+ }else if(w===3)arr=arr.flatMap(b=>b.op==='repeat'?[block('set',{value:b.count-1}),block('add'),block('repeatVar',{body:b.body})]:[b]);
  if(w===4){arr=arr.map(b=>b.op==='repeat'?{...b,body:[block('call')]}:b.op==='move'?block('call'):b);arr=[block('define',{body:[block('move')]}),...arr];}
- if(w===5){arr=arr.flatMap(b=>b.op==='repeat'?[block('record',{value:b.count}),block('copy'),block('field',{value:1}),block('repeatField',{name:'copy',body:b.body})]:[b]);}
- if(w===6||w===9){arr=arr.map(b=>b.op==='repeat'?{...b,body:[block('invoke')]}:b.op==='move'?block('invoke'):b);arr=[block('class',{body:[block('move')]}),block('new'),block('new',{name:'friend'}),...arr];}
+ if(stage.number===51){
+  arr=[
+   block('record',{value:3}),block('copy'),block('field',{value:4}),
+   block('repeatField',{name:'copy',body:[block('move')]}),block('star'),
+   block('repeatField',{name:'route',body:[block('move')]}),block('star'),
+   block('repeatField',{name:'route',body:[block('move')]})
+  ];
+ }else if(w===5)arr=arr.flatMap(b=>b.op==='repeat'?[block('record',{value:b.count}),block('copy'),block('field',{value:1}),block('repeatField',{name:'copy',body:b.body})]:[b]);
+ if(w===6||w===9){
+  arr=arr.map(b=>b.op==='repeat'?{...b,body:[block('invoke')]}:b.op==='move'?block('invoke'):b);
+  const setup=[block('class',{body:[block('move')]}),block('new')];
+  if(stage.number!==61)setup.push(block('new',{name:'friend'}));
+  arr=[...setup,...arr];
+ }
  if(w===7)arr=stage.solution;
- if(w===8)arr=arr.flatMap(b=>b.op==='repeat'?[block('set',{value:b.count-1}),block('add'),block('repeatVar',{body:b.body})]:[b]);
+ if(stage.number===81){
+  arr=[
+   block('set',{value:2}),block('repeatVar',{body:[block('move')]}),block('star'),
+   block('move'),block('star'),
+   block('add',{value:4}),block('repeatVar',{body:[block('move')]}),block('star'),
+   block('repeat',{count:4,body:[block('move')]})
+  ];
+ }else if(w===8)arr=arr.flatMap(b=>b.op==='repeat'?[block('set',{value:b.count-1}),block('add'),block('repeatVar',{body:b.body})]:[b]);
  const needed=[[],['repeat'],['if'],['set','add','repeatVar'],['define','call'],['record','copy','field','repeatField'],['class','new','invoke'],[],['set','repeatVar'],['class','new','invoke']][w];
  stage.required=needed;stage.textMode=w>=7;stage.solution=arr;
  const tips=['すすむで１マス　まがるのは むきだけ','なかの命令を かいすうぶん くりかえす','ほしが あるときだけ ひろう','steps の数字をいれて ふやして つかう','walk という名前に うごきをまとめて よぶ','route をコピーしても べつべつの値になる','Walker は設計図　buddy と friend はべつべつの実体','move(); で１マス　turn("right"); でみぎをむく','let で変数　repeat(steps) でそのかず くりかえす','new で実体をつくって buddy.step(); で動かす'];
- stage.hint=tips[w];if(stage.number%10===1){stage.title=WORLDS[w].name+'の れんしゅう';stage.tutorial={ops:CHAPTER_OPS[w],tip:tips[w]};}
+ stage.hint=tips[w];
+ if(stage.number===61)stage.hint='Walker は設計図　buddy をつくって step で うごかす';
+ if(stage.number===81)stage.hint='let で変数をつくる　+= で数をふやす　repeat(steps) でくりかえす';
+ if(stage.number%10===1){stage.title=WORLDS[w].name+'の れんしゅう';stage.tutorial={ops:CHAPTER_OPS[w],tip:stage.hint};}
  return stage;
 }
 export const LESSONS=Array.from({length:100},(_,i)=>curriculum(makeStage(i)));
