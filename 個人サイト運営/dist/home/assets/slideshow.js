@@ -25,11 +25,12 @@
     let turning;
     let lighting;
 
-    function printPage(page, slide, detail) {
-      const photo = slide.firstElementChild.cloneNode(true);
+    function printPage(page, artwork, detail) {
+      const photo = artwork.cloneNode(true);
       const image = photo.matches("img") ? photo : photo.querySelector("img");
+      photo.hidden = false;
       image.loading = "eager";
-      image.alt = "";
+      if (page.hasAttribute("aria-hidden") || page !== left) image.alt = "";
       page.classList.toggle("book-detail", detail);
       page.replaceChildren(photo);
     }
@@ -90,6 +91,7 @@
     const interval = Number(exhibit.dataset.interval);
     const autoDelay = Number.isFinite(interval) && interval >= 1000 ? interval : 6500;
     const book = exhibit.hasAttribute("data-book") ? prepareBook(exhibit) : null;
+    const pairedBook = exhibit.hasAttribute("data-book-pairs");
     const gallery = exhibit.hasAttribute("data-gallery-photos");
     const observer = gallery ? photoObserver : bookObserver;
     const observed = gallery ? aperture : exhibit;
@@ -118,12 +120,20 @@
     }
 
     function preloadAdjacent() {
-      slides[(current + 1) % slides.length].querySelector("img").loading = "eager";
-      if (book || gallery) slides[(current + slides.length - 1) % slides.length].querySelector("img").loading = "eager";
+      const next = slides[(current + 1) % slides.length];
+      for (const image of next.querySelectorAll("img")) image.loading = "eager";
+      if (book || gallery) {
+        const previous = slides[(current + slides.length - 1) % slides.length];
+        for (const image of previous.querySelectorAll("img")) image.loading = "eager";
+      }
     }
 
     function spread(index) {
-      return { right: slides[index], left: slides[(index + 1) % slides.length] };
+      const slide = slides[index];
+      return {
+        right: slide.firstElementChild,
+        left: pairedBook ? slide.querySelector("[data-book-pair-left]") : slides[(index + 1) % slides.length].firstElementChild,
+      };
     }
 
     function settle() {

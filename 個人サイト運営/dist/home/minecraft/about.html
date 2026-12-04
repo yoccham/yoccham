@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/home/assets/credits.css">
   <script src="world.js" defer></script>
   <link rel="stylesheet" href="field-book.css">
-  <script src="/home/assets/slideshow.js?v=minecraft-book-1" defer></script>
+  <script src="/home/assets/slideshow.js?v=minecraft-book-2" defer></script>
 </head>
 <body class="explore-page">
   <header class="explore-header">
@@ -338,16 +338,34 @@
 
       <section class="field-gallery" id="field-gallery" aria-labelledby="field-gallery-title">
         <h2 id="field-gallery-title">冒険ギャラリー</h2>
-        <figure class="field-book" aria-labelledby="field-gallery-title" data-slideshow data-book data-interval="2500">
+        <figure class="field-book" aria-labelledby="field-gallery-title" data-slideshow data-book data-book-pairs data-interval="2500">
           <div class="book-spread">
-            <div class="book-page book-left" data-book-left aria-hidden="true"><img src="assets/field-guide/village.webp" alt="" draggable="false" loading="lazy" decoding="async"></div>
+            <div class="book-page book-left" data-book-left><img src="assets/field-guide/vanilla-plains.webp" alt="四角い雲の下に広がる草原と小さな池。" draggable="false" loading="lazy" decoding="async"></div>
             <div class="book-page book-right exhibit-aperture" id="field-gallery-photos">
-              <div data-slide data-caption="サクラの高台に建てた和風建築 · シェーダー使用"><img src="assets/field-guide/sakura-tower.webp" alt="サクラに囲まれた山の上の和風の塔へ、長い橋が続く。" draggable="false" loading="lazy" decoding="async"></div>
-              <div data-slide data-caption="サバンナで見つけた廃村" hidden><img src="assets/field-guide/village.webp" alt="草が伸び、家の外壁にクモの巣が残るサバンナの廃村。" draggable="false" loading="lazy" decoding="async"></div>
-              <div data-slide data-caption="暖かい海のサンゴ礁" hidden><img src="assets/field-guide/warm-ocean.webp" alt="水中の砂地から赤や紫のサンゴが伸びる。" draggable="false" loading="lazy" decoding="async"></div>
-              <div data-slide data-caption="地下に広がる試練の間" hidden><img src="assets/field-guide/trial-chamber.webp" alt="凝灰岩と銅で作られた地下の施設。" draggable="false" loading="lazy" decoding="async"></div>
-              <div data-slide data-caption="黒曜石の塔の間を飛ぶエンダードラゴン" hidden><img src="assets/field-guide/dragon-flight.webp" alt="黒曜石の塔の間を、黒い翼を広げたエンダードラゴンが飛ぶ。" draggable="false" loading="lazy" decoding="async"></div>
-              <div data-slide data-caption="外島にそびえるエンドシティ" hidden><img src="assets/field-guide/end-city.webp" alt="エンドストーンの向こうにそびえる紫色の塔。" draggable="false" loading="lazy" decoding="async"></div>
+              <div data-slide data-caption="青空の下の草原 ／ サクラの高台に建てた和風建築（シェーダー使用）">
+                <img src="assets/field-guide/sakura-tower.webp" alt="サクラに囲まれた山の上の和風の塔へ、長い橋が続く。" draggable="false" loading="lazy" decoding="async">
+                <img data-book-pair-left hidden src="assets/field-guide/vanilla-plains.webp" alt="四角い雲の下に広がる草原と小さな池。" draggable="false" loading="lazy" decoding="async">
+              </div>
+              <div data-slide data-caption="サバンナで見つけた廃村 ／ 夜の砂漠で敵Mobに囲まれる" hidden>
+                <img src="assets/field-guide/survival-night.webp" alt="夜の砂漠で盾と弓を構えるプレイヤーに、ハスクが近づく。" draggable="false" loading="lazy" decoding="async">
+                <img data-book-pair-left hidden src="assets/field-guide/village.webp" alt="草が伸び、家の外壁にクモの巣が残るサバンナの廃村。" draggable="false" loading="lazy" decoding="async">
+              </div>
+              <div data-slide data-caption="暖かい海のサンゴ礁 ／ 海底に沈んだ難破船" hidden>
+                <img src="assets/field-guide/shipwreck.webp" alt="海草の向こうに木造船の船体とマストが残る。" draggable="false" loading="lazy" decoding="async">
+                <img data-book-pair-left hidden src="assets/field-guide/warm-ocean.webp" alt="水中の砂地から赤や紫のサンゴが伸びる。" draggable="false" loading="lazy" decoding="async">
+              </div>
+              <div data-slide data-caption="地下に広がる試練の間 ／ ネザーで見つけた古代の残骸" hidden>
+                <img src="assets/field-guide/ancient-debris.webp" alt="ネザーラックの壁に古代の残骸が見える。" draggable="false" loading="lazy" decoding="async">
+                <img data-book-pair-left hidden src="assets/field-guide/trial-chamber.webp" alt="凝灰岩と銅で作られた地下の施設。" draggable="false" loading="lazy" decoding="async">
+              </div>
+              <div data-slide data-caption="黒曜石の塔の間を飛ぶエンダードラゴン ／ 光に包まれる決着の瞬間" hidden>
+                <img src="assets/field-guide/dragon-victory.webp" alt="エンダードラゴンを倒した直後、その体から紫の光が広がる。" draggable="false" loading="lazy" decoding="async">
+                <img data-book-pair-left hidden src="assets/field-guide/dragon-flight.webp" alt="黒曜石の塔の間を、黒い翼を広げたエンダードラゴンが飛ぶ。" draggable="false" loading="lazy" decoding="async">
+              </div>
+              <div data-slide data-caption="ストライダーで渡るネザーの溶岩湖 ／ 外島にそびえるエンドシティ" hidden>
+                <img src="assets/field-guide/end-city.webp" alt="エンドストーンの向こうにそびえる紫色の塔。" draggable="false" loading="lazy" decoding="async">
+                <img data-book-pair-left hidden src="assets/field-guide/nether-lava.webp" alt="ストライダーに乗ったプレイヤーがネザーの溶岩湖を渡る。" draggable="false" loading="lazy" decoding="async">
+              </div>
             </div>
             <div class="book-page book-still" data-book-still aria-hidden="true" hidden></div>
             <div class="book-turn-shadow" data-book-shadow aria-hidden="true" hidden></div>
@@ -357,7 +375,7 @@
             </div>
           </div>
           <figcaption class="field-book-caption">
-            <span data-slide-caption>サクラの高台に建てた和風建築 · シェーダー使用</span>
+            <span data-slide-caption>青空の下の草原 ／ サクラの高台に建てた和風建築（シェーダー使用）</span>
             <div class="field-book-controls" data-controls hidden>
               <button type="button" data-previous aria-controls="field-gallery-photos">前へ</button>
               <span data-slide-count>1 / 6</span>
