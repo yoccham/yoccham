@@ -21,7 +21,7 @@
   <link rel="canonical" href="https://yoccham.com/home/minecraft/the-aether">
   <link rel="stylesheet" href="/home/assets/credits.css">
   <link rel="stylesheet" href="field-book.css">
-  <script src="/home/assets/slideshow.js?v=minecraft-book-1" defer></script>
+  <script src="/home/assets/slideshow.js?v=minecraft-book-2" defer></script>
 </head>
 <body>
 
@@ -341,17 +341,28 @@
         <a href="index.html#mods" class="back-link guide-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> MOD一覧に戻る</a>
       </div>
     </div>
-      <section class="field-gallery" id="mod-gallery" aria-labelledby="mod-gallery-title">
+    <section class="field-gallery" id="mod-gallery" aria-labelledby="mod-gallery-title">
       <h2 id="mod-gallery-title">スクリーンショットギャラリー</h2>
-      <figure class="field-book" aria-labelledby="mod-gallery-title" data-slideshow data-book data-interval="2500">
+      <figure class="field-book" aria-labelledby="mod-gallery-title" data-slideshow data-book data-book-pairs data-interval="2500">
         <div class="book-spread">
-          <div class="book-page book-left" data-book-left aria-hidden="true"><img src="assets/screenshots/aether-skyroot-terrace.webp" alt="" draggable="false" loading="lazy" decoding="async"></div>
+          <div class="book-page book-left" data-book-left><img src="assets/screenshots/aether-floating-islands.webp" alt="紫がかった空の中に浮島が見える一人称の視点" draggable="false" loading="lazy" decoding="async"></div>
           <div class="book-page book-right exhibit-aperture" id="mod-gallery-photos">
-            <div data-slide data-caption="雲に浮かぶ島々"><img src="assets/screenshots/aether-floating-islands.webp" alt="紫がかった空の中に浮島が見える一人称の視点" draggable="false" loading="lazy" decoding="async"></div>
-            <div data-slide data-caption="スカイルートの空中テラス" hidden><img src="assets/screenshots/aether-skyroot-terrace.webp" alt="水色の地面の段丘とスカイルートの木" draggable="false" loading="lazy" decoding="async"></div>
-            <div data-slide data-caption="金色の葉をつけた木" hidden><img src="assets/screenshots/aether-golden-oak.webp" alt="淡い空の下、金色の葉の木が浮島の崖際に立つ" draggable="false" loading="lazy" decoding="async"></div>
-            <div data-slide data-caption="浮島を結ぶ橋" hidden><img src="assets/screenshots/aether-island-bridge.webp" alt="頭上の浮島の下で、プレイヤーと木の橋が見える" draggable="false" loading="lazy" decoding="async"></div>
-            <div data-slide data-caption="エーテルのモア" hidden><img src="assets/screenshots/aether-moa.webp" alt="浮島の草地に立つ長い首の黒いモア" draggable="false" loading="lazy" decoding="async"></div>
+            <div data-slide data-caption="雲の上に浮かぶ島々 ／ スカイルートの木が立つ段丘">
+              <img src="assets/screenshots/aether-skyroot-terrace.webp" alt="水色の地面の段丘とスカイルートの木" draggable="false" loading="lazy" decoding="async">
+              <img data-book-pair-left hidden src="assets/screenshots/aether-floating-islands.webp" alt="紫がかった空の中に浮島が見える一人称の視点" draggable="false" loading="lazy" decoding="async">
+            </div>
+            <div data-slide data-caption="崖際に立つ金色の木 ／ 浮島の下を通る木の橋" hidden>
+              <img src="assets/screenshots/aether-island-bridge.webp" alt="頭上の浮島の下で、プレイヤーと木の橋が見える" draggable="false" loading="lazy" decoding="async">
+              <img data-book-pair-left hidden src="assets/screenshots/aether-golden-oak.webp" alt="淡い空の下、金色の葉の木が浮島の崖際に立つ" draggable="false" loading="lazy" decoding="async">
+            </div>
+            <div data-slide data-caption="草地に立つ黒いモア ／ 岩壁の前に並ぶ青と黒のモア" hidden>
+              <img src="assets/screenshots/aether-two-moas.webp" alt="浮島の岩壁の前に青いモアと黒いモア" draggable="false" loading="lazy" decoding="async">
+              <img data-book-pair-left hidden src="assets/screenshots/aether-moa.webp" alt="浮島の草地に立つ長い首の黒いモア" draggable="false" loading="lazy" decoding="async">
+            </div>
+            <div data-slide data-caption="柱のある神殿 ／ 炎に包まれたサン・スピリット" hidden>
+              <img src="assets/screenshots/aether-sun-spirit.webp" alt="赤い石の広間で炎に包まれたサン・スピリット" draggable="false" loading="lazy" decoding="async">
+              <img data-book-pair-left hidden src="assets/screenshots/aether-silver-dungeon.webp" alt="飛行するプレイヤーの正面に柱のある神殿" draggable="false" loading="lazy" decoding="async">
+            </div>
           </div>
           <div class="book-page book-still" data-book-still aria-hidden="true" hidden></div>
           <div class="book-turn-shadow" data-book-shadow aria-hidden="true" hidden></div>
@@ -361,10 +372,10 @@
           </div>
         </div>
         <figcaption class="field-book-caption">
-          <span data-slide-caption>雲に浮かぶ島々</span>
+          <span data-slide-caption>雲の上に浮かぶ島々 ／ スカイルートの木が立つ段丘</span>
           <div class="field-book-controls" data-controls hidden>
             <button type="button" data-previous aria-controls="mod-gallery-photos">前へ</button>
-            <span data-slide-count>1 / 5</span>
+            <span data-slide-count>1 / 4</span>
             <button type="button" data-next aria-controls="mod-gallery-photos">次へ</button>
             <button type="button" data-auto aria-controls="mod-gallery-photos" data-play="再生" data-pause="一時停止">一時停止</button>
             <span data-slide-status aria-live="polite" aria-atomic="true"></span>
