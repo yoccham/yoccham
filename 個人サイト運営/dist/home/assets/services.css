@@ -203,7 +203,9 @@
   min-width: 0;
 }
 .service-offering .service-visual { --service-image-ratio: 5 / 4; }
-.offering-product img { object-position: 37% 57%; }
+.service-offering .service-visual.service-sample { --service-image-ratio: 5 / 4; }
+.offering-architecture .service-visual.service-sample { --service-image-ratio: 8 / 5; }
+.service-sample img { object-fit: contain; }
 
 .offering-interior,
 .offering-commercial { grid-column: span 6; }
@@ -225,6 +227,25 @@
   gap: .5rem;
   padding-block-start: 1.2rem;
 }
+
+.service-estimate {
+  width: 100%;
+  display: grid;
+  gap: .22rem;
+  border-top: 1px solid var(--rule);
+  padding-block-start: .65rem;
+  margin-block: .25rem .2rem;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.service-estimate-scope { color: var(--muted); }
+.service-estimate-amount { font-weight: 670; font-variant-numeric: tabular-nums; }
+
+.service-estimate-durations { display: grid; gap: .28rem; margin-block: .18rem .3rem; }
+.service-estimate-durations > div { display: flex; gap: .35rem 1rem; flex-wrap: wrap; }
+.service-estimate-durations dt { flex: 0 0 6.75rem; color: var(--muted); }
+.service-estimate-durations dd { margin: 0; }
 
 .services-content h3 {
   font-size: clamp(1.38rem, 2.15vw, 2.05rem);
@@ -249,11 +270,6 @@
 .service-film-copy h3,
 .service-film-copy .service-body { margin-block-start: .52rem; }
 
-.service-film-copy > .service-note-copy {
-  border-top: 1px solid var(--rule);
-  padding-block-start: .85rem;
-}
-
 .service-quote {
   display: flex;
   flex-wrap: wrap;
@@ -270,17 +286,7 @@
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
 }
-.service-budget .service-body { max-width: 52rem; }
-.service-budget dl { margin: .9rem 0 1.2rem; }
-.service-budget dl > div {
-  display: grid;
-  grid-template-columns: 12rem minmax(0, 1fr);
-  gap: .15rem 1rem;
-  padding-block: .65rem;
-  border-top: 1px solid var(--rule);
-}
-.service-budget dt { font-weight: 670; }
-.service-budget dd { margin: 0; color: var(--muted); }
+.service-budget .service-body { max-width: 52rem; padding-block-end: 1rem; }
 
 .service-note {
   display: grid;
@@ -456,7 +462,6 @@
 @media (max-width: 680px) {
   .services-hero,
   .service-film-copy,
-  .service-budget dl > div,
   .service-note,
   .service-split,
   .service-contact { grid-template-columns: minmax(0, 1fr); }
