@@ -1,18 +1,15 @@
-.asset-credit {
+.media-rights-note {
   margin: .35rem 0 0;
   font-size: .78rem;
   line-height: 1.55;
   text-wrap: pretty;
 }
-.asset-credit a, .fan-legal a, .game-license a, a.game-license {
+.fan-legal a, .game-license a, a.game-license {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.exhibit-caption > .asset-credit { width: 100%; grid-column: 1 / -1; }
-.model-exhibit > .asset-credit { order: 1; }
-.model-exhibit.is-fullscreen:has(> .asset-credit) { grid-template-rows: auto minmax(0, 1fr) auto; }
-.model-exhibit.is-fullscreen > .asset-credit { padding-block: .25rem .55rem; }
+.exhibit-caption > .media-rights-note { width: 100%; grid-column: 1 / -1; }
 .fan-legal {
   display: flex;
   align-items: baseline;
