@@ -26,8 +26,9 @@
 
 .service-kicker span { margin-inline: .32em; }
 
-.services-hero h1,
-.service-heading h2,
+.services-hero h2,
+.service-heading :is(h1, h2),
+.service-studios .studio-study h2,
 .services-content h3 {
   color: var(--ink);
   font-weight: 400;
@@ -35,20 +36,20 @@
   font-feature-settings: "palt";
 }
 
-.services-hero h1 {
+.services-hero h2 {
   margin-block-start: clamp(.95rem, 2.3vw, 1.8rem);
   font-size: clamp(2.85rem, 5.7vw, 5.15rem);
   line-height: 1.13;
   letter-spacing: -.055em;
 }
 
-.services-hero h1:lang(en) {
+.services-hero h2:lang(en) {
   font-size: clamp(3.4rem, 6.5vw, 6.2rem);
   line-height: .91;
   letter-spacing: -.035em;
 }
 
-.services-hero h1 span { display: block; }
+.services-hero h2 span { display: block; }
 
 .services-deck {
   max-width: 25em;
@@ -174,7 +175,7 @@
   min-width: 0;
 }
 
-.service-heading h2 {
+.service-heading :is(h1, h2) {
   font-size: clamp(1.95rem, 4.1vw, 3.6rem);
   line-height: 1.18;
   letter-spacing: -.037em;
@@ -456,7 +457,7 @@
 
 @media (max-width: 850px) {
   .services-hero { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
-  .services-hero h1 { font-size: clamp(2.55rem, 5.8vw, 4.9rem); }
+  .services-hero h2 { font-size: clamp(2.55rem, 5.8vw, 4.9rem); }
 }
 
 @media (max-width: 680px) {
@@ -466,8 +467,8 @@
   .service-split,
   .service-contact { grid-template-columns: minmax(0, 1fr); }
   .services-hero { gap: 1.65rem; }
-  .services-hero h1 { font-size: clamp(2.8rem, 10.2vw, 4.65rem); }
-  .services-hero h1:lang(en) { font-size: clamp(3.75rem, 12vw, 5.2rem); }
+  .services-hero h2 { font-size: clamp(2.8rem, 10.2vw, 4.65rem); }
+  .services-hero h2:lang(en) { font-size: clamp(3.75rem, 12vw, 5.2rem); }
   .services-hero .service-visual { --service-image-ratio: 1.42; }
   .services-hero figcaption { text-align: start; }
   .service-offerings { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -484,4 +485,25 @@
   .service-index a { font-size: .8125rem; }
   .service-offerings, .service-comparison { grid-template-columns: minmax(0, 1fr); }
   .service-offering .service-visual { --service-image-ratio: 1.52; }
+}
+
+
+.service-studios {
+  margin-block: clamp(2.6rem, 5.5vw, 5rem) 0;
+}
+
+.service-studios .studio-studies-heading {
+  padding-block-end: clamp(1.5rem, 4vw, 3rem);
+}
+
+.service-studios .service-body { max-width: 42rem; }
+
+.service-studios .service-actions {
+  margin-block-start: .1rem;
+}
+
+.service-studios .studio-study h2 {
+  margin-block: .35rem .25rem;
+  font-size: clamp(1.4rem, 3vw, 2.3rem);
+  line-height: 1.3;
 }
