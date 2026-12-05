@@ -353,7 +353,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex="-1"]:fo
   font-size: .825rem;
   color: var(--muted);
 }
-.model-caption:has(> [data-model-tools][hidden]):has(> [data-model-status]:empty) { display: none; }
+.model-caption:has(> [data-model-tools][hidden]):has(> [data-model-status]:empty):not(:has(> [data-model-retry]:not([hidden]))) { display: none; }
 .model-caption button {
   min-height: 44px;
   padding: 0 .25rem;

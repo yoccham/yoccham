@@ -59,6 +59,7 @@ export default {
       headers: {
         'Content-Type': 'model/gltf-binary',
         'Content-Encoding': 'gzip',
+        ...(model.endsWith('-mobile-v1.glb') && { 'Cache-Control': 'public, max-age=86400' }),
         'X-Content-Type-Options': 'nosniff',
       },
     });

@@ -4,6 +4,9 @@
   const rad = Math.PI / 180;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const offscreen = new Set();
+  const touchFirst = matchMedia("(hover: none) and (pointer: coarse)").matches;
+  let activeMobileViewer;
+  let mobileLoad;
   const walkDirections = { w: [0, 1], a: [-1, 0], s: [0, -1], d: [1, 0] };
 
   function inWalkRect(x, z, [left, near, right, far]) {
@@ -42,17 +45,43 @@
     return (await fetchModel(src, signal)).arrayBuffer();
   }
 
-  async function loadModel(exhibit, signal) {
+  async function loadModel(exhibit, signal, mobile) {
+    const asset = mobile ? { src: exhibit.dataset.mobileSrc } : exhibit.dataset;
     const [three, buffer] = await Promise.all([
       import(exhibit.dataset.module),
-      modelBuffer(exhibit.dataset, signal),
+      modelBuffer(asset, signal),
     ]);
     if (signal.aborted) throw signal.reason;
     const loader = new three.GLTFLoader();
-    const url = new URL(exhibit.dataset.src, location.href);
+    const url = new URL(asset.src, location.href);
     const model = await loader.parseAsync(buffer, new URL(".", url).href);
-    await addBakedLightmaps(model);
-    return { three, object: model.scene };
+    if (signal.aborted) {
+      disposeModel(model.scene);
+      throw signal.reason;
+    }
+    try {
+      await addBakedLightmaps(model);
+      return { three, object: model.scene };
+    } catch (error) {
+      disposeModel(model.scene);
+      throw error;
+    }
+  }
+
+  async function loadMobileModel(exhibit, signal) {
+    // Finish releasing a previous decode before a second mobile model starts.
+    const previous = mobileLoad;
+    const current = (async () => {
+      if (previous) await previous.catch(() => {});
+      if (signal.aborted) throw signal.reason;
+      return loadModel(exhibit, signal, true);
+    })();
+    mobileLoad = current;
+    try {
+      return await current;
+    } finally {
+      if (mobileLoad === current) mobileLoad = undefined;
+    }
   }
 
   async function addBakedLightmaps({ scene, parser }) {
@@ -350,6 +379,9 @@
     const fullscreenButton = tools.querySelector("[data-model-fullscreen]");
     const status = exhibit.querySelector("[data-model-status]");
     const retry = exhibit.querySelector("[data-model-retry]");
+    const retryLabel = retry.textContent;
+    const mobile = touchFirst && Boolean(exhibit.dataset.mobileSrc);
+    const onDemand = mobile && !turntable;
     const loadingText = loader.querySelector("[data-model-loading-text]");
     const viewButtons = exhibit.querySelector("[data-model-views]");
     const walkControls = exhibit.querySelector("[data-model-walk]");
@@ -381,7 +413,7 @@
     let lastRotation = 0;
     let loadingNotice;
     let loadTimeout;
-    let lowDemand = false;
+    let lowDemand = mobile;
     let drag;
     let pinch;
     let nativeFullscreen = false;
@@ -518,6 +550,7 @@
     }
 
     function release() {
+      if (activeMobileViewer === suspend) activeMobileViewer = undefined;
       clearLoadingTimers();
       attempt?.abort();
       attempt = undefined;
@@ -547,12 +580,20 @@
       stage.classList.remove("is-interactive");
     }
 
+    function showOpenButton() {
+      status.textContent = "";
+      if (!onDemand) return;
+      caption.hidden = false;
+      retry.textContent = exhibit.dataset.mobileLabel;
+      retry.hidden = false;
+    }
+
     function suspend() {
       if (state !== "ready" && state !== "loading") return;
       if (nativeFullscreen || fullscreenDialog) return;
       state = "idle";
       release();
-      status.textContent = "";
+      showOpenButton();
     }
 
     function fail(message, error) {
@@ -561,6 +602,7 @@
       if (!poster) frameElement.hidden = true;
       caption.hidden = false;
       status.textContent = message;
+      retry.textContent = retryLabel;
       retry.hidden = false;
       if (fullscreenDialog?.open) fullscreenDialog.close();
       if (document.fullscreenElement === exhibit) document.exitFullscreen().catch(() => retry.focus());
@@ -665,6 +707,11 @@
 
     async function openModel() {
       if (state !== "idle") return;
+      if (mobile && activeMobileViewer !== suspend) {
+        activeMobileViewer?.();
+        if (activeMobileViewer) return; // Fullscreen keeps its existing viewer.
+        activeMobileViewer = suspend;
+      }
       if (inView) for (const releaseOffscreen of offscreen) releaseOffscreen();
       state = "loading";
       const controller = new AbortController();
@@ -679,7 +726,13 @@
       loadTimeout = window.setTimeout(() => fail(status.dataset.loadError), 120000);
       let errorMessage = status.dataset.loadError;
       try {
-        const model = await loadModel(exhibit, controller.signal);
+        if (mobile && typeof WebGL2RenderingContext === "undefined") {
+          errorMessage = status.dataset.error;
+          throw new Error("WebGL 2 is unavailable");
+        }
+        const model = mobile
+          ? await loadMobileModel(exhibit, controller.signal)
+          : await loadModel(exhibit, controller.signal, false);
         if (attempt !== controller) {
           disposeModel(model.object);
           return;
@@ -701,6 +754,7 @@
           canvas, alpha: true, antialias: !lowDemand, powerPreference: lowDemand ? "default" : "high-performance",
         });
         errorMessage = status.dataset.renderError;
+        if (mobile) renderer.transmissionResolutionScale = .66;
         display = prepareScene(model, renderer, eye, lowDemand, turntable);
         if (!turntable) {
           configureViewButtons();
@@ -850,18 +904,24 @@
     }
 
     retry.addEventListener("click", () => {
-      if (state !== "failed") return;
-      lowDemand = status.textContent !== status.dataset.loadError;
-      state = "idle";
+      if (state === "failed") {
+        lowDemand = mobile || status.textContent !== status.dataset.loadError;
+        state = "idle";
+      } else if (!onDemand || state !== "idle") {
+        return;
+      }
       openModel();
     });
     frameElement.hidden = false;
+    if (onDemand) showOpenButton();
     if ("IntersectionObserver" in window) {
       const autoObserver = new IntersectionObserver(entries => {
         inView = entries[entries.length - 1].isIntersecting;
         if (inView) {
           offscreen.delete(suspend);
-          openModel();
+          if (!onDemand && (!mobile || !activeMobileViewer)) openModel();
+        } else if (mobile) {
+          suspend();
         } else {
           offscreen.add(suspend);
           stopWalking();
@@ -871,7 +931,7 @@
       autoObserver.observe(exhibit);
     } else {
       inView = true;
-      openModel();
+      if (!onDemand) openModel();
     }
   }
 })();
