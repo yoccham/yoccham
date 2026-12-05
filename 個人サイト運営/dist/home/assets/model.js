@@ -118,6 +118,21 @@
       vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;`);
   }
 
+  function improveMobileTextureSampling(object, renderer) {
+    const anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    if (anisotropy < 2) return;
+
+    object.traverse(node => {
+      if (!node.isMesh) return;
+      const materials = Array.isArray(node.material) ? node.material : [node.material];
+      for (const material of materials) {
+        for (const texture of [material?.map, material?.normalMap, material?.lightMap]) {
+          if (texture?.generateMipmaps) texture.anisotropy = Math.max(texture.anisotropy, anisotropy);
+        }
+      }
+    });
+  }
+
   function disposeModel(object) {
     const geometries = new Set();
     const materials = new Set();
@@ -176,7 +191,7 @@
     return Math.max(0, Math.ceil((lowest / Math.tan(vertical) - 1) * height / 2 + 8));
   }
 
-  function prepareScene({ three, object }, renderer, eye, lowDemand, turntable) {
+  function prepareScene({ three, object }, renderer, eye, lowDemand, turntable, mobile) {
     const roof = object.children.find(part => part.userData.portfolioArea === "roof");
     const ceiling = object.children.find(part => part.userData.portfolioArea === "ceiling");
     const parking = object.children.find(part => part.userData.portfolioArea === "parking");
@@ -245,6 +260,8 @@
     let standing = false;
     let frameWidth;
     let frameHeight;
+    let movingFrame;
+    let expandedFrame;
     let distance;
     let framing;
     let cover;
@@ -314,11 +331,14 @@
     }
     selectView(views[0]);
 
-    function draw(width, height, theta, phi, zoom, walkPosition, fullscreen) {
+    function draw(width, height, theta, phi, zoom, walkPosition, fullscreen, moving) {
       if (!width || !height) return;
-      if (width !== frameWidth || height !== frameHeight) {
+      if (width !== frameWidth || height !== frameHeight ||
+          (mobile && (moving !== movingFrame || fullscreen !== expandedFrame))) {
         frameWidth = width;
         frameHeight = height;
+        movingFrame = moving;
+        expandedFrame = fullscreen;
         camera.aspect = width / height;
         const vertical = camera.fov * rad / 2;
         const horizontal = Math.atan(Math.tan(vertical) * camera.aspect);
@@ -333,8 +353,15 @@
         } else {
           camera.updateProjectionMatrix();
         }
-        const pixelLimit = lowDemand ? 550000 : fullscreen ? 1600000 : 900000;
-        const pixelRatio = Math.min(devicePixelRatio || 1, lowDemand ? 1.2 : 1.65,
+        let pixelLimit = lowDemand ? 550000 : fullscreen ? 1600000 : 900000;
+        let ratioLimit = lowDemand ? 1.2 : 1.65;
+        if (mobile) {
+          // A bounded buffer while moving keeps dragging smooth. Inspect details at a higher resolution at rest.
+          pixelLimit = moving ? 550000 : fullscreen ? 1150000 : 825000;
+          ratioLimit = moving ? 1.25 : 1.9;
+          renderer.transmissionResolutionScale = moving ? .66 : .82;
+        }
+        const pixelRatio = Math.min(devicePixelRatio || 1, ratioLimit,
           Math.sqrt(pixelLimit / (width * (height + extra))));
         renderer.setPixelRatio(pixelRatio);
         renderer.setSize(width, height + extra, false);
@@ -610,8 +637,10 @@
     }
 
     function paint() {
+      const rotating = turntable && inView && !document.hidden && !reduceMotion.matches;
+      const moving = mobile && (rotating || pointers.size > 0 || walkInputs.size > 0);
       display.draw(stage.clientWidth, stage.clientHeight, theta, phi, zoom, walkPosition,
-        nativeFullscreen || Boolean(fullscreenDialog));
+        nativeFullscreen || Boolean(fullscreenDialog), moving);
     }
 
     function requestDraw() {
@@ -754,8 +783,8 @@
           canvas, alpha: true, antialias: !lowDemand, powerPreference: lowDemand ? "default" : "high-performance",
         });
         errorMessage = status.dataset.renderError;
-        if (mobile) renderer.transmissionResolutionScale = .66;
-        display = prepareScene(model, renderer, eye, lowDemand, turntable);
+        if (mobile) improveMobileTextureSampling(model.object, renderer);
+        display = prepareScene(model, renderer, eye, lowDemand, turntable, mobile);
         if (!turntable) {
           configureViewButtons();
           stage.classList.add("is-interactive");
@@ -827,6 +856,7 @@
         pinch = undefined;
         const remaining = pointers.values().next().value;
         drag = remaining ? anchor(remaining) : undefined;
+        if (mobile && !remaining) requestDraw();
       });
       stage.addEventListener("wheel", event => {
         if (state !== "ready" || (document.activeElement !== canvas && !event.ctrlKey)) return;
