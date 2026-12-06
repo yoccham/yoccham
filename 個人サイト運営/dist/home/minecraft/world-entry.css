@@ -13,6 +13,7 @@
 .world-entry[hidden] { display: none; }
 
 .world-entry {
+  --world-entry-texture: url("assets/world-entry-earth.png?v=66b236f6ad");
   position: fixed;
   inset: 0;
   z-index: 10000;
@@ -21,8 +22,7 @@
   padding: 1.25rem;
   overflow: auto;
   background-color: #785438;
-  background-image: linear-gradient(rgb(0 0 0 / 75%), rgb(0 0 0 / 75%)),
-    url("assets/world-entry-earth.png?v=23eff2e058");
+  background-image: linear-gradient(rgb(0 0 0 / 75%), rgb(0 0 0 / 75%)), var(--world-entry-texture);
   background-repeat: no-repeat, repeat;
   background-size: auto, 80px 80px;
   image-rendering: pixelated;
@@ -30,6 +30,13 @@
   text-align: center;
   font-family: "World Entry Terminal", "World Entry Dot", "Noto Sans JP", system-ui, sans-serif;
   text-shadow: 2px 2px #17100c;
+}
+
+/* Keep the 5px squares already rasterized for high-density touch screens. */
+@media (max-width: 700px), (pointer: coarse) {
+  .world-entry {
+    --world-entry-texture: url("assets/world-entry-earth-sharp.png?v=22c1bf74b4");
+  }
 }
 
 .world-entry-panel {
