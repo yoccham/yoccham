@@ -1,4 +1,10 @@
 @font-face {
+  font-family: "World Entry Terminal";
+  src: url("assets/fonts/vt323-entry.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
   font-family: "World Entry Dot";
   src: url("assets/fonts/dotgothic16-entry.woff2") format("woff2");
   font-display: swap;
@@ -15,14 +21,14 @@
   padding: 1.25rem;
   overflow: auto;
   background-color: #785438;
-  background-image: linear-gradient(#0000004d, #0000004d),
-    url("assets/world-entry-earth.png?v=ce0d1d29d5");
+  background-image: linear-gradient(rgb(0 0 0 / 75%), rgb(0 0 0 / 75%)),
+    url("assets/world-entry-earth.png?v=ddd12630bf");
   background-repeat: no-repeat, repeat;
-  background-size: auto, 96px 96px;
+  background-size: auto, 80px 80px;
   image-rendering: pixelated;
   color: #f3f1e5;
   text-align: center;
-  font-family: "World Pixel", "World Entry Dot", "Noto Sans JP", system-ui, sans-serif;
+  font-family: "World Entry Terminal", "World Entry Dot", "Noto Sans JP", system-ui, sans-serif;
   text-shadow: 2px 2px #17100c;
 }
 
@@ -44,14 +50,14 @@
 
 .world-entry-percent {
   margin: 0 0 -.45rem;
-  font-size: 1rem;
+  font-size: 1.75rem;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 
 .world-entry-label {
   margin: .2rem 0 0;
-  font-size: .625rem;
+  font-size: .875rem;
   color: #d3ddcb;
   letter-spacing: .2em;
 }
