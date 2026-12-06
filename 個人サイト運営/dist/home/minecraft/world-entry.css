@@ -14,8 +14,8 @@
   place-items: center;
   padding: 1.25rem;
   overflow: auto;
-  background: #30231b url("assets/world-entry-earth.png") repeat;
-  background-size: 192px 192px;
+  background: #48331f url("assets/world-entry-earth.png?v=079658f97e") repeat;
+  background-size: 144px 144px;
   image-rendering: pixelated;
   color: #f3f1e5;
   text-align: center;
