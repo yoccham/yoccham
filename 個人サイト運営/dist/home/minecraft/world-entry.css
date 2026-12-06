@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "World Entry Dot";
+  src: url("assets/fonts/dotgothic16-entry.woff2") format("woff2");
+  font-display: swap;
+}
+
 .world-entry[hidden] { display: none; }
 
 .world-entry {
@@ -8,10 +14,13 @@
   place-items: center;
   padding: 1.25rem;
   overflow: auto;
-  background: #191b19;
+  background: #30231b url("assets/world-entry-earth.png") repeat;
+  background-size: 192px 192px;
+  image-rendering: pixelated;
   color: #f3f1e5;
   text-align: center;
-  font-family: "Noto Sans JP", system-ui, sans-serif;
+  font-family: "World Pixel", "World Entry Dot", "Noto Sans JP", system-ui, sans-serif;
+  text-shadow: 2px 2px #17100c;
 }
 
 .world-entry-panel {
@@ -32,16 +41,14 @@
 
 .world-entry-percent {
   margin: 0 0 -.45rem;
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 
 .world-entry-label {
   margin: .2rem 0 0;
-  font-size: .72rem;
-  font-weight: 700;
+  font-size: .625rem;
   color: #a4b9a3;
   letter-spacing: .2em;
 }
@@ -61,7 +68,8 @@
   background: transparent;
   color: #cfddcb;
   font: inherit;
-  font-size: .78rem;
+  font-size: .875rem;
+  text-shadow: inherit;
   text-decoration: underline;
   text-underline-offset: .24em;
   cursor: pointer;

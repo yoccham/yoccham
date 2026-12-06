@@ -17,32 +17,44 @@
   const cell = canvas.width / size;
   const center = (size - 1) / 2;
   const border = 2;
+  const greenRadius = 5;
+  const whiteRadius = 3;
+  const whiteTiles = (whiteRadius * 2 + 1) ** 2;
   const palette = ["#929a95", "#74b468", "#e7ebe3"];
   const tiles = [];
+  let lastTile = 0;
 
   for (let y = border; y < size - border; y++) {
     for (let x = border; x < size - border; x++) {
       const dx = x - center;
       const dy = y - center;
-      const ring = Math.max(Math.abs(dx), Math.abs(dy)) / (center - border);
+      const distance = Math.max(Math.abs(dx), Math.abs(dy));
+      const ring = distance / (center - border);
       const area = Math.sin(dx * .49 + dy * .23) * .7 + Math.cos(dy * .43 - dx * .19) * .3;
       const detail = ((x * 19 + y * 37 + x * y * 11) % 17) / 17;
       // Nearby tiles tend to advance together, while different sides lag or catch up.
       const grayAt = ring * (.26 + .07 * area + .05 * detail);
-      const wave = .12 + ring * .72 + Math.min(1, ring * 3) * (.18 * area + .05 * detail);
-      const whiteAt = Math.max(grayAt + .07, Math.floor(wave * 12) / 12 + .035 * detail);
-      const greenAt = Math.max(grayAt, whiteAt - (.07 + .09 * detail));
-      tiles.push({ x, y, grayAt, greenAt, whiteAt, shade: -1 });
+      const stages = [grayAt];
+      if (distance <= greenRadius) {
+        const greenAt = .12 + (distance / greenRadius) * (.38 + .11 * area) + .045 * detail;
+        stages.push(Math.max(grayAt + .05, greenAt));
+      }
+      if (distance <= whiteRadius) {
+        const wave = .18 + (distance / whiteRadius) * (.60 + .24 * area + .045 * detail);
+        const whiteAt = Math.floor(wave * 12) / 12 + .06 * detail;
+        stages.push(Math.max(stages[1] + .08, whiteAt));
+      }
+      lastTile = Math.max(lastTile, stages.at(-1));
+      tiles.push({ x, y, stages, shade: -1 });
     }
   }
-  const lastTile = Math.max(...tiles.map(tile => tile.whiteAt));
   let completed = 0;
   let displayed = 0;
 
   function draw(progress) {
     for (const tile of tiles) {
-      if (progress < tile.grayAt) continue;
-      const shade = progress >= tile.whiteAt ? 2 : progress >= tile.greenAt ? 1 : 0;
+      let shade = tile.shade;
+      while (shade + 1 < tile.stages.length && progress >= tile.stages[shade + 1]) shade++;
       if (shade === tile.shade) continue;
       tile.shade = shade;
       if (shade === 2) completed++;
@@ -51,7 +63,7 @@
         context.fillRect(tile.x * cell, tile.y * cell, cell, cell);
       }
     }
-    const value = Math.floor(completed * 100 / tiles.length);
+    const value = Math.floor(completed * 100 / whiteTiles);
     if (value !== displayed) {
       displayed = value;
       percent.textContent = `${value}%`;
