@@ -12,14 +12,15 @@
   const navigation = performance.getEntriesByType("navigation")[0];
   if (navigation?.type === "back_forward") return;
 
-  const size = 15;
+  const size = 27;
   const cell = canvas.width / size;
   const center = (size - 1) / 2;
+  const border = 2;
   const palette = ["#929a95", "#74b468", "#e7ebe3"];
   const tiles = [];
 
-  for (let y = 1; y < size - 1; y++) {
-    for (let x = 1; x < size - 1; x++) {
+  for (let y = border; y < size - border; y++) {
+    for (let x = border; x < size - border; x++) {
       const ring = Math.max(Math.abs(x - center), Math.abs(y - center)) / center;
       const offset = ((x * 19 + y * 37 + x * y * 11) % 17) / 17;
       tiles.push({ x, y, delay: ring * (.89 + .09 * offset), shade: -1 });
@@ -35,13 +36,13 @@
       if (shade === tile.shade) continue;
       tile.shade = shade;
       context.fillStyle = palette[shade];
-      context.fillRect(tile.x * cell, tile.y * cell, cell - 1, cell - 1);
+      context.fillRect(tile.x * cell, tile.y * cell, cell, cell);
     }
   }
 
   const start = performance.now();
-  const minimum = reduced ? 0 : 1170;
-  const latest = 2750;
+  const minimum = reduced ? 0 : 5500;
+  const latest = 7000;
   let ready = !hero;
   let frame = 0;
   let deadline = 0;
@@ -65,7 +66,7 @@
   function tick(now) {
     const elapsed = now - start;
     const canEnter = ready && elapsed >= minimum;
-    const progress = reduced ? 1.11 : Math.min(1.11, .045 + elapsed / 950);
+    const progress = reduced ? 1.11 : Math.min(1.11, .045 + elapsed / 5000);
     draw(progress);
     if (canEnter) close();
     else frame = requestAnimationFrame(tick);
