@@ -14,8 +14,8 @@
   place-items: center;
   padding: 1.25rem;
   overflow: auto;
-  background: #48331f url("assets/world-entry-earth.png?v=079658f97e") repeat;
-  background-size: 144px 144px;
+  background: #533b29 url("assets/world-entry-earth.png?v=3c70d2508e") repeat;
+  background-size: 192px 192px;
   image-rendering: pixelated;
   color: #f3f1e5;
   text-align: center;
@@ -49,7 +49,7 @@
 .world-entry-label {
   margin: .2rem 0 0;
   font-size: .625rem;
-  color: #a4b9a3;
+  color: #d3ddcb;
   letter-spacing: .2em;
 }
 
