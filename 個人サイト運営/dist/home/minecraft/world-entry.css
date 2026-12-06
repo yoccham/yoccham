@@ -30,6 +30,14 @@
   image-rendering: pixelated;
 }
 
+.world-entry-percent {
+  margin: 0 0 -.45rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
 .world-entry-label {
   margin: .2rem 0 0;
   font-size: .72rem;

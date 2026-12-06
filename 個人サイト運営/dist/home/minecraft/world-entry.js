@@ -6,6 +6,7 @@
 
   const hero = document.querySelector("#hero .hero-scene");
   const canvas = entry.querySelector("canvas");
+  const percent = entry.querySelector("[data-world-entry-percent]");
   const skip = entry.querySelector("button");
   const context = canvas.getContext("2d");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -21,28 +22,45 @@
 
   for (let y = border; y < size - border; y++) {
     for (let x = border; x < size - border; x++) {
-      const ring = Math.max(Math.abs(x - center), Math.abs(y - center)) / center;
-      const offset = ((x * 19 + y * 37 + x * y * 11) % 17) / 17;
-      tiles.push({ x, y, delay: ring * (.89 + .09 * offset), shade: -1 });
+      const dx = x - center;
+      const dy = y - center;
+      const ring = Math.max(Math.abs(dx), Math.abs(dy)) / (center - border);
+      const area = Math.sin(dx * .49 + dy * .23) * .7 + Math.cos(dy * .43 - dx * .19) * .3;
+      const detail = ((x * 19 + y * 37 + x * y * 11) % 17) / 17;
+      // Nearby tiles tend to advance together, while different sides lag or catch up.
+      const grayAt = ring * (.26 + .07 * area + .05 * detail);
+      const wave = .12 + ring * .72 + Math.min(1, ring * 3) * (.18 * area + .05 * detail);
+      const whiteAt = Math.max(grayAt + .07, Math.floor(wave * 12) / 12 + .035 * detail);
+      const greenAt = Math.max(grayAt, whiteAt - (.07 + .09 * detail));
+      tiles.push({ x, y, grayAt, greenAt, whiteAt, shade: -1 });
     }
   }
+  const lastTile = Math.max(...tiles.map(tile => tile.whiteAt));
+  let completed = 0;
+  let displayed = 0;
 
   function draw(progress) {
-    if (!context) return;
     for (const tile of tiles) {
-      const age = progress - tile.delay;
-      if (age < 0) continue;
-      const shade = age < .30 ? 0 : age < .42 ? 1 : 2;
+      if (progress < tile.grayAt) continue;
+      const shade = progress >= tile.whiteAt ? 2 : progress >= tile.greenAt ? 1 : 0;
       if (shade === tile.shade) continue;
       tile.shade = shade;
-      context.fillStyle = palette[shade];
-      context.fillRect(tile.x * cell, tile.y * cell, cell, cell);
+      if (shade === 2) completed++;
+      if (context) {
+        context.fillStyle = palette[shade];
+        context.fillRect(tile.x * cell, tile.y * cell, cell, cell);
+      }
+    }
+    const value = Math.floor(completed * 100 / tiles.length);
+    if (value !== displayed) {
+      displayed = value;
+      percent.textContent = `${value}%`;
     }
   }
 
   const start = performance.now();
-  const minimum = reduced ? 0 : 5500;
-  const latest = 7000;
+  const duration = 4000;
+  const fillDuration = duration - 220;
   let ready = !hero;
   let frame = 0;
   let deadline = 0;
@@ -65,9 +83,9 @@
 
   function tick(now) {
     const elapsed = now - start;
-    const canEnter = ready && elapsed >= minimum;
-    const progress = reduced ? 1.11 : Math.min(1.11, .045 + elapsed / 5000);
-    draw(progress);
+    const canEnter = reduced ? ready : elapsed >= duration;
+    const progress = reduced ? 1 : Math.min(1, elapsed / fillDuration);
+    draw(progress * lastTile);
     if (canEnter) close();
     else frame = requestAnimationFrame(tick);
   }
@@ -75,8 +93,8 @@
   skip.addEventListener("click", close, { once: true });
   window.addEventListener("keydown", dismissOnEscape);
   entry.hidden = false;
-  deadline = window.setTimeout(close, latest);
-  if (hero) {
+  deadline = window.setTimeout(close, reduced ? 7000 : duration + 500);
+  if (reduced && hero) {
     const markReady = () => { ready = true; };
     if (typeof hero.decode === "function") hero.decode().then(markReady, markReady);
     else if (hero.complete) markReady();
