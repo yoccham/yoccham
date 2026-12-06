@@ -192,6 +192,7 @@
   }
 
   function prepareScene({ three, object }, renderer, eye, lowDemand, turntable, mobile) {
+    const mobileCover = mobile && turntable;
     const roof = object.children.find(part => part.userData.portfolioArea === "roof");
     const ceiling = object.children.find(part => part.userData.portfolioArea === "ceiling");
     const parking = object.children.find(part => part.userData.portfolioArea === "parking");
@@ -357,8 +358,13 @@
         let ratioLimit = lowDemand ? 1.2 : 1.65;
         if (mobile) {
           // A bounded buffer while moving keeps dragging smooth. Inspect details at a higher resolution at rest.
-          pixelLimit = moving ? 550000 : fullscreen ? 1150000 : 825000;
-          ratioLimit = moving ? 1.25 : 1.9;
+          pixelLimit = moving ? 550000 : fullscreen ? 1450000 : 1150000;
+          ratioLimit = moving ? 1.25 : 2.2;
+          // The small cover can afford sharper edges while it rotates.
+          if (mobileCover) {
+            pixelLimit = 900000;
+            ratioLimit = 2.35;
+          }
           renderer.transmissionResolutionScale = moving ? .66 : .82;
         }
         const pixelRatio = Math.min(devicePixelRatio || 1, ratioLimit,
@@ -638,7 +644,7 @@
 
     function paint() {
       const rotating = turntable && inView && !document.hidden && !reduceMotion.matches;
-      const moving = mobile && (rotating || pointers.size > 0 || walkInputs.size > 0);
+      const moving = mobile && !rotating && (pointers.size > 0 || walkInputs.size > 0);
       display.draw(stage.clientWidth, stage.clientHeight, theta, phi, zoom, walkPosition,
         nativeFullscreen || Boolean(fullscreenDialog), moving);
     }
@@ -649,7 +655,7 @@
         frame = 0;
         try {
           if (turntable && inView && !document.hidden && !reduceMotion.matches) {
-            if (!lastRotation || now - lastRotation >= 30) {
+            if (!lastRotation || now - lastRotation >= (mobile ? 40 : 30)) {
               if (lastRotation) theta = (theta + Math.min(now - lastRotation, 100) * 2 * Math.PI / 70000) % (2 * Math.PI);
               lastRotation = now;
               paint();
@@ -780,7 +786,8 @@
           fail(status.dataset.renderError);
         }, { once: true });
         renderer = new model.three.WebGLRenderer({
-          canvas, alpha: true, antialias: !lowDemand, powerPreference: lowDemand ? "default" : "high-performance",
+          canvas, alpha: true, antialias: !lowDemand || (mobile && turntable),
+          powerPreference: lowDemand ? "default" : "high-performance",
         });
         errorMessage = status.dataset.renderError;
         if (mobile) improveMobileTextureSampling(model.object, renderer);
