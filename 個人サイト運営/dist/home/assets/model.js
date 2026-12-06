@@ -5,9 +5,33 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const offscreen = new Set();
   const touchFirst = matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const visibleMobileViewers = new Map();
+  let mobileFrame;
   let activeMobileViewer;
   let mobileLoad;
   const walkDirections = { w: [0, 1], a: [-1, 0], s: [0, -1], d: [1, 0] };
+
+  function queueMobileViewer() {
+    if (mobileFrame || activeMobileViewer || document.hidden) return;
+    mobileFrame = requestAnimationFrame(() => {
+      mobileFrame = undefined;
+      if (activeMobileViewer || document.hidden) return;
+      const center = window.innerHeight / 2;
+      let nearest = null;
+      let distance = Infinity;
+      for (const [element, show] of visibleMobileViewers) {
+        const rect = element.getBoundingClientRect();
+        if (rect.bottom <= 0 || rect.top >= window.innerHeight) continue;
+        const offset = Math.abs((rect.top + rect.bottom) / 2 - center);
+        if (offset >= distance) continue;
+        distance = offset;
+        nearest = show;
+      }
+      nearest?.();
+    });
+  }
+
+  if (touchFirst) document.addEventListener("visibilitychange", queueMobileViewer);
 
   function inWalkRect(x, z, [left, near, right, far]) {
     return left <= x && x <= right && near <= z && z <= far;
@@ -418,7 +442,7 @@
     const retry = exhibit.querySelector("[data-model-retry]");
     const retryLabel = retry.textContent;
     const mobile = touchFirst && Boolean(exhibit.dataset.mobileSrc);
-    const onDemand = mobile && !turntable;
+    const onDemand = mobile && !turntable && !("IntersectionObserver" in window);
     const loadingText = loader.querySelector("[data-model-loading-text]");
     const viewButtons = exhibit.querySelector("[data-model-views]");
     const walkControls = exhibit.querySelector("[data-model-walk]");
@@ -587,7 +611,10 @@
     }
 
     function release() {
-      if (activeMobileViewer === suspend) activeMobileViewer = undefined;
+      if (activeMobileViewer === suspend) {
+        activeMobileViewer = undefined;
+        queueMobileViewer();
+      }
       clearLoadingTimers();
       attempt?.abort();
       attempt = undefined;
@@ -634,6 +661,7 @@
     }
 
     function fail(message, error) {
+      visibleMobileViewers.delete(exhibit);
       state = "failed";
       release();
       if (!poster) frameElement.hidden = true;
@@ -958,17 +986,23 @@
     if ("IntersectionObserver" in window) {
       const autoObserver = new IntersectionObserver(entries => {
         inView = entries[entries.length - 1].isIntersecting;
-        if (inView) {
+        if (mobile) {
+          if (!inView) {
+            visibleMobileViewers.delete(exhibit);
+            suspend();
+          } else if (state !== "failed") {
+            visibleMobileViewers.set(exhibit, openModel);
+          }
+          queueMobileViewer();
+        } else if (inView) {
           offscreen.delete(suspend);
-          if (!onDemand && (!mobile || !activeMobileViewer)) openModel();
-        } else if (mobile) {
-          suspend();
+          openModel();
         } else {
           offscreen.add(suspend);
           stopWalking();
         }
         if (turntable) requestDraw();
-      }, { rootMargin: turntable ? "0px" : "160px 0px" });
+      }, { rootMargin: mobile || turntable ? "0px" : "160px 0px" });
       autoObserver.observe(exhibit);
     } else {
       inView = true;

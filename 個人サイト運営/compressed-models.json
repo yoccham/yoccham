@@ -42,5 +42,24 @@
   "home/assets/media/kohaku-bakeshop/model-mobile-v1.glb": [
     ".gz.part1",
     ".gz.part2"
+  ],
+  "home/assets/media/courtyard-house/model-v2.glb": [
+    ".gz.part1",
+    ".gz.part2",
+    ".gz.part3",
+    ".gz.part4"
+  ],
+  "home/assets/media/courtyard-house/model-mobile-v2.glb": [
+    ".gz.part1",
+    ".gz.part2"
+  ],
+  "home/assets/media/kohaku-bakeshop/model-v2.glb": [
+    ".gz.part1",
+    ".gz.part2",
+    ".gz.part3"
+  ],
+  "home/assets/media/kohaku-bakeshop/model-mobile-v2.glb": [
+    ".gz.part1",
+    ".gz.part2"
   ]
 }
