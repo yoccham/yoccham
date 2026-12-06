@@ -209,6 +209,10 @@
     const parkingBounds = parking ? new three.Box3().setFromObject(parking) : null;
     const buildingSphere = bounds.getBoundingSphere(new three.Sphere());
     const parkingSphere = parkingBounds?.getBoundingSphere(new three.Sphere());
+    const interiorBounds = eye?.cutawayBounds
+      ? new three.Box3(...eye.cutawayBounds.map(point => new three.Vector3(...point)))
+      : null;
+    const interiorSphere = interiorBounds?.getBoundingSphere(new three.Sphere());
     let { center, radius } = buildingSphere;
     if (!Number.isFinite(radius) || radius <= 0) throw new Error("Model has no visible geometry");
 
@@ -276,7 +280,7 @@
       if (fixtures) fixtures.visible = !lowDemand && (standing || cutaway);
       for (const part of building) part.visible = !parked && !(part === roof && cutaway);
       const activeBounds = parked ? parkingBounds : bounds;
-      ({ center, radius } = parked ? parkingSphere : buildingSphere);
+      ({ center, radius } = parked ? parkingSphere : cutaway && interiorSphere ? interiorSphere : buildingSphere);
       const interiorLight = standing || cutaway || windowLitRoom;
       if (indoorLights) indoorLights.visible = interiorLight;
       key.intensity = windowLitRoom ? 2.18 : interiorLight ? 1.68 : parked ? 2.75 : 2.5;
@@ -286,7 +290,7 @@
       fill.intensity = windowLitRoom ? .12 : interiorLight ? .18 : .31;
       scene.environmentIntensity = parked ? 1.28 : interiorLight ? .48 : .77;
       scene.environmentRotation.y = parked ? -.35 : .2;
-      renderer.toneMappingExposure = standing ? 1.02 : .94;
+      renderer.toneMappingExposure = interiorBounds ? (standing ? .79 : .86) : standing ? 1.02 : .94;
       if (!turntable && interiorLight && eye) {
         // Direct daylight follows the front glazing in the café and the side window in the room.
         key.target.position.copy(center);
@@ -707,7 +711,7 @@
       const orbits = {
         building: initialOrbit,
         overview: initialOrbit,
-        interior: [32 * rad, 28 * rad, 1.22],
+        interior: [32 * rad, 28 * rad, eye?.cutawayBounds ? 1.05 : 1.22],
         parking: [14 * rad, 51 * rad, 1.24],
       };
       if (eye) {
