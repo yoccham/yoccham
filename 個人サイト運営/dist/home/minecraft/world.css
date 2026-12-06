@@ -66,6 +66,17 @@
 .world-prop--peek.world-reacting img {
   transform: translateX(95%) rotate(10deg);
 }
+/* Keep the home hero's sprite inside the scene and clear of the XP rail. */
+#hero .world-prop--peek {
+  right: max(clamp(2rem, 3.3vw, 3rem), calc(env(safe-area-inset-right) + 2rem));
+  overflow: visible;
+}
+#hero .world-prop--peek img {
+  transform: rotate(-10deg);
+}
+#hero .world-prop--peek.world-reacting img {
+  transform: translateX(5px) rotate(-3deg);
+}
 [data-world-mob="flee"].world-reacting img {
   animation: world-scamper .58s steps(9, end) both;
 }
