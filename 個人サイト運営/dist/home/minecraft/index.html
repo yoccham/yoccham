@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="field-images.css">
   <script defer src="world.js"></script>
   <link rel="stylesheet" href="world-entry.css?v=2f760c6776">
-  <script defer src="world-entry.js?v=b257eb1847"></script>
+  <link rel="preload" as="script" href="world-entry.js?v=6aa1b97159">
   <link rel="canonical" href="https://yoccham.com/home/minecraft/">
   <link rel="stylesheet" href="/home/assets/credits.css">
 </head>
@@ -33,6 +33,8 @@
       <button class="world-entry-skip" type="button">スキップ</button>
     </div>
   </section>
+  <!-- Start the overlay before the browser parses the page behind it. -->
+  <script src="world-entry.js?v=6aa1b97159"></script>
 
   <!-- ナビゲーションバー (グラスモーフィズム) -->
   <header id="main-header">

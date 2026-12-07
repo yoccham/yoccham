@@ -4,7 +4,6 @@
   const entry = document.querySelector("[data-world-entry]");
   if (!entry || location.hash || document.visibilityState === "hidden") return;
 
-  const hero = document.querySelector("#hero .hero-scene");
   const canvas = entry.querySelector("canvas");
   const percent = entry.querySelector("[data-world-entry-percent]");
   const skip = entry.querySelector("button");
@@ -73,7 +72,7 @@
   const start = performance.now();
   const duration = 4000;
   const fillDuration = duration - 220;
-  let ready = !hero;
+  let ready = !reduced;
   let frame = 0;
   let deadline = 0;
   let finished = false;
@@ -106,14 +105,22 @@
   window.addEventListener("keydown", dismissOnEscape);
   entry.hidden = false;
   deadline = window.setTimeout(close, reduced ? 7000 : duration + 500);
-  if (reduced && hero) {
+  function waitForHero(now) {
+    const hero = document.querySelector("#hero .hero-scene");
+    if (!hero && document.readyState === "loading") {
+      frame = requestAnimationFrame(waitForHero);
+      return;
+    }
     const markReady = () => { ready = true; };
-    if (typeof hero.decode === "function") hero.decode().then(markReady, markReady);
+    if (!hero) markReady();
+    else if (typeof hero.decode === "function") hero.decode().then(markReady, markReady);
     else if (hero.complete) markReady();
     else {
       hero.addEventListener("load", markReady, { once: true });
       hero.addEventListener("error", markReady, { once: true });
     }
+    tick(now);
   }
-  frame = requestAnimationFrame(tick);
+
+  frame = requestAnimationFrame(reduced ? waitForHero : tick);
 })();
