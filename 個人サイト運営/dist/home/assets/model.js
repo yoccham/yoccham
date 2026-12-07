@@ -37,8 +37,8 @@
     return left <= x && x <= right && near <= z && z <= far;
   }
 
-  async function fetchModel(url, signal) {
-    const response = await fetch(url, { signal });
+  async function fetchModel(url, signal, cache = "default") {
+    const response = await fetch(url, { signal, cache });
     if (!response.ok) throw new Error(`Model request failed (${response.status})`);
     return response;
   }
@@ -66,7 +66,16 @@
         if (signal.aborted) throw error;
       }
     }
-    return (await fetchModel(src, signal)).arrayBuffer();
+    try {
+      const buffer = await (await fetchModel(src, signal)).arrayBuffer();
+      if (isGlb(buffer)) return buffer;
+    } catch (error) {
+      if (signal.aborted) throw error;
+    }
+    // A partially cached response can contain the GLB header without its complete binary chunk.
+    const buffer = await (await fetchModel(src, signal, "reload")).arrayBuffer();
+    if (!isGlb(buffer)) throw new Error("Incomplete GLB response");
+    return buffer;
   }
 
   async function loadModel(exhibit, signal, mobile) {
