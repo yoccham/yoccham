@@ -88,11 +88,11 @@
     const count = exhibit.querySelector("[data-slide-count]");
     const status = exhibit.querySelector("[data-slide-status]");
     const auto = exhibit.querySelector("[data-auto]");
+    const gallery = exhibit.hasAttribute("data-gallery-photos");
     const interval = Number(exhibit.dataset.interval);
-    const autoDelay = Number.isFinite(interval) && interval >= 1000 ? interval : 6500;
+    const autoDelay = Number.isFinite(interval) && interval >= 1000 ? interval : (gallery ? 4000 : 6500);
     const book = exhibit.hasAttribute("data-book") ? prepareBook(exhibit) : null;
     const pairedBook = exhibit.hasAttribute("data-book-pairs");
-    const gallery = exhibit.hasAttribute("data-gallery-photos");
     const observer = gallery ? photoObserver : bookObserver;
     const observed = gallery ? aperture : exhibit;
     const picks = exhibit.querySelector("[data-photo-picks]");
