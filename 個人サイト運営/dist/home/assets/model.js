@@ -448,6 +448,9 @@
     const walkControls = exhibit.querySelector("[data-model-walk]");
     const eye = exhibit.dataset.eye ? JSON.parse(exhibit.dataset.eye) : null;
     const walkArea = eye?.walk;
+    const walkGrid = walkArea?.grid;
+    // Each row stores the start and exclusive end of its open spans as pairs of hex bytes.
+    const walkRows = walkGrid?.rows.map(row => (row.match(/../g) || []).map(value => parseInt(value, 16)));
     const walkInputs = new Map();
     let walkPosition = eye?.position.slice();
     let lastStep;
@@ -560,6 +563,16 @@
     }
 
     function walkable(x, z) {
+      if (walkGrid) {
+        const [originX, originZ] = walkGrid.origin;
+        const column = Math.floor((x - originX) / walkGrid.cell);
+        const row = walkRows[Math.floor((z - originZ) / walkGrid.cell)];
+        if (!row) return false;
+        for (let i = 0; i < row.length; i += 2) {
+          if (row[i] <= column && column < row[i + 1]) return true;
+        }
+        return false;
+      }
       return inWalkRect(x, z, walkArea.bounds) &&
         !(walkArea.obstacles || []).some(rect => inWalkRect(x, z, rect));
     }
@@ -570,10 +583,16 @@
       const distance = (walkArea.speed ?? 1.2) * elapsed / length;
       const sin = Math.sin(theta);
       const cos = Math.cos(theta);
-      const x = walkPosition[0] + (sin * forward - cos * strafe) * distance;
-      const z = walkPosition[2] + (cos * forward + sin * strafe) * distance;
-      if (walkable(x, walkPosition[2])) walkPosition[0] = x;
-      if (walkable(walkPosition[0], z)) walkPosition[2] = z;
+      const steps = walkGrid ? Math.max(1, Math.ceil(distance * length / (walkGrid.cell / 2))) : 1;
+      const dx = (sin * forward - cos * strafe) * distance / steps;
+      const dz = (cos * forward + sin * strafe) * distance / steps;
+      // Check both axes in short steps so the camera can slide along a wall without crossing it.
+      for (let i = 0; i < steps; i++) {
+        const x = walkPosition[0] + dx;
+        if (walkable(x, walkPosition[2])) walkPosition[0] = x;
+        const z = walkPosition[2] + dz;
+        if (walkable(walkPosition[0], z)) walkPosition[2] = z;
+      }
     }
 
     function startWalking(input, key) {
