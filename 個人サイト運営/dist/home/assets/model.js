@@ -229,11 +229,12 @@
     const roof = object.children.find(part => part.userData.portfolioArea === "roof");
     const ceiling = object.children.find(part => part.userData.portfolioArea === "ceiling");
     const parking = object.children.find(part => part.userData.portfolioArea === "parking");
+    const walkContext = object.children.find(part => part.userData.portfolioArea === "walkContext");
     const fixtures = object.children.find(part => part.userData.portfolioArea === "lighting");
     const indoorLights = object.children.find(part => part.userData.portfolioArea === "indoorLights");
     const windowLitRoom = Boolean(ceiling && eye);
     const building = object.children.filter(part => part !== parking && part !== ceiling &&
-      part !== fixtures && part !== indoorLights);
+      part !== fixtures && part !== indoorLights && part !== walkContext);
     if (lowDemand) indoorLights?.traverse(part => {
       if (part.userData.portfolioLightAccent) part.visible = false;
     });
@@ -309,6 +310,7 @@
       const parked = view === "parking";
       const cutaway = view === "interior";
       if (parking) parking.visible = parked;
+      if (walkContext) walkContext.visible = standing;
       if (ceiling) ceiling.visible = standing;
       if (fixtures) fixtures.visible = !lowDemand && (standing || cutaway);
       for (const part of building) part.visible = !parked && !(part === roof && cutaway);
@@ -323,7 +325,10 @@
       fill.intensity = windowLitRoom ? .12 : interiorLight ? .18 : .31;
       scene.environmentIntensity = parked ? 1.28 : interiorLight ? .48 : .77;
       scene.environmentRotation.y = parked ? -.35 : .2;
-      renderer.toneMappingExposure = interiorBounds ? (standing ? .79 : .86) : standing ? 1.02 : .94;
+      renderer.toneMappingExposure = interiorBounds
+        ? (standing ? (walkContext ? .73 : .79) : .86)
+        : standing ? 1.02 : .94;
+      scene.background = standing && walkContext ? new three.Color(0xe5eaeb) : null;
       if (!turntable && interiorLight && eye) {
         // Direct daylight follows the front glazing in the café and the side window in the room.
         key.target.position.copy(center);
