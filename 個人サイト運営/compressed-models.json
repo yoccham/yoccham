@@ -128,5 +128,17 @@
     ".gz.part1",
     ".gz.part2",
     ".gz.part3"
+  ],
+  "home/assets/media/courtyard-house/model-v8.glb": [
+    ".gz.part1",
+    ".gz.part2",
+    ".gz.part3",
+    ".gz.part4",
+    ".gz.part5"
+  ],
+  "home/assets/media/courtyard-house/model-mobile-v8.glb": [
+    ".gz.part1",
+    ".gz.part2",
+    ".gz.part3"
   ]
 }
