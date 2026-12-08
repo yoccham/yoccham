@@ -158,5 +158,14 @@
   "home/assets/media/kohaku-bakeshop/model-mobile-v6.glb": [
     ".gz.part1",
     ".gz.part2"
+  ],
+  "home/assets/media/kohaku-bakeshop/model-v7.glb": [
+    ".gz.part1",
+    ".gz.part2",
+    ".gz.part3"
+  ],
+  "home/assets/media/kohaku-bakeshop/model-mobile-v7.glb": [
+    ".gz.part1",
+    ".gz.part2"
   ]
 }
