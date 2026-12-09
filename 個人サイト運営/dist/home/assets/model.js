@@ -132,21 +132,39 @@
       const diffuseMap = material.userData.portfolioDiffuseMap;
       const source = await parser.getDependency("texture", diffuseMap ?? material.userData.portfolioLightMap);
       const texture = source.clone();
-      texture.channel = material.aoMap?.channel ?? 0;
+      texture.channel = material.userData.portfolioDiffuseChannel ?? material.aoMap?.channel ?? 0;
       material.lightMap = texture;
-      material.lightMapIntensity = diffuseMap === undefined ? 2.6 : 2.1;
-      if (diffuseMap !== undefined) material.onBeforeCompile = applyBakedDiffuse;
+      const walkOnly = material.userData.portfolioDiffuseWalkOnly === true;
+      material.lightMapIntensity = material.userData.portfolioDiffuseStrength ?? (diffuseMap === undefined ? 2.6 : 2.1);
+      if (diffuseMap !== undefined) {
+        material.userData.diffuseWeight = { value: walkOnly ? 0 : 1 };
+        material.onBeforeCompile = applyBakedDiffuse;
+      }
     }));
   }
 
   function applyBakedDiffuse(shader) {
     // These receivers already include the sun, window sky, room bounce and fixture light.
     // Preserve real-time specular reflections, normal maps and the original surface color.
-    shader.fragmentShader = shader.fragmentShader.replace(
+    shader.uniforms.portfolioDiffuseWeight = this.userData.diffuseWeight;
+    shader.uniforms.portfolioFloorDiffuse = { value: this.userData.portfolioDiffuseWalkOnly === true ? 1 : 0 };
+    shader.fragmentShader = "uniform float portfolioDiffuseWeight;\nuniform float portfolioFloorDiffuse;\n" +
+      shader.fragmentShader.replace("#include <lights_fragment_maps>", `
+        #ifdef USE_LIGHTMAP
+          #undef USE_LIGHTMAP
+          #include <lights_fragment_maps>
+          #define USE_LIGHTMAP
+        #else
+          #include <lights_fragment_maps>
+        #endif
+      `).replace(
       "vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;",
       `#ifdef USE_LIGHTMAP
-        totalDiffuse = texture2D(lightMap, vLightMapUv).rgb * lightMapIntensity
+        float upward = smoothstep(0.35, 0.84, inverseTransformDirection(normal, viewMatrix).y);
+        float bakedWeight = portfolioDiffuseWeight * mix(1.0, upward, portfolioFloorDiffuse);
+        vec3 bakedDiffuse = texture2D(lightMap, vLightMapUv).rgb * lightMapIntensity
           * diffuseColor.rgb * (1.0 - metalnessFactor);
+        totalDiffuse = mix(totalDiffuse, bakedDiffuse, bakedWeight);
       #endif
       vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;`);
   }
@@ -232,9 +250,11 @@
     const walkContext = object.children.find(part => part.userData.portfolioArea === "walkContext");
     const fixtures = object.children.find(part => part.userData.portfolioArea === "lighting");
     const indoorLights = object.children.find(part => part.userData.portfolioArea === "indoorLights");
+    const windowLights = object.children.find(part => part.userData.portfolioArea === "daylightWindows");
     const windowLitRoom = Boolean(ceiling && eye);
+    const daylight = eye?.daylight;
     const building = object.children.filter(part => part !== parking && part !== ceiling &&
-      part !== fixtures && part !== indoorLights && part !== walkContext);
+      part !== fixtures && part !== indoorLights && part !== windowLights && part !== walkContext);
     if (lowDemand) indoorLights?.traverse(part => {
       if (part.userData.portfolioLightAccent) part.visible = false;
     });
@@ -264,6 +284,7 @@
 
     const fill = new three.DirectionalLight(0xe6efff, .32);
     scene.add(fill, fill.target);
+    const floorWeights = new Set();
 
     const ground = new three.Mesh(new three.PlaneGeometry(1, 1), new three.ShadowMaterial({ opacity: .16 }));
     ground.rotation.x = -Math.PI / 2;
@@ -271,6 +292,11 @@
     object.traverse(node => {
       if (!node.isMesh) return;
       const materials = Array.isArray(node.material) ? node.material : [node.material];
+      for (const material of materials) {
+        if (material?.userData.portfolioDiffuseWalkOnly && material.userData.diffuseWeight) {
+          floorWeights.add(material.userData.diffuseWeight);
+        }
+      }
       node.castShadow = materials.some(material => material && !(material.transmission > .3 ||
         material.transparent));
       node.receiveShadow = node.castShadow;
@@ -283,6 +309,20 @@
     renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.needsUpdate = true;
     const lightRoom = new three.RoomEnvironment();
+    const reflectionMaterial = lightRoom.children.find(part => part.material?.emissiveIntensity > 1)?.material;
+    if (daylight && reflectionMaterial) {
+      // A broad opening produces a readable highlight on brushed metal and glazing.
+      const windowMaterial = reflectionMaterial.clone();
+      windowMaterial.emissive.set(0xe4edff);
+      windowMaterial.emissiveIntensity = 4;
+      const lightCard = new three.Mesh(
+        new three.PlaneGeometry(daylight.reflectionWidth, 2.1),
+        windowMaterial,
+      );
+      lightCard.position.set(daylight.sun[0] * 3, 4.75, daylight.sun[2] * 3.5);
+      lightCard.lookAt(0, 1, 0);
+      lightRoom.add(lightCard);
+    }
     const filter = new three.PMREMGenerator(renderer);
     let reflections;
     try {
@@ -317,6 +357,9 @@
       const activeBounds = parked ? parkingBounds : bounds;
       ({ center, radius } = parked ? parkingSphere : cutaway && interiorSphere ? interiorSphere : buildingSphere);
       const interiorLight = standing || cutaway || windowLitRoom;
+      const directedDaylight = standing && daylight;
+      if (windowLights) windowLights.visible = Boolean(directedDaylight);
+      for (const weight of floorWeights) weight.value = directedDaylight ? .75 : 0;
       if (indoorLights) indoorLights.visible = interiorLight;
       key.intensity = windowLitRoom ? 2.18 : interiorLight ? 1.68 : parked ? 2.75 : 2.5;
       key.shadow.intensity = interiorLight ? .86 : .84;
@@ -328,12 +371,21 @@
       renderer.toneMappingExposure = interiorBounds
         ? (standing ? (walkContext ? .73 : .79) : .86)
         : standing ? 1.02 : .94;
+      if (directedDaylight) {
+        key.intensity = daylight.intensity;
+        key.shadow.intensity = .91;
+        sky.intensity = daylight.ambient;
+        fill.intensity = .07;
+        scene.environmentIntensity = .56;
+        renderer.toneMappingExposure = daylight.exposure;
+      }
       scene.background = standing && walkContext ? new three.Color(0xe5eaeb) : null;
       if (!turntable && interiorLight && eye) {
         // Direct daylight follows the front glazing in the café and the side window in the room.
         key.target.position.copy(center);
-        key.position.set(roof ? .542 : .779, roof ? .643 : .539, roof ? .542 : .32)
-          .setLength(radius * 3).add(center);
+        const sunlight = directedDaylight ? daylight.sun
+          : roof ? [.542, .643, .542] : [.779, .539, .32];
+        key.position.fromArray(sunlight).setLength(radius * 3).add(center);
         fill.target.position.copy(center);
         fill.position.fromArray(eye.light).addScaledVector(
           new three.Vector3(roof ? 1 : -.8, .24, -1), radius);
