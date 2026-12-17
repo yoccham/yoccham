@@ -285,6 +285,61 @@
     const fill = new three.DirectionalLight(0xe6efff, .32);
     scene.add(fill, fill.target);
     const floorWeights = new Set();
+    const windowSpot = windowLights?.children.find(light => light.isSpotLight);
+    const wetRoomLights = (windowSpot ? eye?.wetRooms ?? [] : []).map(room => {
+      const lamp = windowSpot.clone();
+      lamp.color.setHex(room.color);
+      lamp.intensity = room.intensity;
+      lamp.distance = 4.4;
+      lamp.angle = .83;
+      lamp.penumbra = .62;
+      lamp.decay = 2;
+      lamp.position.fromArray(room.position);
+      lamp.target.position.fromArray(room.target);
+      lamp.castShadow = true;
+      const shadowResolution = lowDemand ? 512 : 768;
+      lamp.shadow.mapSize.set(shadowResolution, shadowResolution);
+      lamp.shadow.normalBias = .0015;
+      lamp.shadow.bias = -.00018;
+      lamp.shadow.radius = lowDemand ? 2 : 3;
+      lamp.visible = false;
+      scene.add(lamp, lamp.target);
+      return { ...room, lamp };
+    });
+    let wetRoom = null;
+    let roomLightBaseline;
+
+    function lightWetRoom(position) {
+      if (!wetRoomLights.length) return;
+      let nearest = null;
+      let distance = .34;
+      if (position) {
+        for (const room of wetRoomLights) {
+          const [left, front, right, back] = room.bounds;
+          const [x, , z] = position;
+          const gap = Math.hypot(Math.max(left - x, x - right, 0),
+                                Math.max(front - z, z - back, 0));
+          if (gap < distance) {
+            nearest = room;
+            distance = gap;
+          }
+        }
+      }
+
+      if (wetRoom !== nearest) {
+        if (wetRoom) wetRoom.lamp.visible = false;
+        if (nearest) nearest.lamp.visible = true;
+        wetRoom = nearest;
+        renderer.shadowMap.needsUpdate = true;
+      }
+      const strength = nearest ? 1 - distance / .34 : 0;
+      if (nearest) nearest.lamp.intensity = nearest.intensity * strength;
+      key.intensity = roomLightBaseline.key * (1 - .33 * strength);
+      sky.intensity = roomLightBaseline.sky * (1 - .23 * strength);
+      fill.intensity = roomLightBaseline.fill * (1 - .18 * strength);
+      scene.environmentIntensity = roomLightBaseline.environment * (1 - .16 * strength);
+      for (const weight of floorWeights) weight.value = roomLightBaseline.floor * (1 - .26 * strength);
+    }
 
     const ground = new three.Mesh(new three.PlaneGeometry(1, 1), new three.ShadowMaterial({ opacity: .16 }));
     ground.rotation.x = -Math.PI / 2;
@@ -379,6 +434,14 @@
         scene.environmentIntensity = .56;
         renderer.toneMappingExposure = daylight.exposure;
       }
+      roomLightBaseline = {
+        key: key.intensity,
+        sky: sky.intensity,
+        fill: fill.intensity,
+        environment: scene.environmentIntensity,
+        floor: directedDaylight ? .75 : 0,
+      };
+      lightWetRoom(null);
       scene.background = standing && walkContext ? new three.Color(0xe5eaeb) : null;
       if (!turntable && interiorLight && eye) {
         // Direct daylight follows the front glazing in the café and the side window in the room.
@@ -479,6 +542,7 @@
         camera.position.setFromSphericalCoords(distance / zoom, phi, theta).add(center);
         camera.lookAt(center);
       }
+      lightWetRoom(standing ? walkPosition : null);
       renderer.render(scene, camera);
     }
 
@@ -486,6 +550,7 @@
       cover?.style.removeProperty("--cover-shadow-space");
       reflections?.dispose();
       key.shadow.dispose();
+      for (const room of wetRoomLights) room.lamp.shadow.dispose();
       ground.geometry.dispose();
       ground.material.dispose();
     }
