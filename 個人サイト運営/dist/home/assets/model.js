@@ -299,8 +299,8 @@
       lamp.castShadow = true;
       const shadowResolution = lowDemand ? 512 : 768;
       lamp.shadow.mapSize.set(shadowResolution, shadowResolution);
-      lamp.shadow.normalBias = .0015;
-      lamp.shadow.bias = -.00018;
+      lamp.shadow.normalBias = lowDemand ? .016 : .012;
+      lamp.shadow.bias = -.00055;
       lamp.shadow.radius = lowDemand ? 2 : 3;
       lamp.visible = false;
       scene.add(lamp, lamp.target);
