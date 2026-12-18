@@ -281,5 +281,19 @@
     ".gz.part2",
     ".gz.part3",
     ".gz.part4"
+  ],
+  "home/assets/media/courtyard-house/model-v15.glb": [
+    ".gz.part1",
+    ".gz.part2",
+    ".gz.part3",
+    ".gz.part4",
+    ".gz.part5",
+    ".gz.part6"
+  ],
+  "home/assets/media/courtyard-house/model-mobile-v15.glb": [
+    ".gz.part1",
+    ".gz.part2",
+    ".gz.part3",
+    ".gz.part4"
   ]
 }
