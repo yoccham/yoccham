@@ -207,6 +207,7 @@
     const textures = new Set();
     const images = new Set();
     object?.traverse(node => {
+      if (node.isInstancedMesh) node.dispose();
       if (node.geometry) geometries.add(node.geometry);
       const assigned = Array.isArray(node.material) ? node.material : [node.material];
       for (const material of assigned) if (material) materials.add(material);
@@ -273,7 +274,29 @@
     `);
   }
 
-  function campusFacade(shader) {
+  function campusLeaves(shader) {
+    // The vertex normals describe the canopy, so both sides of a leaf share its lighting.
+    shader.fragmentShader = shader.fragmentShader.replace("#include <normal_fragment_begin>", `
+      #include <normal_fragment_begin>
+      if (!gl_FrontFacing) normal = -normal;
+    `);
+  }
+
+  function campusSurfaces(shader) {
+    // World coordinates keep the surface detail continuous across the tiled terrain meshes.
+    shader.fragmentShader = `
+      float campusHash(vec2 p) {
+        vec3 h = fract(p.xyx * vec3(.1031,.1030,.0973));
+        h += dot(h, h.yzx + 33.33);
+        return fract((h.x + h.y) * h.z) - .5;
+      }
+      float campusNoise(vec2 p) {
+        vec2 cell = floor(p), f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(campusHash(cell), campusHash(cell + vec2(1,0)), f.x),
+                   mix(campusHash(cell + vec2(0,1)), campusHash(cell + vec2(1,1)), f.x), f.y);
+      }
+    ` + shader.fragmentShader;
     // Use metre-scale joints and fine aggregate on upright surfaces, fading below a pixel.
     shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `
       #include <color_fragment>
@@ -282,14 +305,36 @@
       vec3 face = normalize(cross(dx, dy));
       vec2 wall = vec2(abs(face.x) > abs(face.z) ? site.z : site.x, site.y);
       float footprint = max(length(dx), length(dy));
+      // Blend grass and aggregate at three scales. Fade subpixel patterns while zooming out.
+      vec3 base = diffuseColor.rgb;
+      bool grass = base.g > base.r * 1.13 && base.g > base.b * 1.48;
+      bool paving = abs(base.r - base.g) < .12 || (base.r > .24 && base.g < .12);
+      if (abs(face.y) > .78 && footprint < 2.4 && (grass || paving)) {
+        vec2 p = site.xz;
+        float mottle = campusNoise(p * .48);
+        float grit = campusNoise(p * 5.6) * (1.0 - smoothstep(.09,.32,footprint));
+        float fleck = campusNoise(p * 26.) * (1.0 - smoothstep(.024,.087,footprint));
+        float amount = 1.0 - smoothstep(.36,2.4,footprint);
+        if (grass) {
+          diffuseColor.rgb *= 1.0 + amount * (vec3(.43,.32,.10) * mottle + .36 * grit + .69 * fleck);
+        } else {
+          float variation = .084 * mottle + .177 * grit + .39 * fleck;
+          if (footprint < .16 && (abs(base.r - .38) < .003 && abs(base.g - .374) < .003 ||
+              abs(base.r - .325) < .003 && abs(base.g - .088) < .003)) {
+            vec2 tile = p / (base.g < .12 ? vec2(.32,.16) : vec2(.6));
+            if (base.g < .12) tile.x += .5 * mod(floor(tile.y), 2.);
+            vec2 gap = abs(fract(tile + .5) - .5);
+            variation += (.085 * campusHash(floor(tile)) - .24 * (1. - smoothstep(.0, .026 + footprint, min(gap.x, gap.y)))) * (1. - smoothstep(.04,.15,footprint));
+          }
+          diffuseColor.rgb *= 1.0 + amount * variation;
+        }
+      }
       float weight = (1.0 - smoothstep(.06, .34, abs(face.y))) * (1.0 - smoothstep(.14, .38, footprint));
       if (weight > .0) {
         vec2 cell = vec2(.60, .30);
         vec2 seams = abs(fract(wall / cell + .5) - .5) * cell;
         float joint = 1.0 - smoothstep(.0, .008 + footprint, min(seams.x, seams.y));
-        vec3 seed = fract(floor(wall.xyx * 65.0) * vec3(.1031,.1030,.0973));
-        seed += dot(seed, seed.yzx + 33.33);
-        float grain = fract((seed.x + seed.y) * seed.z) - .5;
+        float grain = campusHash(floor(wall * 65.0));
         float finish = .20 * grain * (1.0 - smoothstep(.01,.05,footprint));
         diffuseColor.rgb *= 1.0 + weight * (finish - .35 * joint * .016 / (.016 + footprint));
       }
@@ -453,14 +498,17 @@
       if (!node.isMesh) return;
       const materials = Array.isArray(node.material) ? node.material : [node.material];
       for (const material of materials) {
+        if (campus && material?.name === "CampusLeaves") {
+          material.onBeforeCompile = campusLeaves;
+        }
         // Flat-shaded campus meshes omit normals. Use up for the shadow bias only.
         if (campus && material && !node.geometry.attributes.normal) {
           material.defaultAttributeValues = { normal: [0, 1, 0] };
           if (material.name === "CampusGlass") {
             material.onBeforeCompile = campusGlass;
             material.forceSinglePass = true;
-          } else if (material.name === "Buildings" || material.name === "CampusPaving") {
-            material.onBeforeCompile = campusFacade;
+          } else if (material.name === "Buildings" || material.name === "CampusPaving" || material.name === "Terrain") {
+            material.onBeforeCompile = campusSurfaces;
           }
         }
         if (material?.userData.portfolioDiffuseWalkOnly && material.userData.diffuseWeight) {
