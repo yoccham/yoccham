@@ -708,13 +708,6 @@
         renderer.setPixelRatio(pixelRatio);
         renderer.setSize(width, height + extra, false);
       }
-      const lensZoom = flight ? flight.lens * zoom : standing ? zoom : 1;
-      const near = flight ? .5 : standing ? .045 : radius * .025;
-      if (camera.zoom !== lensZoom || camera.near !== near) {
-        camera.near = near;
-        camera.zoom = lensZoom;
-        camera.updateProjectionMatrix();
-      }
       if (campus) renderer.domElement.classList.toggle("is-low", Boolean(flight && flight.height < 100));
       if (flight) {
         // Blend out the orbit radius above the roofs. Below them the camera turns in place.
@@ -733,6 +726,20 @@
         const target = campusTarget ?? center;
         camera.position.setFromSphericalCoords(distance / zoom, phi, theta).add(target);
         camera.lookAt(target);
+      }
+      const lensZoom = flight ? flight.lens * zoom : standing ? zoom : 1;
+      let near = standing ? .045 : radius * .025;
+      if (campus) {
+        // Preserve depth precision between closely spaced ground layers at altitude.
+        // Keep even the bottom edge of the near plane above the tallest geometry.
+        const clearanceAboveCampus = camera.position.y - bounds.max.y;
+        const halfSlope = Math.tan(camera.fov * rad / 2) / lensZoom;
+        near = Math.max(.5, .5 * clearanceAboveCampus / Math.hypot(1, halfSlope));
+      }
+      if (camera.zoom !== lensZoom || camera.near !== near) {
+        camera.near = near;
+        camera.zoom = lensZoom;
+        camera.updateProjectionMatrix();
       }
       lightWetRoom(standing ? walkPosition : null);
       renderer.render(scene, camera);
