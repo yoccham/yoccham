@@ -259,6 +259,43 @@
     return Math.max(0, Math.ceil((lowest / Math.tan(vertical) - 1) * height / 2 + 8));
   }
 
+  function campusGlass(shader) {
+    // Blend the view through each pane with a sky reflection that strengthens at grazing angles.
+    shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", `
+      vec3 view = normalize(vViewPosition);
+      float edge = pow(1.0 - clamp(abs(dot(normal, view)), 0.0, 1.0), 4.0);
+      vec3 ray = inverseTransformDirection(reflect(-view, normal), viewMatrix);
+      vec3 horizon = mix(vec3(.085,.107,.091), vec3(.48,.59,.68), smoothstep(-.15,.16,ray.y));
+      vec3 sky = mix(horizon, vec3(.18,.34,.57), smoothstep(.12,.9,ray.y));
+      outgoingLight = mix(outgoingLight * .44, sky, .21 + .7 * edge);
+      diffuseColor.a = mix(diffuseColor.a, .82, edge);
+      #include <opaque_fragment>
+    `);
+  }
+
+  function campusFacade(shader) {
+    // Use metre-scale joints and fine aggregate on upright surfaces, fading below a pixel.
+    shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `
+      #include <color_fragment>
+      vec3 site = cameraPosition - (vec4(vViewPosition, 0.0) * viewMatrix).xyz;
+      vec3 dx = dFdx(site), dy = dFdy(site);
+      vec3 face = normalize(cross(dx, dy));
+      vec2 wall = vec2(abs(face.x) > abs(face.z) ? site.z : site.x, site.y);
+      float footprint = max(length(dx), length(dy));
+      float weight = (1.0 - smoothstep(.06, .34, abs(face.y))) * (1.0 - smoothstep(.14, .38, footprint));
+      if (weight > .0) {
+        vec2 cell = vec2(.60, .30);
+        vec2 seams = abs(fract(wall / cell + .5) - .5) * cell;
+        float joint = 1.0 - smoothstep(.0, .008 + footprint, min(seams.x, seams.y));
+        vec3 seed = fract(floor(wall.xyx * 65.0) * vec3(.1031,.1030,.0973));
+        seed += dot(seed, seed.yzx + 33.33);
+        float grain = fract((seed.x + seed.y) * seed.z) - .5;
+        float finish = .20 * grain * (1.0 - smoothstep(.01,.05,footprint));
+        diffuseColor.rgb *= 1.0 + weight * (finish - .35 * joint * .016 / (.016 + footprint));
+      }
+    `);
+  }
+
   function prepareScene({ three, object, clearance }, renderer, eye, lowDemand, turntable, mobile, campus) {
     const mobileCover = mobile && turntable;
     const roof = object.children.find(part => part.userData.portfolioArea === "roof");
@@ -302,11 +339,10 @@
       return 3 + (row(index) * (1 - z % 1) + row(index + gridSize) * (z % 1)) / 2;
     }
 
-    function flyLow(theta, initialTheta) {
-      // The original overview faces the playing fields. Start the low view facing the main buildings.
-      const overview = !flight && campusTarget.equals(center) && theta === initialTheta;
-      flight = { height: minimumHeight() + 24, lens: .6 };
-      return overview ? -153 * rad : theta;
+    function flyLow() {
+      // Start above the central road, looking towards the library and main gate.
+      campusTarget.set(495, center.y, -107);
+      flight = { height: Math.max(minimumHeight(), 19), lens: .6 };
     }
 
     function resetPan() {
@@ -420,6 +456,12 @@
         // Flat-shaded campus meshes omit normals. Use up for the shadow bias only.
         if (campus && material && !node.geometry.attributes.normal) {
           material.defaultAttributeValues = { normal: [0, 1, 0] };
+          if (material.name === "CampusGlass") {
+            material.onBeforeCompile = campusGlass;
+            material.forceSinglePass = true;
+          } else if (material.name === "Buildings" || material.name === "CampusPaving") {
+            material.onBeforeCompile = campusFacade;
+          }
         }
         if (material?.userData.portfolioDiffuseWalkOnly && material.userData.diffuseWeight) {
           floorWeights.add(material.userData.diffuseWeight);
@@ -1126,7 +1168,8 @@
     function bindModelControls() {
       if (campus) tools.querySelector("[data-fly-low]").addEventListener("click", () => {
         stopWalking();
-        moveView(display.flyLow(theta, initialOrbit[0]), 74 * rad, initialOrbit[2]);
+        display.flyLow();
+        moveView(-75 * rad, 72 * rad, initialOrbit[2]);
         canvas.focus({ preventScroll: true });
         requestDraw();
       });
