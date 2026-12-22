@@ -14,14 +14,14 @@
   <meta property="og:site_name" content="FORM &amp; PLAY">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
-  <link rel="stylesheet" href="/home/assets/site.css?v=af147c30d3">
+  <link rel="stylesheet" href="/home/assets/site.css?v=7463bcf049">
   
   <link rel="stylesheet" href="/home/assets/scroll-position.css?v=6dbc359752">
   <script src="/home/assets/scroll-position.js?v=e67c7384de" defer></script>
   <script src="/home/assets/opening.js?v=3539e095a1"></script>
   <script src="/home/assets/reveal.js?v=e07a67596a" defer></script>
   <script src="/home/assets/slideshow.js?v=8ff6d08ab1" defer></script>
-  <script src="/home/assets/model.js?v=899242c2f2" defer></script>
+  <script src="/home/assets/model.js?v=5a26a5bedf" defer></script>
   <link rel="canonical" href="https://yoccham.com/home/en/">
   <link rel="alternate" hreflang="ja" href="https://yoccham.com/home/">
   <link rel="alternate" hreflang="en" href="https://yoccham.com/home/en/">
@@ -164,10 +164,14 @@
     <h2 id="ikarashi_title">Niigata University, Ikarashi Campus</h2>
     <p>A 3D model of Niigata University’s Ikarashi Campus and the surrounding neighbourhood. The design includes Mirai Café outside the main gate.</p>
   </header>
-  <div class="gallery-visual"><div class="gallery-pair"><figure class="model-exhibit" aria-label="Niigata University, Ikarashi Campus" data-viewer data-campus data-azimuth="18" data-elevation="53" data-zoom="1.04" data-max-zoom="5.2" data-module="/home/assets/vendor/three-model-0.183.0.mjs?v=d8f4f8b3e6" data-src="/home/assets/media/ikarashi/ikarashi-campus-20261222.glb" data-mobile-src="/home/assets/media/ikarashi/ikarashi-campus-20261222-mobile-v2.glb" data-mobile-label="View in 3D" data-alt="Interactive 3D model of Ikarashi Campus with the central library, engineering buildings, and surrounding terrain">
+  <div class="gallery-visual"><div class="gallery-pair"><figure class="model-exhibit" aria-label="Niigata University, Ikarashi Campus" data-viewer data-campus data-clearance="/home/assets/media/ikarashi/clearance-20261222.bin" data-azimuth="18" data-elevation="53" data-zoom="1.04" data-max-zoom="5.2" data-module="/home/assets/vendor/three-model-0.183.0.mjs?v=d8f4f8b3e6" data-src="/home/assets/media/ikarashi/ikarashi-campus-20261222.glb" data-mobile-src="/home/assets/media/ikarashi/ikarashi-campus-20261222-mobile-v2.glb" data-mobile-label="View in 3D" data-alt="Interactive 3D model of Ikarashi Campus with the central library, engineering buildings, and surrounding terrain">
   <figcaption class="model-caption">
     <span class="model-tools" data-model-tools hidden>
-      <span class="model-views" role="group" aria-label="Choose a view" data-model-views data-overview="Overview" data-building="Exterior" data-interior="Overhead cutaway" data-inside="Enter the room" data-parking="Parking" hidden></span>
+      <span class="model-views" role="group" aria-label="Camera height" data-model-views>
+        <button type="button" data-fly-low>Low view</button>
+        <button type="button" data-walk-key="descend">Descend</button>
+        <button type="button" data-walk-key="ascend">Ascend</button>
+      </span>
       <span class="model-settings" role="group" aria-label="Zoom and view controls">
         <span class="model-zoom">
           <button type="button" data-zoom-out aria-label="Zoom out">−</button>
@@ -178,7 +182,7 @@
         <button type="button" class="model-fullscreen" data-model-fullscreen data-open="Full screen" data-close="Exit full screen" hidden>Full screen</button>
       </span>
     </span>
-    <span class="model-status" data-model-status data-hint="Click the model, then use WASD or the arrow keys to pan. Drag to rotate. Press +/− to zoom." data-error="3D viewing is unavailable on this device." data-load-error="The 3D model could not be loaded." data-render-error="3D rendering was interrupted." aria-live="polite"></span>
+    <span class="model-status" data-model-status data-hint="Click the model to move with WASD or the arrow keys. Hold Shift to descend or Space to ascend. Drag to rotate and use +/− to zoom." data-error="3D viewing is unavailable on this device." data-load-error="The 3D model could not be loaded." data-render-error="3D rendering was interrupted." aria-live="polite"></span>
     <button class="model-retry" type="button" data-model-retry hidden>Reload 3D model</button>
   </figcaption>
   <div class="exhibit-frame" data-model-frame hidden>
@@ -196,7 +200,7 @@
         <button type="button" data-walk-key="s" aria-label="Pan down">↓</button>
         <button type="button" data-walk-key="d" aria-label="Pan right">→</button>
       </div>
-      <p class="model-touch-hint">Use the arrows to pan. Drag to rotate and pinch to zoom.</p>
+      <p class="model-touch-hint">Use the arrows to move. Hold Descend or Ascend to change height. Drag to rotate and pinch to zoom.</p>
     </div>
   </div>
 </figure>

@@ -337,6 +337,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex="-1"]:fo
 .model-aperture.is-interactive { touch-action: none; }
 .model-canvas { cursor: grab; }
 .model-canvas:active { cursor: grabbing; }
+.model-canvas.is-low { background: linear-gradient(#c6def2, #eff5f7 38%); }
 [data-turntable] .model-canvas { pointer-events: none; }
 .model-canvas:focus { outline: none; }
 .model-exhibit:has(.model-canvas:focus-visible) :is(.model-status, .model-touch-hint) {
@@ -366,6 +367,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex="-1"]:fo
   text-underline-offset: .24em;
 }
 .model-views { display: flex; flex-wrap: wrap; gap: 0 .55rem; }
+.model-views [data-walk-key] { touch-action: none; user-select: none; -webkit-user-select: none; }
+.model-views [data-walk-key]:active { background: var(--ink); color: var(--paper); }
 .model-views [aria-pressed="false"] { color: var(--muted); text-decoration: none; }
 .model-tools {
   display: flex;

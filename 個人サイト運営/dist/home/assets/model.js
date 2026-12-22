@@ -11,7 +11,8 @@
   let mobileLoad;
   const walkDirections = { w: [0, 1], a: [-1, 0], s: [0, -1], d: [1, 0] };
 
-  const panKeys = { ArrowUp: "w", ArrowLeft: "a", ArrowDown: "s", ArrowRight: "d" };
+  const campusDirections = { ...walkDirections, descend: [0, 0, -1], ascend: [0, 0, 1] };
+  const panKeys = { Shift: "descend", " ": "ascend", ArrowUp: "w", ArrowLeft: "a", ArrowDown: "s", ArrowRight: "d" };
 
   function queueMobileViewer() {
     if (mobileFrame || activeMobileViewer || document.hidden) return;
@@ -80,11 +81,25 @@
     return buffer;
   }
 
+  const gridSize = 264;
+
+  async function loadClearance(url, signal) {
+    if (!url) return;
+    try {
+      const data = await (await fetchModel(url, signal)).arrayBuffer();
+      if (data.byteLength === gridSize * gridSize) return new Int8Array(data);
+    } catch (error) {
+      if (signal.aborted) throw error;
+      // The viewer can still fly above the tallest building without the local height grid.
+    }
+  }
+
   async function loadModel(exhibit, signal, mobile) {
     const asset = mobile ? { src: exhibit.dataset.mobileSrc } : exhibit.dataset;
-    const [three, buffer] = await Promise.all([
+    const [three, buffer, clearance] = await Promise.all([
       import(exhibit.dataset.module),
       modelBuffer(asset, signal),
+      loadClearance(exhibit.dataset.clearance, signal),
     ]);
     if (signal.aborted) throw signal.reason;
     const loader = new three.GLTFLoader();
@@ -96,7 +111,7 @@
     }
     try {
       await addBakedLightmaps(model);
-      return { three, object: model.scene };
+      return { three, object: model.scene, clearance };
     } catch (error) {
       disposeModel(model.scene);
       throw error;
@@ -244,7 +259,7 @@
     return Math.max(0, Math.ceil((lowest / Math.tan(vertical) - 1) * height / 2 + 8));
   }
 
-  function prepareScene({ three, object }, renderer, eye, lowDemand, turntable, mobile, campus) {
+  function prepareScene({ three, object, clearance }, renderer, eye, lowDemand, turntable, mobile, campus) {
     const mobileCover = mobile && turntable;
     const roof = object.children.find(part => part.userData.portfolioArea === "roof");
     const ceiling = object.children.find(part => part.userData.portfolioArea === "ceiling");
@@ -274,13 +289,53 @@
 
     // Move the orbit pivot, leaving the light and its cached shadow fixed in world space.
     const campusTarget = campus ? center.clone() : null;
-    function pan(strafe, forward, theta, zoom, elapsed) {
-      const step = radius * .9 * elapsed / (zoom * Math.hypot(strafe, forward));
+    let flight;
+
+    function minimumHeight() {
+      if (!clearance) return bounds.max.y + 3;
+      // Half-metre heights sampled at the centres of 5 m cells in both campus models.
+      const cell = offset => Math.max(0, Math.min(gridSize - 1.001, offset / 5 - .5));
+      const x = cell(campusTarget.x + 320);
+      const z = cell(campusTarget.z + 955);
+      const index = Math.floor(z) * gridSize + Math.floor(x);
+      const row = i => clearance[i] + (clearance[i + 1] - clearance[i]) * (x % 1);
+      return 3 + (row(index) * (1 - z % 1) + row(index + gridSize) * (z % 1)) / 2;
+    }
+
+    function flyLow(theta, initialTheta) {
+      // The original overview faces the playing fields. Start the low view facing the main buildings.
+      const overview = !flight && campusTarget.equals(center) && theta === initialTheta;
+      flight = { height: minimumHeight() + 24, lens: .6 };
+      return overview ? -153 * rad : theta;
+    }
+
+    function resetPan() {
+      flight = undefined;
+      campusTarget?.copy(center);
+    }
+
+    function pan(strafe, forward, vertical, theta, zoom, elapsed) {
+      if (vertical && !flight) {
+        // Approach the selected point from the orbit, then fly vertically over it.
+        const height = camera.position.y;
+        flight = { height, approach: true, lens: 1 / zoom };
+      }
+      const length = Math.hypot(strafe, forward);
+      const speed = flight
+        ? Math.min(radius, Math.max(12, flight.height - minimumHeight() + 8) / (flight.lens * zoom))
+        : radius * .9 / zoom;
+      const step = speed * elapsed / (length || 1);
       const sin = Math.sin(theta);
       const cos = Math.cos(theta);
       campusTarget.x += (cos * strafe - sin * forward) * step;
       campusTarget.z -= (sin * strafe + cos * forward) * step;
       campusTarget.clamp(bounds.min, bounds.max);
+      if (flight) {
+        const floor = minimumHeight();
+        const climb = Math.max(10, (flight.height - floor) * 1.6);
+        flight.height = Math.max(floor, Math.min(radius * 8, flight.height + vertical * climb * elapsed));
+        if (flight.height <= 45) flight.approach = false;
+      }
     }
 
     const scene = new three.Scene();
@@ -563,12 +618,24 @@
         renderer.setPixelRatio(pixelRatio);
         renderer.setSize(width, height + extra, false);
       }
-      const lensZoom = standing ? zoom : 1;
-      if (camera.zoom !== lensZoom) {
+      const lensZoom = flight ? flight.lens * zoom : standing ? zoom : 1;
+      const near = flight ? .5 : standing ? .045 : radius * .025;
+      if (camera.zoom !== lensZoom || camera.near !== near) {
+        camera.near = near;
         camera.zoom = lensZoom;
         camera.updateProjectionMatrix();
       }
-      if (standing) {
+      if (campus) renderer.domElement.classList.toggle("is-low", Boolean(flight && flight.height < 100));
+      if (flight) {
+        // Blend out the orbit radius above the roofs. Below them the camera turns in place.
+        const t = flight.approach ? Math.min(1, Math.max(0, (flight.height - 45) / 50)) : 0;
+        const blend = t * t * (3 - 2 * t);
+        const offset = blend * (flight.height - center.y) * Math.tan(phi);
+        camera.position.set(campusTarget.x + offset * Math.sin(theta), flight.height,
+          campusTarget.z + offset * Math.cos(theta));
+        eyeDirection.setFromSphericalCoords(1, phi, theta).negate().add(camera.position);
+        camera.lookAt(eyeDirection);
+      } else if (standing) {
         camera.position.fromArray(walkPosition);
         eyeDirection.setFromSphericalCoords(1, phi, theta).add(camera.position);
         camera.lookAt(eyeDirection);
@@ -589,7 +656,7 @@
       ground.geometry.dispose();
       ground.material.dispose();
     }
-    return { draw, dispose, selectView, views, pan, resetPan: () => campusTarget?.copy(center) };
+    return { draw, dispose, selectView, views, pan, resetPan, flyLow };
   }
 
   for (const exhibit of document.querySelectorAll("[data-viewer]")) {
@@ -618,6 +685,7 @@
     const walkGrid = walkArea?.grid;
     // Each row stores the start and exclusive end of its open spans as pairs of hex bytes.
     const walkRows = walkGrid?.rows.map(row => (row.match(/../g) || []).map(value => parseInt(value, 16)));
+    const directions = campus ? campusDirections : walkDirections;
     const walkInputs = new Map();
     let walkPosition = eye?.position.slice();
     let lastStep;
@@ -656,7 +724,7 @@
       fullscreenButton.textContent = active ? fullscreenButton.dataset.close : fullscreenButton.dataset.open;
       stopWalking();
       requestDraw();
-      const focus = state === "failed" ? retry : fullscreenButton;
+      const focus = state === "failed" ? retry : campus && active ? canvas : fullscreenButton;
       focus.focus({ preventScroll: true });
     }
 
@@ -744,13 +812,13 @@
         !(walkArea.obstacles || []).some(rect => inWalkRect(x, z, rect));
     }
 
-    function takeStep(strafe, forward, elapsed) {
-      const length = Math.hypot(strafe, forward);
-      if (!length) return;
+    function takeStep(elapsed, strafe, forward, vertical = 0) {
       if (campus) {
-        display.pan(strafe, forward, theta, zoom, elapsed);
+        display.pan(strafe, forward, vertical, theta, zoom, elapsed);
         return;
       }
+      const length = Math.hypot(strafe, forward);
+      if (!length) return;
       const distance = (walkArea.speed ?? 1.2) * elapsed / length;
       const sin = Math.sin(theta);
       const cos = Math.cos(theta);
@@ -770,7 +838,7 @@
       if (walkInputs.has(input)) return;
       walkInputs.set(input, key);
       if (walkInputs.size === 1) {
-        takeStep(...walkDirections[key], .075);
+        takeStep(.075, ...directions[key]);
         lastStep = performance.now();
       }
       requestDraw();
@@ -780,12 +848,14 @@
       if (!walkInputs.size) return;
       let strafe = 0;
       let forward = 0;
+      let vertical = 0;
       for (const key of new Set(walkInputs.values())) {
-        const [side, ahead] = walkDirections[key];
+        const [side, ahead, up = 0] = directions[key];
+        vertical += up;
         strafe += side;
         forward += ahead;
       }
-      takeStep(strafe, forward, Math.max(0, Math.min(.05, (now - lastStep) / 1000)));
+      takeStep(Math.max(0, Math.min(.05, (now - lastStep) / 1000)), strafe, forward, vertical);
       lastStep = now;
       requestDraw();
     }
@@ -795,7 +865,7 @@
       const walking = inside && Boolean(walkArea);
       walkControls.hidden = !(walking || campus);
       exhibit.classList.toggle("is-walking", walking || campus);
-      if (campus) canvas.setAttribute("aria-keyshortcuts", "W A S D ArrowUp ArrowLeft ArrowDown ArrowRight");
+      if (campus) canvas.setAttribute("aria-keyshortcuts", "W A S D ArrowUp ArrowLeft ArrowDown ArrowRight Shift Space");
       else if (walking) canvas.setAttribute("aria-keyshortcuts", "W A S D");
       else canvas.removeAttribute("aria-keyshortcuts");
       status.textContent = walking ? status.dataset.walkHint : inside ? status.dataset.insideHint : status.dataset.hint;
@@ -1054,12 +1124,24 @@
     }
 
     function bindModelControls() {
+      if (campus) tools.querySelector("[data-fly-low]").addEventListener("click", () => {
+        stopWalking();
+        moveView(display.flyLow(theta, initialOrbit[0]), 74 * rad, initialOrbit[2]);
+        canvas.focus({ preventScroll: true });
+        requestDraw();
+      });
       tools.querySelector("[data-reset-view]").addEventListener("click", () => {
         stopWalking();
         if (currentView === "inside") walkPosition = eye.position.slice();
-        if (campus) display.resetPan();
+        if (campus) {
+          display.resetPan();
+          canvas.focus({ preventScroll: true });
+        }
         moveView(...defaultOrbit);
         requestDraw();
+      });
+      if (campus) tools.addEventListener("click", event => {
+        if (event.detail && event.target.closest(".model-zoom")) canvas.focus({ preventScroll: true });
       });
       zoomIn.addEventListener("click", () => changeZoom(1.2));
       zoomOut.addEventListener("click", () => changeZoom(1 / 1.2));
@@ -1111,16 +1193,18 @@
     }
 
     function bindWalkingControls() {
-      const movementKey = event => event.code?.startsWith("Key")
-        ? event.code.slice(3).toLowerCase()
-        : event.key.toLowerCase();
+      const movementKey = event => {
+        if (event.key === "Shift") return event.code || event.key;
+        return event.code?.startsWith("Key") ? event.code.slice(3).toLowerCase() : event.key.toLowerCase();
+      };
       const canMove = () => state === "ready" && inView && (campus || currentView === "inside");
 
       exhibit.addEventListener("keydown", event => {
         if (!canMove() || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
         const input = movementKey(event);
         const key = campus ? panKeys[event.key] ?? input : input;
-        if (!Object.hasOwn(walkDirections, key)) return;
+        if (!Object.hasOwn(directions, key)) return;
+        if ((key === "ascend" || key === "descend") && event.target !== canvas) return;
         event.preventDefault();
         if (!event.repeat) startWalking(input, key);
       });
@@ -1133,10 +1217,14 @@
         if (!exhibit.contains(event.relatedTarget)) stopWalking();
       });
 
-      for (const button of walkControls.querySelectorAll("[data-walk-key]")) {
+      for (const button of exhibit.querySelectorAll("[data-walk-key]")) {
         const key = button.dataset.walkKey;
         button.addEventListener("pointerdown", event => {
           if (!canMove() || event.button !== 0) return;
+          if (campus) {
+            event.preventDefault();
+            canvas.focus({ preventScroll: true });
+          }
           button.setPointerCapture(event.pointerId);
           startWalking(event.pointerId, key);
         });
@@ -1147,7 +1235,7 @@
         button.addEventListener("click", event => {
           // Keyboard and assistive-technology clicks have no pointer press.
           if (!canMove() || event.detail !== 0) return;
-          takeStep(...walkDirections[key], .16);
+          takeStep(.16, ...directions[key]);
           requestDraw();
         });
       }
