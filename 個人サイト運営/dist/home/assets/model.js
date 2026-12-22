@@ -11,6 +11,8 @@
   let mobileLoad;
   const walkDirections = { w: [0, 1], a: [-1, 0], s: [0, -1], d: [1, 0] };
 
+  const panKeys = { ArrowUp: "w", ArrowLeft: "a", ArrowDown: "s", ArrowRight: "d" };
+
   function queueMobileViewer() {
     if (mobileFrame || activeMobileViewer || document.hidden) return;
     mobileFrame = requestAnimationFrame(() => {
@@ -242,7 +244,7 @@
     return Math.max(0, Math.ceil((lowest / Math.tan(vertical) - 1) * height / 2 + 8));
   }
 
-  function prepareScene({ three, object }, renderer, eye, lowDemand, turntable, mobile) {
+  function prepareScene({ three, object }, renderer, eye, lowDemand, turntable, mobile, campus) {
     const mobileCover = mobile && turntable;
     const roof = object.children.find(part => part.userData.portfolioArea === "roof");
     const ceiling = object.children.find(part => part.userData.portfolioArea === "ceiling");
@@ -270,6 +272,17 @@
     let { center, radius } = buildingSphere;
     if (!Number.isFinite(radius) || radius <= 0) throw new Error("Model has no visible geometry");
 
+    // Move the orbit pivot, leaving the light and its cached shadow fixed in world space.
+    const campusTarget = campus ? center.clone() : null;
+    function pan(strafe, forward, theta, zoom, elapsed) {
+      const step = radius * .9 * elapsed / (zoom * Math.hypot(strafe, forward));
+      const sin = Math.sin(theta);
+      const cos = Math.cos(theta);
+      campusTarget.x += (cos * strafe - sin * forward) * step;
+      campusTarget.z -= (sin * strafe + cos * forward) * step;
+      campusTarget.clamp(bounds.min, bounds.max);
+    }
+
     const scene = new three.Scene();
     const sky = new three.HemisphereLight(0xeaf2ff, 0xb9ac97, .48);
     scene.add(object, sky);
@@ -279,7 +292,8 @@
     const shadowCamera = key.shadow.camera;
     const shadowSize = lowDemand ? 1024 : 2048;
     key.shadow.mapSize.set(shadowSize, shadowSize);
-    key.shadow.bias = -.00009;
+    // The campus spans over a kilometre. Account for the wider texels of the mobile map.
+    key.shadow.bias = campus ? (lowDemand ? -.00105 : -.00048) : -.00009;
     scene.add(key, key.target);
 
     const fill = new three.DirectionalLight(0xe6efff, .32);
@@ -348,6 +362,10 @@
       if (!node.isMesh) return;
       const materials = Array.isArray(node.material) ? node.material : [node.material];
       for (const material of materials) {
+        // Flat-shaded campus meshes omit normals. Use up for the shadow bias only.
+        if (campus && material && !node.geometry.attributes.normal) {
+          material.defaultAttributeValues = { normal: [0, 1, 0] };
+        }
         if (material?.userData.portfolioDiffuseWalkOnly && material.userData.diffuseWeight) {
           floorWeights.add(material.userData.diffuseWeight);
         }
@@ -363,31 +381,34 @@
     renderer.shadowMap.type = three.PCFShadowMap;
     renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.needsUpdate = true;
-    const lightRoom = new three.RoomEnvironment();
-    const reflectionMaterial = lightRoom.children.find(part => part.material?.emissiveIntensity > 1)?.material;
-    if (daylight && reflectionMaterial) {
-      // A broad opening produces a readable highlight on brushed metal and glazing.
-      const windowMaterial = reflectionMaterial.clone();
-      windowMaterial.emissive.set(0xe4edff);
-      windowMaterial.emissiveIntensity = 4;
-      const lightCard = new three.Mesh(
-        new three.PlaneGeometry(daylight.reflectionWidth, 2.1),
-        windowMaterial,
-      );
-      lightCard.position.set(daylight.sun[0] * 3, 4.75, daylight.sun[2] * 3.5);
-      lightCard.lookAt(0, 1, 0);
-      lightRoom.add(lightCard);
-    }
-    const filter = new three.PMREMGenerator(renderer);
+    // Outdoor daylight needs no indoor reflection probe.
     let reflections;
-    try {
-      reflections = filter.fromScene(lightRoom, .035, .1, 100, { size: lowDemand ? 128 : 256 });
-      scene.environment = reflections.texture;
-    } catch {
-      renderer.setRenderTarget(null);
-    } finally {
-      filter.dispose();
-      lightRoom.dispose();
+    if (!campus) {
+      const lightRoom = new three.RoomEnvironment();
+      const reflectionMaterial = lightRoom.children.find(part => part.material?.emissiveIntensity > 1)?.material;
+      if (daylight && reflectionMaterial) {
+        // A broad opening produces a readable highlight on brushed metal and glazing.
+        const windowMaterial = reflectionMaterial.clone();
+        windowMaterial.emissive.set(0xe4edff);
+        windowMaterial.emissiveIntensity = 4;
+        const lightCard = new three.Mesh(
+          new three.PlaneGeometry(daylight.reflectionWidth, 2.1),
+          windowMaterial,
+        );
+        lightCard.position.set(daylight.sun[0] * 3, 4.75, daylight.sun[2] * 3.5);
+        lightCard.lookAt(0, 1, 0);
+        lightRoom.add(lightCard);
+      }
+      const filter = new three.PMREMGenerator(renderer);
+      try {
+        reflections = filter.fromScene(lightRoom, .035, .1, 100, { size: lowDemand ? 128 : 256 });
+        scene.environment = reflections.texture;
+      } catch {
+        renderer.setRenderTarget(null);
+      } finally {
+        filter.dispose();
+        lightRoom.dispose();
+      }
     }
     const camera = new three.PerspectiveCamera(34, 1, radius * .025, radius * 30);
     const eyeDirection = new three.Vector3();
@@ -426,6 +447,19 @@
       renderer.toneMappingExposure = interiorBounds
         ? (standing ? (walkContext ? .73 : .79) : .86)
         : standing ? 1.02 : .94;
+      if (campus) {
+        // Low afternoon sun, cool skylight and a little reflected light from the ground.
+        key.color.setHex(0xffefd9);
+        key.intensity = 3.65;
+        key.shadow.intensity = .9;
+        key.shadow.radius = lowDemand ? .9 : 1.4;
+        sky.color.setHex(0xc7dfff);
+        sky.groundColor.setHex(0xd0b997);
+        sky.intensity = 1.68;
+        fill.color.setHex(0xc2d9ff);
+        fill.intensity = .32;
+        renderer.toneMappingExposure = 1.17;
+      }
       if (directedDaylight) {
         key.intensity = daylight.intensity;
         key.shadow.intensity = .91;
@@ -454,7 +488,7 @@
           new three.Vector3(roof ? 1 : -.8, .24, -1), radius);
       } else {
         // Steeper daylight keeps the cover's ground shadow compact.
-        const direction = turntable ? [-.15, 1, .18] : [-3.5, 5.5, 4.25];
+        const direction = campus ? [-.93, .72, .48] : turntable ? [-.15, 1, .18] : [-3.5, 5.5, 4.25];
         key.position.fromArray(direction).setLength(radius * 3).add(center);
         key.target.position.copy(center);
         fill.position.set(3, 2, -4).multiplyScalar(radius).add(center);
@@ -539,8 +573,9 @@
         eyeDirection.setFromSphericalCoords(1, phi, theta).add(camera.position);
         camera.lookAt(eyeDirection);
       } else {
-        camera.position.setFromSphericalCoords(distance / zoom, phi, theta).add(center);
-        camera.lookAt(center);
+        const target = campusTarget ?? center;
+        camera.position.setFromSphericalCoords(distance / zoom, phi, theta).add(target);
+        camera.lookAt(target);
       }
       lightWetRoom(standing ? walkPosition : null);
       renderer.render(scene, camera);
@@ -554,7 +589,7 @@
       ground.geometry.dispose();
       ground.material.dispose();
     }
-    return { draw, dispose, selectView, views };
+    return { draw, dispose, selectView, views, pan, resetPan: () => campusTarget?.copy(center) };
   }
 
   for (const exhibit of document.querySelectorAll("[data-viewer]")) {
@@ -563,6 +598,7 @@
     const poster = stage.querySelector(".model-poster");
     const loader = stage.querySelector("[data-model-loader]");
     const turntable = exhibit.hasAttribute("data-turntable");
+    const campus = exhibit.hasAttribute("data-campus");
     const caption = exhibit.querySelector(".model-caption");
     const tools = exhibit.querySelector("[data-model-tools]");
     const zoomIn = tools.querySelector("[data-zoom-in]");
@@ -711,6 +747,10 @@
     function takeStep(strafe, forward, elapsed) {
       const length = Math.hypot(strafe, forward);
       if (!length) return;
+      if (campus) {
+        display.pan(strafe, forward, theta, zoom, elapsed);
+        return;
+      }
       const distance = (walkArea.speed ?? 1.2) * elapsed / length;
       const sin = Math.sin(theta);
       const cos = Math.cos(theta);
@@ -753,9 +793,10 @@
     function syncViewHelp() {
       const inside = currentView === "inside";
       const walking = inside && Boolean(walkArea);
-      walkControls.hidden = !walking;
-      exhibit.classList.toggle("is-walking", walking);
-      if (walking) canvas.setAttribute("aria-keyshortcuts", "W A S D");
+      walkControls.hidden = !(walking || campus);
+      exhibit.classList.toggle("is-walking", walking || campus);
+      if (campus) canvas.setAttribute("aria-keyshortcuts", "W A S D ArrowUp ArrowLeft ArrowDown ArrowRight");
+      else if (walking) canvas.setAttribute("aria-keyshortcuts", "W A S D");
       else canvas.removeAttribute("aria-keyshortcuts");
       status.textContent = walking ? status.dataset.walkHint : inside ? status.dataset.insideHint : status.dataset.hint;
     }
@@ -864,7 +905,7 @@
     function moveView(azimuth, angle, magnification = zoom) {
       const nextTheta = azimuth % (2 * Math.PI);
       const inside = currentView === "inside";
-      const nextPhi = Math.max(13 * rad, Math.min((inside ? 167 : 88) * rad, angle));
+      const nextPhi = Math.max(13 * rad, Math.min((inside ? 167 : campus ? 80 : 88) * rad, angle));
       const nextZoom = Math.max(minZoom, Math.min(maxZoom, magnification));
       if (theta === nextTheta && phi === nextPhi && zoom === nextZoom) return;
       theta = nextTheta;
@@ -973,7 +1014,7 @@
         });
         errorMessage = status.dataset.renderError;
         if (mobile) improveMobileTextureSampling(model.object, renderer);
-        display = prepareScene(model, renderer, eye, lowDemand, turntable, mobile);
+        display = prepareScene(model, renderer, eye, lowDemand, turntable, mobile, campus);
         if (!turntable) {
           configureViewButtons();
           stage.classList.add("is-interactive");
@@ -1016,6 +1057,7 @@
       tools.querySelector("[data-reset-view]").addEventListener("click", () => {
         stopWalking();
         if (currentView === "inside") walkPosition = eye.position.slice();
+        if (campus) display.resetPan();
         moveView(...defaultOrbit);
         requestDraw();
       });
@@ -1025,6 +1067,7 @@
       stage.addEventListener("pointerdown", event => {
         if (state !== "ready" || event.button !== 0 || pointers.size === 2) return;
         const point = { x: event.clientX, y: event.clientY };
+        if (campus) canvas.focus({ preventScroll: true });
         pointers.set(event.pointerId, point);
         stage.setPointerCapture(event.pointerId);
         if (pointers.size === 2) pinch = { distance: Math.max(1, pinchDistance()), zoom };
@@ -1058,7 +1101,7 @@
         const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
         if (event.key === "+" || event.key === "=") changeZoom(1.2);
         else if (event.key === "-" || event.key === "−") changeZoom(1 / 1.2);
-        else if (directions[event.key]) {
+        else if (!campus && directions[event.key]) {
           const [azimuth, elevation] = directions[event.key];
           const sign = currentView === "inside" ? -1 : 1;
           moveView(theta + azimuth * 8 * rad * sign, phi + elevation * 8 * rad);
@@ -1071,14 +1114,15 @@
       const movementKey = event => event.code?.startsWith("Key")
         ? event.code.slice(3).toLowerCase()
         : event.key.toLowerCase();
-      const canWalk = () => state === "ready" && inView && currentView === "inside";
+      const canMove = () => state === "ready" && inView && (campus || currentView === "inside");
 
       exhibit.addEventListener("keydown", event => {
-        if (!canWalk() || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
-        const key = movementKey(event);
+        if (!canMove() || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+        const input = movementKey(event);
+        const key = campus ? panKeys[event.key] ?? input : input;
         if (!Object.hasOwn(walkDirections, key)) return;
         event.preventDefault();
-        if (!event.repeat) startWalking(key, key);
+        if (!event.repeat) startWalking(input, key);
       });
       window.addEventListener("keyup", event => walkInputs.delete(movementKey(event)));
       window.addEventListener("blur", stopWalking);
@@ -1092,7 +1136,7 @@
       for (const button of walkControls.querySelectorAll("[data-walk-key]")) {
         const key = button.dataset.walkKey;
         button.addEventListener("pointerdown", event => {
-          if (!canWalk() || event.button !== 0) return;
+          if (!canMove() || event.button !== 0) return;
           button.setPointerCapture(event.pointerId);
           startWalking(event.pointerId, key);
         });
@@ -1102,7 +1146,7 @@
         button.addEventListener("contextmenu", event => event.preventDefault());
         button.addEventListener("click", event => {
           // Keyboard and assistive-technology clicks have no pointer press.
-          if (!canWalk() || event.detail !== 0) return;
+          if (!canMove() || event.detail !== 0) return;
           takeStep(...walkDirections[key], .16);
           requestDraw();
         });
@@ -1119,7 +1163,7 @@
     } else {
       bindModelControls();
       bindFullscreen();
-      if (walkArea) bindWalkingControls();
+      if (walkArea || campus) bindWalkingControls();
     }
 
     retry.addEventListener("click", () => {

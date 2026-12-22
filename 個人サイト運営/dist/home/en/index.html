@@ -21,7 +21,7 @@
   <script src="/home/assets/opening.js?v=3539e095a1"></script>
   <script src="/home/assets/reveal.js?v=e07a67596a" defer></script>
   <script src="/home/assets/slideshow.js?v=8ff6d08ab1" defer></script>
-  <script src="/home/assets/model.js?v=6a25ca3ceb" defer></script>
+  <script src="/home/assets/model.js?v=899242c2f2" defer></script>
   <link rel="canonical" href="https://yoccham.com/home/en/">
   <link rel="alternate" hreflang="ja" href="https://yoccham.com/home/">
   <link rel="alternate" hreflang="en" href="https://yoccham.com/home/en/">
@@ -164,7 +164,7 @@
     <h2 id="ikarashi_title">Niigata University, Ikarashi Campus</h2>
     <p>A 3D model of Niigata University’s Ikarashi Campus and the surrounding neighbourhood. The design includes Mirai Café outside the main gate.</p>
   </header>
-  <div class="gallery-visual"><div class="gallery-pair"><figure class="model-exhibit" aria-label="Niigata University, Ikarashi Campus" data-viewer data-azimuth="18" data-elevation="53" data-zoom="1.04" data-max-zoom="5.2" data-module="/home/assets/vendor/three-model-0.183.0.mjs?v=d8f4f8b3e6" data-src="/home/assets/media/ikarashi/ikarashi-campus-20261222.glb" data-mobile-src="/home/assets/media/ikarashi/ikarashi-campus-20261222-mobile-v2.glb" data-mobile-label="View in 3D" data-alt="Interactive 3D model of Ikarashi Campus with the central library, engineering buildings, and surrounding terrain">
+  <div class="gallery-visual"><div class="gallery-pair"><figure class="model-exhibit" aria-label="Niigata University, Ikarashi Campus" data-viewer data-campus data-azimuth="18" data-elevation="53" data-zoom="1.04" data-max-zoom="5.2" data-module="/home/assets/vendor/three-model-0.183.0.mjs?v=d8f4f8b3e6" data-src="/home/assets/media/ikarashi/ikarashi-campus-20261222.glb" data-mobile-src="/home/assets/media/ikarashi/ikarashi-campus-20261222-mobile-v2.glb" data-mobile-label="View in 3D" data-alt="Interactive 3D model of Ikarashi Campus with the central library, engineering buildings, and surrounding terrain">
   <figcaption class="model-caption">
     <span class="model-tools" data-model-tools hidden>
       <span class="model-views" role="group" aria-label="Choose a view" data-model-views data-overview="Overview" data-building="Exterior" data-interior="Overhead cutaway" data-inside="Enter the room" data-parking="Parking" hidden></span>
@@ -178,7 +178,7 @@
         <button type="button" class="model-fullscreen" data-model-fullscreen data-open="Full screen" data-close="Exit full screen" hidden>Full screen</button>
       </span>
     </span>
-    <span class="model-status" data-model-status data-hint="Drag or use arrow keys to rotate. Pinch or press +/− to zoom." data-inside-hint="Drag or use arrow keys to look around. Pinch or press +/− to zoom." data-walk-hint="Use WASD to walk. Drag or use arrow keys to look around. Press +/− to zoom." data-error="3D viewing is unavailable on this device." data-load-error="The 3D model could not be loaded." data-render-error="3D rendering was interrupted." aria-live="polite"></span>
+    <span class="model-status" data-model-status data-hint="Click the model, then use WASD or the arrow keys to pan. Drag to rotate. Press +/− to zoom." data-error="3D viewing is unavailable on this device." data-load-error="The 3D model could not be loaded." data-render-error="3D rendering was interrupted." aria-live="polite"></span>
     <button class="model-retry" type="button" data-model-retry hidden>Reload 3D model</button>
   </figcaption>
   <div class="exhibit-frame" data-model-frame hidden>
@@ -190,13 +190,13 @@
       </div>
     </div>
     <div class="model-walk" data-model-walk hidden>
-      <div class="model-dpad" role="group" aria-label="Walking directions">
-        <button type="button" data-walk-key="w" aria-label="Walk forward">↑</button>
-        <button type="button" data-walk-key="a" aria-label="Step left">←</button>
-        <button type="button" data-walk-key="s" aria-label="Walk backward">↓</button>
-        <button type="button" data-walk-key="d" aria-label="Step right">→</button>
+      <div class="model-dpad" role="group" aria-label="Pan the view">
+        <button type="button" data-walk-key="w" aria-label="Pan up">↑</button>
+        <button type="button" data-walk-key="a" aria-label="Pan left">←</button>
+        <button type="button" data-walk-key="s" aria-label="Pan down">↓</button>
+        <button type="button" data-walk-key="d" aria-label="Pan right">→</button>
       </div>
-      <p class="model-touch-hint">Press a direction to walk. Drag across the view to look around.</p>
+      <p class="model-touch-hint">Use the arrows to pan. Drag to rotate and pinch to zoom.</p>
     </div>
   </div>
 </figure>
