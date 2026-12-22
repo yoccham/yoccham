@@ -3,14 +3,7 @@
     ".gz.part1",
     ".gz.part2"
   ],
-  "home/assets/media/ikarashi/ikarashi-campus-building-materials.glb": [
-    ".gz.part1",
-    ".gz.part2"
-  ],
   "home/assets/media/dream-room/dream-room-natural-lighting-mobile-v1.glb": [
-    ".gz"
-  ],
-  "home/assets/media/ikarashi/ikarashi-campus-building-materials-mobile-v1.glb": [
     ".gz"
   ],
   "home/assets/media/dream-room/birch-mobile-v1.glb": [
@@ -309,5 +302,11 @@
     ".gz.part2",
     ".gz.part3",
     ".gz.part4"
+  ],
+  "home/assets/media/ikarashi/ikarashi-campus-20261222.glb": [
+    ".gz"
+  ],
+  "home/assets/media/ikarashi/ikarashi-campus-20261222-mobile-v2.glb": [
+    ".gz"
   ]
 }
