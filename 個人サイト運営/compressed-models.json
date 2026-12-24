@@ -308,5 +308,19 @@
   ],
   "home/assets/media/ikarashi/ikarashi-campus-20261222-mobile-v2.glb": [
     ".gz"
+  ],
+  "home/assets/media/courtyard-house/model-v17.glb": [
+    ".gz.part1",
+    ".gz.part2",
+    ".gz.part3",
+    ".gz.part4",
+    ".gz.part5",
+    ".gz.part6"
+  ],
+  "home/assets/media/courtyard-house/model-mobile-v17.glb": [
+    ".gz.part1",
+    ".gz.part2",
+    ".gz.part3",
+    ".gz.part4"
   ]
 }
